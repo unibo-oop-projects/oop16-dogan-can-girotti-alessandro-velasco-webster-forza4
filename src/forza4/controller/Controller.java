@@ -8,4 +8,5 @@ public interface Controller {
     void newMove(int col);
 
     boolean checkWon(Player p);
+    
 }
