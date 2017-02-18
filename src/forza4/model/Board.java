@@ -1,10 +1,14 @@
 package forza4.model;
 
 public interface Board {
-	
-	void create(int r, int c);
-	
-	void addmove(int c);
-	
-	BoardState boardState();
+
+    void create(int r, int c);
+
+    void addmove(int c);
+
+    BoardState boardState();
+
+    int colSize();
+
+    int rowSize();
 }
