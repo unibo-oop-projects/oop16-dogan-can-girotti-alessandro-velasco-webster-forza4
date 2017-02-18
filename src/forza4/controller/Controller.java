@@ -1,12 +1,13 @@
 package forza4.controller;
 
+import forza4.model.*;
 
 public interface Controller {
 
-    Player getCurrentPlayer();
+    PlayerPiece getCurrentPlayer();
 
     void newMove(int col);
 
-    boolean checkWon(Player p);
-    
+    boolean checkWon(PlayerPiece p);
+
 }
