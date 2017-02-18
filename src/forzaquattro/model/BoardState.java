@@ -6,17 +6,17 @@ package forzaquattro.model;
  */
 public enum BoardState {
     /**
-     * current game has no winner
+     * current game has no winner.
      */
     NOWINNER,
 
     /**
-     * Player with red piece won 
+     * Player red piece won.
      */
     REDWON,
 
     /**
-     * Player with red piece won 
+     * Yellow piece won the game. 
      */
     YELLOWWON,
 

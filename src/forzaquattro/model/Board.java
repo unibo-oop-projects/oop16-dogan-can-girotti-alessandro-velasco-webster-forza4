@@ -7,7 +7,7 @@ public interface Board {
 
     void create(int r, int c);
 
-    void addmove(int c);
+    boolean addmove(int c);
 
     BoardState boardState();
 
