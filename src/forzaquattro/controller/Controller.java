@@ -1,7 +1,7 @@
-package forza4.controller;
+package forzaquattro.controller;
 
-import forza4.model.BoardState;
-import forza4.model.PlayerPiece;
+import forzaquattro.model.BoardState;
+import forzaquattro.model.PlayerPiece;
 
 /**
  * This is the interface of the controller, it can be used by any user interface

@@ -1,4 +1,4 @@
-package forza4.model;
+package forzaquattro.model;
 
 /**
  * @Author Webster 
