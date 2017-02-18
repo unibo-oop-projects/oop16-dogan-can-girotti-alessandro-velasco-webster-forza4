@@ -1,10 +1,18 @@
 package forzaquattro.view;
 
+
 /**
  * 
  *
  */
 public interface View {
+
+    /**
+     * Method called when player moves.
+     * @param col
+     *          the column of the current move
+     */
+    void drawMove(int col);
 
     /**
      * Method called by the controller when the match is finished.
