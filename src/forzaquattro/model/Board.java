@@ -5,8 +5,6 @@ package forzaquattro.model;
  */
 public interface Board {
 
-    void create(int row, int col);
-
     boolean addmove(int col, PlayerPiece piece);
 
     BoardState boardState();
@@ -14,4 +12,6 @@ public interface Board {
     int colSize();
 
     int rowSize();
+    
+    void reset();
 }

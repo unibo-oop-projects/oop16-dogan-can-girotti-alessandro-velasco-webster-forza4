@@ -8,11 +8,13 @@ package forzaquattro.model;
 public class BoardImpl implements Board {
 
     private char[][] board;
+    private int maxRow, maxCol;
     
-    @Override
-    public void create(int row, int col) {
+    public BoardImpl(int row, int col) {
         // TODO Auto-generated method stub
         this.board = new char[row][col];
+        this.maxRow = row;
+        this.maxCol = col;
     }
 
     @Override
@@ -30,13 +32,21 @@ public class BoardImpl implements Board {
     @Override
     public int colSize() {
         // TODO Auto-generated method stub
-        return 0;
+        return this.maxCol;
     }
 
     @Override
     public int rowSize() {
         // TODO Auto-generated method stub
-        return 0;
+        return this.maxRow;
     }
+
+    @Override
+    public void reset() {
+        // TODO Auto-generated method stub
+        
+    }
+
+    
 
 }
