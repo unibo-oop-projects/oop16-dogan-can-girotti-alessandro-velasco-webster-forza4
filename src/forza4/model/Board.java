@@ -1,5 +1,8 @@
 package forza4.model;
 
+/*
+ * 
+ */
 public interface Board {
 
     void create(int r, int c);
