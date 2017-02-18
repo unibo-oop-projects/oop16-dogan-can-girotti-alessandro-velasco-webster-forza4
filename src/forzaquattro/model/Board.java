@@ -5,9 +5,9 @@ package forzaquattro.model;
  */
 public interface Board {
 
-    void create(int r, int c);
+    void create(int row, int col);
 
-    boolean addmove(int c);
+    boolean addmove(int col, PlayerPiece piece);
 
     BoardState boardState();
 
