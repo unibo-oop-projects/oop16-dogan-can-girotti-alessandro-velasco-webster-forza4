@@ -1,7 +1,8 @@
 package forzaquattro.model;
 
 /**
- * @Author Webster 
+ * 
+ *
  */
 public enum BoardState {
     /**
