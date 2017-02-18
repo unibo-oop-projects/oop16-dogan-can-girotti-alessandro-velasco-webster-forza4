@@ -1,13 +1,39 @@
 package forza4.controller;
 
-import forza4.model.*;
+import forza4.model.BoardState;
+import forza4.model.PlayerPiece;
 
+/**
+ * This is the interface of the controller, it can be used by any user interface
+ * (textual, graphical...).
+ *
+ */
 public interface Controller {
 
+    /**
+     * 
+     * @return
+     *          The current player
+     */
     PlayerPiece getCurrentPlayer();
 
+    /**
+     * Communicates a new move to the model.
+     * 
+     * @param col
+     *          the column of the move
+     */
     void newMove(int col);
 
-    boolean checkWon(PlayerPiece p);
+    /**
+     * 
+     * @return
+     *          The game state
+     *          - no winner
+     *          - red won
+     *          - yellow won
+     *          - draw
+     */
+    BoardState getGameState();
 
 }
