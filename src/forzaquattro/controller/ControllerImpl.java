@@ -22,7 +22,12 @@ public class ControllerImpl implements Controller {
     private final Collection<View> views = Collections.synchronizedCollection(new LinkedList<>());
 
 
-    public ControllerImpl(Board b) {
+    /**
+     * The constructor of the Controller.
+     * @param b
+     *          The Model passed as argument
+     */
+    public ControllerImpl(final Board b) {
         this.model = b;
 
     }
@@ -31,10 +36,10 @@ public class ControllerImpl implements Controller {
     public void setSettings(final int variant, final PlayerSetting p, final Difficult d) {
         switch(variant) {
             case 4:
-                 this.model.create(6, 7);
+          //       this.model.setVariant();
                  break;
             case 5:
-                this.model.create(7, 9);
+         //       this.model.create(7, 9);
             default:
         }
     }
@@ -46,18 +51,17 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public void newMove(int col) {
-        
+    public void newMove(final int col) {
+    //    this.model.addmove(col, model.getCurrentPlayer() );
     }
 
     @Override
     public BoardState getGameState() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.model.boardState();
     }
 
     @Override
-    public void registerView(View v) {
+    public void registerView(final View v) {
        views.add(v);
     }
 

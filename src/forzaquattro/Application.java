@@ -12,6 +12,8 @@ import forzaquattro.view.ViewImpl;
  *
  */
 public final class Application {
+    private static final  int DEFAULTROWS = 6;
+    private static final int DEFAULTCOLS = 7;
 
     private Application() {
     }
@@ -24,9 +26,10 @@ public final class Application {
     public static void main(final String[] args) {
         System.out.println("Starting Forza4 application...");
 
-        Board b = new BoardImpl();
+        Board b = new BoardImpl(DEFAULTROWS, DEFAULTCOLS);
         View v = new ViewImpl();
         Controller c = new ControllerImpl(b);
+        c.registerView(v);
 
     }
 
