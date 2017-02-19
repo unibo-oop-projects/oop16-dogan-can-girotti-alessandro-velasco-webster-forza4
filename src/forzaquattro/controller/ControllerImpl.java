@@ -1,5 +1,9 @@
 package forzaquattro.controller;
 
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedList;
+
 import forzaquattro.model.Board;
 import forzaquattro.model.BoardState;
 import forzaquattro.model.PlayerPiece;
@@ -8,21 +12,19 @@ import forzaquattro.view.View;
 /**
  * Implements the Controller interface.
  * 
+ * The Controller of the application takes care of the communication between view and model.
+ * 
  *
  */
 public class ControllerImpl implements Controller {
 
     private Board model;
-    private View view;
+    private final Collection<View> views = Collections.synchronizedCollection(new LinkedList<>());
 
 
-    public ControllerImpl(View v, Board b) {
+    public ControllerImpl(Board b) {
         this.model = b;
-        this.view = v;
-        
-        
-        
-        
+
     }
 
     @Override
@@ -45,7 +47,6 @@ public class ControllerImpl implements Controller {
 
     @Override
     public void newMove(int col) {
-        // TODO Auto-generated method stub
         
     }
 
@@ -53,6 +54,11 @@ public class ControllerImpl implements Controller {
     public BoardState getGameState() {
         // TODO Auto-generated method stub
         return null;
+    }
+
+    @Override
+    public void registerView(View v) {
+       views.add(v);
     }
 
 }

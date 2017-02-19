@@ -1,5 +1,6 @@
 package forzaquattro;
 
+import forzaquattro.controller.Controller;
 import forzaquattro.controller.ControllerImpl;
 import forzaquattro.model.Board;
 import forzaquattro.model.BoardImpl;
@@ -25,8 +26,8 @@ public final class Application {
 
         Board b = new BoardImpl();
         View v = new ViewImpl();
+        Controller c = new ControllerImpl(b);
 
-        new ControllerImpl(v, b);
     }
 
 }

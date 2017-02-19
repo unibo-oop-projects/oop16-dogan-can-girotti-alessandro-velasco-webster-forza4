@@ -2,6 +2,7 @@ package forzaquattro.controller;
 
 import forzaquattro.model.BoardState;
 import forzaquattro.model.PlayerPiece;
+import forzaquattro.view.View;
 
 /**
  * This is the interface of the controller, it can be used by any user interface
@@ -35,6 +36,15 @@ public interface Controller {
      *          the column of the move
      */
     void newMove(int col);
+
+
+    /**
+     * Adds the view at the collection of views of the application.
+     * 
+     * @param v
+     *          the view to be added.
+     */
+    void registerView(View v);
 
     /**
      * 
