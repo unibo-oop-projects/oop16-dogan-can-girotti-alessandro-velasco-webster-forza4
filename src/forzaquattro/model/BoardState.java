@@ -21,7 +21,7 @@ public enum BoardState {
     YELLOWWON,
 
     /**
-     * Player with red piece won 
+     * Player with red piece won.
      */
     DRAW
 }

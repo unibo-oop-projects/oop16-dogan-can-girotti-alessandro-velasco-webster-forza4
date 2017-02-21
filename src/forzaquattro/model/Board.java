@@ -1,17 +1,56 @@
 package forzaquattro.model;
+import java.util.List;
 
-/*
- * 
+/**
+ * Board Interface.
  */
 public interface Board {
-
+    /**
+     * 
+     * Place player piece to given column.
+     * @param col - column where to draw player piece.
+     * @param piece - player piece to draw.
+     * @return - true if operation succeed otherwise false when the row is full.
+     */
     boolean addmove(int col, PlayerPiece piece);
-
+    /**
+     * 
+     * @return - <code>NOWINNER</code> if the current board is still playable.
+     *           <code>REDWON</code> if the player playing with red piece won the game.
+     *           <code>YELLOWWON</code> if the player playing with yellow piece won the game.
+     *           <code>DRAW</code> if the current board is full and has no winner or
+     *           given the current state, all remaining moves will only lead to draw.
+     */
     BoardState boardState();
-
+    /**
+     * 
+     * @return - max column (width) of the gameboard.
+     */
     int colSize();
-
+    /**
+     * 
+     * @return - max row (height) of the gameboard.
+     */
     int rowSize();
-    
+    /**
+     *
+     * Clear all the moves done so far.
+     */
     void reset();
+    /**
+     * 
+     * @return - last column where the piece is set/drop.
+     */
+    int getLastMove();
+    /**
+     * 
+     * @return - total moves done.
+     */
+    int moveCount();
+
+    /**
+     * 
+     * @return - list of all moves done.
+     */
+    List<Integer> getMovesMade();
 }
