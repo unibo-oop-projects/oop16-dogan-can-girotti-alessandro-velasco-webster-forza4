@@ -7,7 +7,7 @@ public class ComputerPlayer implements Player {
 
     private int move;
     private PlayerPiece piece;
-    private int levelComputer;
+    private int aiLevel;
 
     /**
      * 
@@ -16,6 +16,7 @@ public class ComputerPlayer implements Player {
      */
     public ComputerPlayer(final PlayerPiece piece, final int compLevel) {
         this.piece = piece;
+        this.aiLevel = compLevel;
     }
 
     @Override
