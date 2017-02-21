@@ -1,42 +1,24 @@
 package forzaquattro.model;
 import forzaquattro.utils.Utility;;
-
+/**
+ * this model holds game logic and data.
+ */
 public class Game {
 
     private Board board;
     private GameType type;
-    private Player computer;
-    private Player currPlayer;
-    private Player hp1;
-    private Player hp2;
 
     /**
      *  Create a new game player vs player.
      * @param col - max board column.
      * @param row - max board row.
-     * @param h1  - human player 1.
-     * @param h2 - human player 2.
+     * @param gametype - gametype.
      */
-    public Game(final int col, final int row, final Player h1, final Player h2) {
+    public Game(final int col, final int row, final GameType gametype) {
         this.board = new BoardImpl(row, col);
-        this.hp1 = h1;
-        this.hp2 = h2;
-        this.type = GameType.PvsP;
+        this.type = gametype;
     }
 
-    /**
-     * Create new game human vs player.
-     * @param col - max board column.
-     * @param row - max board row.
-     * @param h1  - human player 1.
-     */
-    public Game(final int col, final int row, final Player h1) {
-        this.board = new BoardImpl(row, col);
-        this.hp1 = h1;
-        this.computer = PlayerFacotry.createPlayer(PlayerType.COMPUTER,
-                        Utility.getOpponentPiece(h1.getPlayerColorPiece()), null);
-        this.type = GameType.PvsC;
-    }
     /**
      * get the game type.
      * @return - GameType [player vs player or player vs computer]
@@ -55,7 +37,17 @@ public class Game {
     /**
      * {@inheritDoc}
      */
-    public BoardState getCurrentGameState(){
+    public BoardState getCurrentGameState() {
         return this.board.boardState();
+    }
+
+    /**
+     * 
+     * @param col
+     * @param piece
+     * @return
+     */
+    public Boolean setMove(final int col, final PlayerPiece piece) {
+        return this.board.addmove(col, piece);
     }
 }

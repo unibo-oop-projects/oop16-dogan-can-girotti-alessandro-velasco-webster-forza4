@@ -27,4 +27,13 @@ public final class Utility {
     public static String getColorPieceEquivalentInChar(final PlayerPiece piece) {
         return (piece == PlayerPiece.RED ? "R" : "Y");
     }
+
+    /**
+     * convert string into PlayerPiece.
+     * @param c - Equivalent PlayerPiece in string
+     * @return - PlayerPiece.
+     */
+    public static PlayerPiece convertCharIntoPlayerPiece(final String c) {
+        return (c == "R" ? PlayerPiece.RED : PlayerPiece.YELLOW);
+    }
 }

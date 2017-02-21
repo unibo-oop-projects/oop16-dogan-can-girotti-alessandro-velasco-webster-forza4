@@ -24,6 +24,7 @@ public class BoardImpl implements Board {
         this.maxRow = row;
         this.maxCol = col;
         this.movesHistory = new ArrayList<Integer>();
+        this.lastMove = -1;
         createBoard();
     }
 
@@ -53,8 +54,27 @@ public class BoardImpl implements Board {
 
     @Override
     public BoardState boardState() {
-        // TODO Auto-generated method stub
-        return null;
+        for (int i = 0; i < this.maxRow; i++) {
+            for (int j = 0; j < this.maxCol; j++) {
+                String p = this.board.get(i).get(j);
+                BoardState state = this.checkVertical(p, i, j);
+                if (state != BoardState.STILL_PLAYING) {
+                    return state;
+                }
+                state = this.checkVertical(p, i, j);
+                if (state != BoardState.STILL_PLAYING) {
+                    return state;
+                }
+                state = this.checkDiagonal(p, i, j);
+                if (state != BoardState.STILL_PLAYING) {
+                    return state;
+                }
+            }
+        }
+        if (this.isFull()) {
+            return BoardState.DRAW;
+        }
+        return BoardState.STILL_PLAYING;
     }
 
     @Override
@@ -78,6 +98,8 @@ public class BoardImpl implements Board {
                 subList.set(j, "-");
             }
         }
+        this.movesHistory.clear();
+        this.lastMove = -1;
     }
 
     @Override
@@ -98,4 +120,112 @@ public class BoardImpl implements Board {
         return this.movesHistory;
     }
 
+    @Override
+    public Boolean isFull() {
+        // TODO Auto-generated method stub
+        return this.maxCol * this.maxRow == this.moveCount();
+    }
+    
+    /**
+     * 
+     * @return
+     */
+    private BoardState checkHorizontal(final String currpiece, final int row, final int col) {
+        int count = 0;
+        int j = col;
+        // from left to right;
+        while (j < this.maxCol && this.board.get(row).get(j) == currpiece && count < 4) {
+            count++;
+            j++;
+        }
+        j = col;
+        count = 0;
+        while (j >= 0 && this.board.get(row).get(j) == currpiece && count < 4) {
+            j--;
+            count++;
+        }
+
+        if (count == 4) {
+            //
+            PlayerPiece p = Utility.convertCharIntoPlayerPiece(currpiece);
+            return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+        }
+        return BoardState.STILL_PLAYING;
+    }
+
+    /**
+     * 
+     * @return
+     */
+    private BoardState checkVertical(final String currpiece, final int row, final int col) {
+        int count = 0;
+        int j = row;
+        // from down -> up;
+        while (j < this.maxRow && this.board.get(j).get(col) == currpiece && count < 4) {
+            count++;
+            j++;
+        }
+        j = row;
+        // from up -> down
+        while (j >= 0 && this.board.get(j).get(col) == currpiece && count < 4) {
+            j--;
+            count++;
+        }
+        if (count == 4) {
+            //
+            PlayerPiece p = Utility.convertCharIntoPlayerPiece(currpiece);
+            return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+        }
+        return BoardState.STILL_PLAYING;
+    }
+    /**
+     * 
+     * @return
+     */
+    private BoardState checkDiagonal(final String currpiece, final int row, final int col) {
+        int countB = 0;
+        int countF = 0;
+        int j = col;
+        int i = row;
+        // go downward forward
+        while (i < this.maxRow && j < this.maxCol && this.board.get(i).get(j) == currpiece
+                && countB < 4) {
+            countB++;
+            i++;
+            j++;
+        }
+        i = row;
+        j = col;
+        // go upward backward
+        while (i > 0 && j > 0 && this.board.get(i).get(j) == currpiece
+                && countB < 4) {
+            countB++;
+            i--;
+            j--;
+        }
+        i = row;
+        j = col;
+        // go upward forward
+        while (i > 0 && j < this.maxCol - 1 && this.board.get(i).get(j) == currpiece
+                && countF < 4) {
+            countF++;
+            i--;
+            j++;
+        }
+        i = row;
+        j = col;
+        // go downward backward
+        while (i < this.maxRow && j >= 0 && this.board.get(i).get(j) == currpiece
+                && countB < 4) {
+            countB++;
+            i++;
+            j--;
+        }
+        if (countB == 4 || countF == 4) {
+            //
+            PlayerPiece p = Utility.convertCharIntoPlayerPiece(currpiece);
+            return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+        }
+        return BoardState.STILL_PLAYING; 
+    }
 }

@@ -6,9 +6,9 @@ package forzaquattro.model;
  */
 public enum BoardState {
     /**
-     * current game has no winner.
+     * the current game still playable.
      */
-    NOWINNER,
+    STILL_PLAYING,
 
     /**
      * Player red piece won.

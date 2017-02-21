@@ -1,21 +1,33 @@
 package forzaquattro.model;
 
+/**
+ * this Model is the implementation on Player Interface and
+ * it is used for creating human player for the game.
+ */
 public class HumanPlayer implements Player {
 
     private PlayerPiece piece;
     private int move;
-    
+
     private String playerName;
-    
-    protected HumanPlayer(PlayerPiece p, String name){
+
+    /**
+     * HumanPlayer class constructor.
+     * @param p - PlayerPiece color.
+     * @param name - Human player name
+     */
+    public HumanPlayer(final PlayerPiece p, final String name) {
         this.piece = p;
         this.playerName = name;
     }
 
     @Override
-    public int makeMove(int col) {
+    public Boolean makeMove(final Game currentGame) {
         // TODO Auto-generated method stub
-        return 0;
+        if (currentGame == null) {
+            throw new IllegalArgumentException("currentGame " + null);
+        }
+        return currentGame.setMove(this.move, this.piece);
     }
 
     @Override
@@ -42,6 +54,12 @@ public class HumanPlayer implements Player {
     public String playerName() {
         // TODO Auto-generated method stub
         return this.playerName;
+    }
+
+    @Override
+    public void setPlayerMove(final int col) {
+        // TODO Auto-generated method stub
+        this.move = col;
     }
 
 }

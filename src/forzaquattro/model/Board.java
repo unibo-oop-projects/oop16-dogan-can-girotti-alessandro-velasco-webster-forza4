@@ -15,7 +15,7 @@ public interface Board {
     boolean addmove(int col, PlayerPiece piece);
     /**
      * 
-     * @return - <code>NOWINNER</code> if the current board is still playable.
+     * @return - <code>STILL_PLAYING</code> if the current board is still playable.
      *           <code>REDWON</code> if the player playing with red piece won the game.
      *           <code>YELLOWWON</code> if the player playing with yellow piece won the game.
      *           <code>DRAW</code> if the current board is full and has no winner or
@@ -53,4 +53,10 @@ public interface Board {
      * @return - list of all moves done.
      */
     List<Integer> getMovesMade();
+    
+    /**
+     * tells if current board is already full.
+     * @return - <code>true</code> if full otherwise <code>false</code>.
+     */
+    Boolean isFull();
 }
