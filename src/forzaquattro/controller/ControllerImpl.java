@@ -6,6 +6,8 @@ import java.util.LinkedList;
 
 import forzaquattro.model.Board;
 import forzaquattro.model.BoardState;
+import forzaquattro.model.Game;
+import forzaquattro.model.GameType;
 import forzaquattro.model.PlayerPiece;
 import forzaquattro.view.View;
 
@@ -18,46 +20,50 @@ import forzaquattro.view.View;
  */
 public class ControllerImpl implements Controller {
 
-    private Board model;
+    private Game model = null;
+    private PlayerPiece currentPlayer = PlayerPiece.RED;    // Player1 starts the game and is always red
     private final Collection<View> views = Collections.synchronizedCollection(new LinkedList<>());
 
 
     /**
      * The constructor of the Controller.
-     * @param b
      *          The Model passed as argument
      */
-    public ControllerImpl(final Board b) {
-        this.model = b;
+    public ControllerImpl() {
 
     }
 
     @Override
-    public void setSettings(final int variant, final PlayerSetting p, final Difficult d) {
+    public void setSettings(final int variant, final GameType gt, final Difficult d) {
         switch(variant) {
             case 4:
-          //       this.model.setVariant();
+                    this.model = new Game(6, 7, gt);
+                    this.views.forEach(e -> e.drawTable(6, 7));
                  break;
             case 5:
-         //       this.model.create(7, 9);
+                this.model = new Game(7, 9, gt);
             default:
         }
     }
 
     @Override
     public PlayerPiece getCurrentPlayer() {
-        // TODO Auto-generated method stub
+//      return this.model.getCurrentPlayer();
         return null;
     }
 
     @Override
     public void newMove(final int col) {
-    //    this.model.addmove(col, model.getCurrentPlayer() );
+
+        if (this.model.setMove(col, this.getCurrentPlayer())) {
+            this.currentPlayer = this.currentPlayer == PlayerPiece.RED ? PlayerPiece.YELLOW : PlayerPiece.RED;
+            this.views.forEach(e -> e.drawMove(col));
+        }
     }
 
     @Override
     public BoardState getGameState() {
-        return this.model.boardState();
+        return this.model.getCurrentGameState();
     }
 
     @Override

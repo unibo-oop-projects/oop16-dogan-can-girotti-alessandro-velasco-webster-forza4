@@ -1,6 +1,7 @@
 package forzaquattro.controller;
 
 import forzaquattro.model.BoardState;
+import forzaquattro.model.GameType;
 import forzaquattro.model.PlayerPiece;
 import forzaquattro.view.View;
 
@@ -15,12 +16,12 @@ public interface Controller {
      * Method called by the View to set the Settings.
      * @param variant
      *                  Forza4 or Forza5
-     * @param p
+     * @param gt
      *                  Player vs Player or Player vs Computer
      * @param d
      *                  Difficult (Easy, Medium, Hard)
      */
-    void setSettings(int variant, PlayerSetting p, Difficult d);
+    void setSettings(int variant, GameType gt, Difficult d);
     /**
      * 
      * @return
@@ -56,15 +57,6 @@ public interface Controller {
      *          - draw
      */
     BoardState getGameState();
-
-    /**
-     * Settings for Player vs Player, Player vs Computer.
-     *
-     */
-    enum PlayerSetting {
-        PvP,
-        PvC
-    }
 
     /**
      * Settings for the Difficult.

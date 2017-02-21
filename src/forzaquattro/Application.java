@@ -1,9 +1,9 @@
 package forzaquattro;
 
 import forzaquattro.controller.Controller;
+import forzaquattro.controller.Controller.Difficult;
 import forzaquattro.controller.ControllerImpl;
-import forzaquattro.model.Board;
-import forzaquattro.model.BoardImpl;
+import forzaquattro.model.GameType;
 import forzaquattro.view.View;
 import forzaquattro.view.ViewImpl;
 
@@ -12,8 +12,6 @@ import forzaquattro.view.ViewImpl;
  *
  */
 public final class Application {
-    private static final  int DEFAULTROWS = 6;
-    private static final int DEFAULTCOLS = 7;
 
     private Application() {
     }
@@ -26,10 +24,14 @@ public final class Application {
     public static void main(final String[] args) {
         System.out.println("Starting Forza4 application...");
 
-        Board b = new BoardImpl(DEFAULTROWS, DEFAULTCOLS);
         View v = new ViewImpl();
-        Controller c = new ControllerImpl(b);
+        Controller c = new ControllerImpl();
         c.registerView(v);
+
+        //Theese are for starting application before the Game Menu is implemented in View. (and also for testing purposes)
+        GameType g = GameType.PvsC;
+        Difficult d = Difficult.EASY;
+        c.setSettings(4, g, d);
 
     }
 
