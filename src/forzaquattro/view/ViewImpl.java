@@ -1,33 +1,42 @@
 package forzaquattro.view;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.GridLayout;
 
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
 import javax.swing.JPanel;
+import javax.swing.JRadioButtonMenuItem;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
 public class ViewImpl implements View {
-    private JFrame frame;
+    private static final String FRAMENAMEFQ = "Forza 4";
+    private static final String FRAMENAMEFC = "Forza 5";
+    private static final Dimension WINDOWDIMENSION = new Dimension(700, 600); 
     private static final int F4ROW = 7;
     private static final int F4COL = 6;
-    
+    private JFrame frame;
+
     @Override
     public void drawTable(final int col, final int row) {
         if (row == F4ROW && col == F4COL) {
-            frame = new JFrame("Forza4");
+            frame = new JFrame(FRAMENAMEFQ);
         } else {
-            frame = new JFrame("Forza 5");
+            frame = new JFrame(FRAMENAMEFC);
         }
+        final JMenuBar menuBar = createMenuBar();
         GridLayout grid = new GridLayout(row, col);
         final JPanel panel = new JPanel();
         panel.setLayout(grid);
         final JLabel[][] slots = new JLabel[row][col];
         final JButton[] buttons = new JButton[row];
-        //cicle use to create the buttons
+        //cicle used to create the buttons
         for (int i = 0; i < row; i++) {
             buttons[i] = new JButton("" + (i + 1));
             buttons[i].setActionCommand("" + i);
@@ -44,8 +53,9 @@ public class ViewImpl implements View {
             }
         }
         //settings of the frame
+        frame.setJMenuBar(menuBar);
         frame.setContentPane(panel);
-        frame.setSize(700, 600);
+        frame.setSize(WINDOWDIMENSION);
         frame.setVisible(true);
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -61,4 +71,39 @@ public class ViewImpl implements View {
         // TODO Auto-generated method stub
         return null;
     }
+
+    private JMenuBar createMenuBar() {
+        JMenuBar menuBar = new JMenuBar(); //menubar
+        //file menu
+        JMenu file = new JMenu("File");
+        JMenu newGame = new JMenu("New Game");
+        JMenu exit = new JMenu("Exit");
+        JRadioButtonMenuItem connectFour = new JRadioButtonMenuItem("Forza 4");
+        JRadioButtonMenuItem connectFive = new JRadioButtonMenuItem("Forza 5");
+        ButtonGroup gameType = new ButtonGroup();
+        gameType.add(connectFour);
+        gameType.add(connectFive);
+        newGame.add(connectFour);
+        newGame.add(connectFive);
+        file.add(newGame);
+        file.addSeparator();
+        file.add(exit);
+        //Settings menu
+        JMenu settings = new JMenu("Settings");
+        JMenu radioButtonMenu = new JMenu("Difficulty");
+        JRadioButtonMenuItem easy = new JRadioButtonMenuItem("Easy");
+        JRadioButtonMenuItem normal = new JRadioButtonMenuItem("Normal");
+        JRadioButtonMenuItem hard = new JRadioButtonMenuItem("Hard");
+        ButtonGroup difficulty = new ButtonGroup();
+        difficulty.add(easy);
+        difficulty.add(normal);
+        difficulty.add(hard);
+        radioButtonMenu.add(easy);
+        radioButtonMenu.add(normal);
+        radioButtonMenu.add(hard);
+        settings.add(radioButtonMenu);
+        menuBar.add(file);
+        menuBar.add(settings);
+        return menuBar;
+    } 
 }
