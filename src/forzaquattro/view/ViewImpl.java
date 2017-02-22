@@ -3,6 +3,8 @@ package forzaquattro.view;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
@@ -10,6 +12,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JRadioButtonMenuItem;
 import javax.swing.SwingConstants;
@@ -77,7 +80,7 @@ public class ViewImpl implements View {
         //file menu
         JMenu file = new JMenu("File");
         JMenu newGame = new JMenu("New Game");
-        JMenu exit = new JMenu("Exit");
+        JMenuItem exit = new JMenuItem("Exit");
         JRadioButtonMenuItem connectFour = new JRadioButtonMenuItem("Forza 4");
         JRadioButtonMenuItem connectFive = new JRadioButtonMenuItem("Forza 5");
         ButtonGroup gameType = new ButtonGroup();
@@ -104,6 +107,13 @@ public class ViewImpl implements View {
         settings.add(radioButtonMenu);
         menuBar.add(file);
         menuBar.add(settings);
+        exit.addActionListener(new ExitActionListener());
         return menuBar;
     } 
+
+    private class ExitActionListener implements ActionListener {
+        public void actionPerformed(final ActionEvent e) {
+            System.exit(0);
+        }
+    }
 }
