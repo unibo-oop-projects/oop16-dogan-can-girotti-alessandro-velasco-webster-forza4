@@ -3,8 +3,6 @@ package forzaquattro.controller;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
-
-import forzaquattro.model.Board;
 import forzaquattro.model.BoardState;
 import forzaquattro.model.Game;
 import forzaquattro.model.GameType;
@@ -24,7 +22,12 @@ public class ControllerImpl implements Controller {
     private PlayerPiece currentPlayer = PlayerPiece.RED;    // Player1 starts the game and is always red
     private final Collection<View> views = Collections.synchronizedCollection(new LinkedList<>());
 
-
+    private static final int FORZA4 = 4;
+    private static final int FORZA5 = 5;
+    private static final int FORZA4ROWS = 7;
+    private static final int FORZA4COLS = 6;
+    private static final int FORZA5ROWS = 9;
+    private static final int FORZA5COLS = 7;
     /**
      * The constructor of the Controller.
      *          The Model passed as argument
@@ -36,12 +39,13 @@ public class ControllerImpl implements Controller {
     @Override
     public void setSettings(final int variant, final GameType gt, final Difficult d) {
         switch(variant) {
-            case 4:
-                    this.model = new Game(6, 7, gt);
-                    this.views.forEach(e -> e.drawTable(6, 7));
+            case FORZA4:
+                    this.model = new Game(FORZA4COLS, FORZA4ROWS, gt);
+                    this.views.forEach(e -> e.drawTable(FORZA4COLS, FORZA4ROWS));
                  break;
-            case 5:
-                this.model = new Game(7, 9, gt);
+            case FORZA5:
+                this.model = new Game(FORZA5COLS, FORZA5ROWS, gt);
+                this.views.forEach(e -> e.drawTable(FORZA5COLS, FORZA5ROWS));
             default:
         }
     }
@@ -49,7 +53,7 @@ public class ControllerImpl implements Controller {
     @Override
     public PlayerPiece getCurrentPlayer() {
 //      return this.model.getCurrentPlayer();
-        return null;
+        return this.currentPlayer;
     }
 
     @Override
