@@ -14,7 +14,13 @@ public interface Menu {
 
     /**
      * Shows the new game menu.
-     *      Options: Forza4 / Forza5 , PvsP, PvsC
+     *      Options: Forza4 / Forza5 , PvsP, PvsC  , Difficult (EASY, MEDIUM, HARD)
      */
     void showNewGameMenu();
+
+
+    /**
+     * Shows a window with the statistics.
+     */
+    void showStats();
 }
