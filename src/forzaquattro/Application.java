@@ -4,6 +4,8 @@ import forzaquattro.controller.Controller;
 import forzaquattro.controller.Controller.Difficult;
 import forzaquattro.controller.ControllerImpl;
 import forzaquattro.model.GameType;
+import forzaquattro.view.Menu;
+import forzaquattro.view.MenuImpl;
 import forzaquattro.view.View;
 import forzaquattro.view.ViewImpl;
 
@@ -32,6 +34,10 @@ public final class Application {
         GameType g = GameType.PvsC;
         Difficult d = Difficult.EASY;
         c.setSettings(4, g, d);
+        
+        
+        Menu menu = new MenuImpl();
+        menu.showMenu();
 
     }
 
