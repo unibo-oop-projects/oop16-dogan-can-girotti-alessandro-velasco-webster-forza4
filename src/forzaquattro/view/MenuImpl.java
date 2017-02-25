@@ -1,5 +1,6 @@
 package forzaquattro.view;
 
+import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -15,6 +16,10 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.border.TitledBorder;
 
+import forzaquattro.controller.Controller;
+import forzaquattro.controller.Controller.Difficult;
+import forzaquattro.model.GameType;
+
 
 /**
  * Implementations of the menus of the game.
@@ -22,16 +27,31 @@ import javax.swing.border.TitledBorder;
  */
 public final class MenuImpl implements Menu {
 
+    private final Controller controller;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private static final double MENU_PERC_WIDTH = 0.15;
     private static final double MENU_PERC_HEIGHT = 0.15;
     private static final double NEWGAME_PERC_WIDTH = 0.20;
-    private static final double NEWGAME_PERC_HEIGHT = 0.15;
+    private static final double NEWGAME_PERC_HEIGHT = 0.18;
+    private static final int PVSC_MNEMONIC = 1;
+//    private static final int PVSP_MNEMONIC = 2;
+    private static final int FORZA4_MNEMONIC = 4;
+    private static final int FORZA5_MNEMONIC = 5;
+    private static final int EASY_MNEMONIC = 6;
+    private static final int MEDIUM_MNEMONIC = 7;
+//    private static final int HARD_MNEMONIC = 8;
+
     private final JFrame menuFrame = new JFrame("Forza4-5");
     private final JFrame newGameFrame = new JFrame("Forza4-5  -  New Game");
 
-//    public MenuImpl() {
-//    }
+    /**
+     * This is only to get the controller reference.
+     * @param c
+     *          The controller to which communicate the settings of the game.
+     */
+    public MenuImpl(final Controller c) {
+        this.controller = c;
+    }
     @Override
     public void showMenu() {
         this.menuFrame.setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
@@ -91,13 +111,21 @@ public final class MenuImpl implements Menu {
         final JPanel mainPanel = new JPanel();
         final JPanel variantPanel = new JPanel();   // Forza4 or Forza5
         final JPanel vsPanel = new JPanel();        // PvsP or PvsC
+        final JPanel difficultPanel = new JPanel(); // Easy, Medium or Hard
 
-        final JRadioButton forza4Button = new JRadioButton("Forza4");
-        final JRadioButton forza5Button = new JRadioButton("Forza5");
-        final JRadioButton playerVsPlayer = new JRadioButton("Player vs Player");
+        final JButton startButton = new JButton("Start Game");
+        final JRadioButton forza4Button = new JRadioButton("Forza 4");
+        forza4Button.setMnemonic(FORZA4_MNEMONIC);
+        final JRadioButton forza5Button = new JRadioButton("Forza 5");
+        forza5Button.setMnemonic(FORZA5_MNEMONIC);
         final JRadioButton playerVsComputer = new JRadioButton("Player vs Computer");
+        final JRadioButton playerVsPlayer = new JRadioButton("Player vs Player");
+        final JRadioButton easyButton = new JRadioButton("EASY");
+        final JRadioButton mediumButton = new JRadioButton("MEDIUM");
+        final JRadioButton hardButton = new JRadioButton("HARD");
         final ButtonGroup bgVariant = new ButtonGroup();
         final ButtonGroup bgVs = new ButtonGroup();
+        final ButtonGroup bgDiffucult = new ButtonGroup();
 
         bgVariant.add(forza4Button);
         bgVariant.add(forza5Button);
@@ -105,31 +133,57 @@ public final class MenuImpl implements Menu {
         bgVs.add(playerVsPlayer);
         bgVs.add(playerVsComputer);
 
+        bgDiffucult.add(easyButton);
+        bgDiffucult.add(mediumButton);
+        bgDiffucult.add(hardButton);
+
         mainPanel.setBorder(new TitledBorder("Game Options")); 
+        mainPanel.setLayout(new BorderLayout());
 
         variantPanel.setBorder(new TitledBorder("Variant"));
         variantPanel.setLayout(new GridBagLayout());
-        GridBagConstraints cnst = new GridBagConstraints(); 
+        vsPanel.setBorder(new TitledBorder("VS"));
+        vsPanel.setLayout(new GridBagLayout());
+        difficultPanel.setBorder(new TitledBorder("Difficult"));
+        difficultPanel.setLayout(new GridBagLayout());
+
+        final GridBagConstraints cnst = new GridBagConstraints(); 
         cnst.gridy = 0; // riga 1
         cnst.insets = new Insets(3, 3, 3, 3);
         cnst.fill = GridBagConstraints.HORIZONTAL; 
         variantPanel.add(forza4Button, cnst); 
+        vsPanel.add(playerVsComputer, cnst);
+        difficultPanel.add(easyButton, cnst);
         cnst.gridy++; // riga 2
         variantPanel.add(forza5Button, cnst);
-
-
-        cnst = new GridBagConstraints(); 
-        cnst.gridy = 0; // riga 1
-        cnst.insets = new Insets(3, 3, 3, 3);
-        cnst.fill = GridBagConstraints.HORIZONTAL; 
         vsPanel.add(playerVsPlayer, cnst);
-        cnst.gridy++; // riga 2
-        vsPanel.add(playerVsComputer, cnst);
+        difficultPanel.add(mediumButton, cnst);
+        cnst.gridy++; // riga 3
+        difficultPanel.add(hardButton, cnst);
+
+        mainPanel.add(variantPanel, BorderLayout.WEST);
+        mainPanel.add(vsPanel, BorderLayout.CENTER);
+        mainPanel.add(difficultPanel, BorderLayout.EAST);
+        mainPanel.add(startButton, BorderLayout.SOUTH);
+
+        forza4Button.setSelected(true);     // Default config: forza4, Player vs Computer, difficult Hard
+        playerVsComputer.setSelected(true);
+        hardButton.setSelected(true);
 
 
-        mainPanel.add(variantPanel);
-        mainPanel.add(vsPanel);
+        startButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(final ActionEvent e) {
+                int variant = bgVariant.getSelection().getMnemonic();
+                GameType gt = bgVs.getSelection().getMnemonic() == PVSC_MNEMONIC ? GameType.PvsC : GameType.PvsP;
 
+                int dMnem = bgDiffucult.getSelection().getMnemonic();
+                Controller.Difficult d = dMnem == EASY_MNEMONIC ? Difficult.EASY : dMnem == MEDIUM_MNEMONIC ? Difficult.MEDIUM : Difficult.HARD;
+
+                MenuImpl.this.newGameFrame.setVisible(false);
+                MenuImpl.this.controller.setSettings(variant, gt, d);
+            }
+        });
         this.newGameFrame.getContentPane().add(mainPanel);
 
         this.newGameFrame.setResizable(false);
