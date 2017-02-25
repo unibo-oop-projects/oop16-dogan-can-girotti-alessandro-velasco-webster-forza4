@@ -35,7 +35,7 @@ public final class Application {
         Difficult d = Difficult.EASY;
         c.setSettings(4, g, d);
 
-        Menu menu = new MenuImpl();
+        Menu menu = new MenuImpl(c);
         menu.showMenu();
 
     }

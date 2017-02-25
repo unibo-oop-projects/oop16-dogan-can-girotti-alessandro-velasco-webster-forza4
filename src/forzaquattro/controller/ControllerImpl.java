@@ -18,7 +18,7 @@ import forzaquattro.view.View;
  */
 public class ControllerImpl implements Controller {
 
-    private Game model = null;
+    private Game model;
     private PlayerPiece currentPlayer = PlayerPiece.RED;    // Player1 starts the game and is always red
     private final Collection<View> views = Collections.synchronizedCollection(new LinkedList<>());
 
