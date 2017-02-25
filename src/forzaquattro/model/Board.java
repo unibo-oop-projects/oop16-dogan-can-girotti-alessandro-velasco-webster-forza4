@@ -8,7 +8,7 @@ public interface Board {
     /**
      * 
      * Place player piece to given column.
-     * @param col - column where to draw player piece [1 - colSize()]assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.
+     * @param col - column where to draw player piece [0 ; colSize() - 1]assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.
      * @param piece - player piece to draw.
      * @return - true if operation succeed otherwise false when the row is full.
      */
@@ -64,4 +64,9 @@ public interface Board {
      * @return - .
      */
     Boolean isEmpty();
+
+    /**
+     * draw board console.
+     */
+    void drawBoard();
 }

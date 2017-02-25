@@ -44,16 +44,11 @@ public class BoardImpl implements Board {
 
     @Override
     public boolean addmove(final int col, final PlayerPiece piece) {
-        int c = col - 1;
-        if (c < 0) {
-            return false;
-        }
-        // TODO Auto-generated method stub
         for (int i = 0; i < this.maxRow; i++) {
             List<String> subList = this.board.get(i);
-            if (subList.get(c) == "-") {
-                subList.set(c, Utility.getColorPieceEquivalentInChar(piece));
-                this.lastMove = c;
+            if (subList.get(col) == "-") {
+                subList.set(col, Utility.getColorPieceEquivalentInChar(piece));
+                this.lastMove = col;
                 return true;
             }
         }
@@ -248,5 +243,14 @@ public class BoardImpl implements Board {
             }
         }
         return empty;
+    }
+    
+    @Override
+    public void drawBoard() {
+        for (int i = this.maxRow - 1; i >= 0; i--) {
+            List<String> item = this.board.get(i);
+            item.forEach(c -> System.out.println(c));
+            System.out.println();
+        }
     }
 }
