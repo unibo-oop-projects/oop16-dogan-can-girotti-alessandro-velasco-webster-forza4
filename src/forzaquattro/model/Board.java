@@ -8,7 +8,7 @@ public interface Board {
     /**
      * 
      * Place player piece to given column.
-     * @param col - column where to draw player piece.
+     * @param col - column where to draw player piece [1 - colSize()]assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.
      * @param piece - player piece to draw.
      * @return - true if operation succeed otherwise false when the row is full.
      */
@@ -53,10 +53,15 @@ public interface Board {
      * @return - list of all moves done.
      */
     List<Integer> getMovesMade();
-    
     /**
      * tells if current board is already full.
      * @return - <code>true</code> if full otherwise <code>false</code>.
      */
     Boolean isFull();
+
+    /**
+     * for test only.
+     * @return - .
+     */
+    Boolean isEmpty();
 }

@@ -2,7 +2,10 @@ package forzaquattro.model;
 
 import java.util.List;
 import java.util.ArrayList;
-import forzaquattro.utils.Utility;;
+import java.util.Iterator;
+
+import forzaquattro.utils.Utility;
+
 /**
  * Board Implementation.
  */
@@ -41,11 +44,16 @@ public class BoardImpl implements Board {
 
     @Override
     public boolean addmove(final int col, final PlayerPiece piece) {
+        int c = col - 1;
+        if (c < 0) {
+            return false;
+        }
         // TODO Auto-generated method stub
         for (int i = 0; i < this.maxRow; i++) {
             List<String> subList = this.board.get(i);
-            if (subList.get(col) == "-") {
-                subList.set(col, Utility.getColorPieceEquivalentInChar(piece));
+            if (subList.get(c) == "-") {
+                subList.set(c, Utility.getColorPieceEquivalentInChar(piece));
+                this.lastMove = c;
                 return true;
             }
         }
@@ -57,7 +65,7 @@ public class BoardImpl implements Board {
         for (int i = 0; i < this.maxRow; i++) {
             for (int j = 0; j < this.maxCol; j++) {
                 String p = this.board.get(i).get(j);
-                BoardState state = this.checkVertical(p, i, j);
+                BoardState state = this.checkHorizontal(p, i, j);
                 if (state != BoardState.STILL_PLAYING) {
                     return state;
                 }
@@ -125,7 +133,7 @@ public class BoardImpl implements Board {
         // TODO Auto-generated method stub
         return this.maxCol * this.maxRow == this.moveCount();
     }
-    
+
     /**
      * 
      * @return
@@ -227,5 +235,18 @@ public class BoardImpl implements Board {
             return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
         }
         return BoardState.STILL_PLAYING; 
+    }
+
+    @Override
+    public Boolean isEmpty() {
+        Boolean empty = true;
+        for (Iterator<List<String>> i = this.board.iterator(); i.hasNext();) {
+            List<String> item = i.next();
+            empty = !item.stream().anyMatch(c -> c != "-");
+            if (!empty) {
+                break;
+            }
+        }
+        return empty;
     }
 }
