@@ -22,33 +22,35 @@ public class ViewImpl implements View {
     private static final String FRAMENAMEFQ = "Forza 4";
     private static final String FRAMENAMEFC = "Forza 5";
     private static final Dimension WINDOWDIMENSION = new Dimension(700, 600); 
-    private static final int F4ROW = 7;
-    private static final int F4COL = 6;
+    private static final int F4ROW = 6;
+    private static final int F4COL = 7;
+    private static final int F5ROW = 7;
+    private static final int F5COL = 9;
     private JFrame frame;
 
     @Override
     public void drawTable(final int col, final int row) {
         if (row == F4ROW && col == F4COL) {
-            frame = new JFrame(FRAMENAMEFQ);
+            frame = new JFrame(FRAMENAMEFQ); //forza4
         } else {
-            frame = new JFrame(FRAMENAMEFC);
+            frame = new JFrame(FRAMENAMEFC); //forza5
         }
         final JMenuBar menuBar = createMenuBar();
-        GridLayout grid = new GridLayout(row, col);
+        GridLayout grid = new GridLayout(row + 1, col);
         final JPanel panel = new JPanel();
         panel.setLayout(grid);
         final JLabel[][] slots = new JLabel[row][col];
-        final JButton[] buttons = new JButton[row];
+        final JButton[] buttons = new JButton[col];
         //cicle used to create the buttons
-        for (int i = 0; i < row; i++) {
+        for (int i = 0; i < col; i++) {
             buttons[i] = new JButton("" + (i + 1));
             buttons[i].setActionCommand("" + i);
             //TODO ActionListener
             panel.add(buttons[i]);
         }
         //cicle used to fill the grid with JLabel
-        for (int c = 0; c < col; c++) {
-            for (int r = 0; r < row; r++) {
+        for (int r = 0; r < row; r++) {
+            for (int c = 0; c < col; c++) {
                 slots[r][c] = new JLabel();
                 slots[r][c].setHorizontalAlignment(SwingConstants.CENTER);
                 slots[r][c].setBorder(new LineBorder(Color.black));
@@ -108,9 +110,26 @@ public class ViewImpl implements View {
         menuBar.add(file);
         menuBar.add(settings);
         exit.addActionListener(new ExitActionListener());
+        connectFour.addActionListener(new ConnectFourActionListener());
+        connectFive.addActionListener(new ConnectFiveActionListener());
         return menuBar;
     } 
 
+    //ActionListener of the connect4 button
+    private class ConnectFourActionListener implements ActionListener {
+        public void actionPerformed(final ActionEvent e) {
+            drawTable(F4COL, F4ROW);
+        }
+    }
+
+    //ActionListener of the connect5 button
+    private class ConnectFiveActionListener implements ActionListener {
+        public void actionPerformed(final ActionEvent e) {
+            drawTable(F5COL, F5ROW);
+        }
+    }
+
+    //ActionListener of the Exit button
     private class ExitActionListener implements ActionListener {
         public void actionPerformed(final ActionEvent e) {
             System.exit(0);
