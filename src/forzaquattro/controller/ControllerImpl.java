@@ -24,10 +24,10 @@ public class ControllerImpl implements Controller {
 
     private static final int FORZA4 = 4;
     private static final int FORZA5 = 5;
-    private static final int FORZA4ROWS = 7;
-    private static final int FORZA4COLS = 6;
-    private static final int FORZA5ROWS = 9;
-    private static final int FORZA5COLS = 7;
+    private static final int FORZA4ROWS = 6;
+    private static final int FORZA4COLS = 7;
+    private static final int FORZA5ROWS = 7;
+    private static final int FORZA5COLS = 9;
     /**
      * The constructor of the Controller.
      *          The Model passed as argument
