@@ -34,8 +34,7 @@ public final class Application {
         GameType g = GameType.PvsC;
         Difficult d = Difficult.EASY;
         c.setSettings(4, g, d);
-        
-        
+
         Menu menu = new MenuImpl();
         menu.showMenu();
 
