@@ -8,6 +8,7 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Optional;
 
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
@@ -41,8 +42,8 @@ public final class MenuImpl implements Menu {
     private static final int MEDIUM_MNEMONIC = 7;
 //    private static final int HARD_MNEMONIC = 8;
 
-    private final JFrame menuFrame = new JFrame("Forza4-5");
-    private final JFrame newGameFrame = new JFrame("Forza4-5  -  New Game");
+    private Optional<JFrame> menuFrame;
+    private Optional<JFrame> newGameFrame;
 
     /**
      * This is only to get the controller reference.
@@ -50,12 +51,21 @@ public final class MenuImpl implements Menu {
      *          The controller to which communicate the settings of the game.
      */
     public MenuImpl(final Controller c) {
+        this.menuFrame = Optional.ofNullable(null);
+        this.newGameFrame = Optional.ofNullable(null);
         this.controller = c;
     }
     @Override
     public void showMenu() {
-        this.menuFrame.setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
-        this.menuFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        if (this.menuFrame.isPresent()) { // If menu is already created show it and don't repeat instructions
+            this.menuFrame.get().setVisible(true);
+            System.out.println("Menu already created, showing..."); // log for testing
+            return;
+        }
+        System.out.println("Creating menu..."); // log for testing
+        this.menuFrame = Optional.of(new JFrame("Forza4-5"));
+        this.menuFrame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
+        this.menuFrame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final JPanel panel = new JPanel();
         final JButton newGame = new JButton("New Game");
         final JButton stats = new JButton("Statistics");
@@ -65,7 +75,7 @@ public final class MenuImpl implements Menu {
 
             @Override
             public void actionPerformed(final ActionEvent e) {
-                MenuImpl.this.menuFrame.setVisible(false);
+                MenuImpl.this.menuFrame.get().setVisible(false);
                 MenuImpl.this.showNewGameMenu();
             }
         });
@@ -97,17 +107,25 @@ public final class MenuImpl implements Menu {
         cnst.gridy++; // riga 3
         panel.add(exit, cnst);
 
-        this.menuFrame.setResizable(false);
-        this.menuFrame.getContentPane().add(panel);
+        this.menuFrame.get().setResizable(false);
+        this.menuFrame.get().getContentPane().add(panel);
 
-        this.menuFrame.setLocationRelativeTo(null);
-        this.menuFrame.setVisible(true);
+        this.menuFrame.get().setLocationRelativeTo(null);
+        this.menuFrame.get().setVisible(true);
     }
 
     @Override
     public void showNewGameMenu() {
-        this.newGameFrame.setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH), (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
-        this.newGameFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        if (this.newGameFrame.isPresent()) {
+            this.newGameFrame.get().setVisible(true);
+            System.out.println("New Game menu already created, showing..."); // log for testing
+            return;
+        }
+        System.out.println("Creating New Game menu...");
+        this.newGameFrame = Optional.of(new JFrame("Forza4-5  -  New Game"));
+        this.newGameFrame.get().setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH), 
+                        (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
+        this.newGameFrame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final JPanel mainPanel = new JPanel();
         final JPanel variantPanel = new JPanel();   // Forza4 or Forza5
         final JPanel vsPanel = new JPanel();        // PvsP or PvsC
@@ -180,16 +198,16 @@ public final class MenuImpl implements Menu {
                 int dMnem = bgDiffucult.getSelection().getMnemonic();
                 Controller.Difficult d = dMnem == EASY_MNEMONIC ? Difficult.EASY : dMnem == MEDIUM_MNEMONIC ? Difficult.MEDIUM : Difficult.HARD;
 
-                MenuImpl.this.newGameFrame.setVisible(false);
+                MenuImpl.this.newGameFrame.get().setVisible(false);
                 MenuImpl.this.controller.setSettings(variant, gt, d);
             }
         });
-        this.newGameFrame.getContentPane().add(mainPanel);
+        this.newGameFrame.get().getContentPane().add(mainPanel);
 
-        this.newGameFrame.setResizable(false);
-        this.newGameFrame.getContentPane().add(mainPanel);
-        this.newGameFrame.setLocationRelativeTo(null);
-        this.newGameFrame.setVisible(true);
+        this.newGameFrame.get().setResizable(false);
+        this.newGameFrame.get().getContentPane().add(mainPanel);
+        this.newGameFrame.get().setLocationRelativeTo(null);
+        this.newGameFrame.get().setVisible(true);
     }
 
     @Override
