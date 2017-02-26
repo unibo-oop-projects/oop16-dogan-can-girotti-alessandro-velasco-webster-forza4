@@ -18,10 +18,12 @@ public interface View {
 
     /**
      * Method called when player moves.
+     * @param row
+     *          the row of the current move
      * @param col
      *          the column of the current move
      */
-    void drawMove(int col);
+    void drawMove(int col, int row);
 
     /**
      * Method called by the controller when the match is finished.
