@@ -32,7 +32,11 @@ public final class MenuImpl implements Menu {
     private static final double MENU_PERC_WIDTH = 0.2;
     private static final double MENU_PERC_HEIGHT = 0.2;
     private static final double NEWGAME_PERC_WIDTH = 0.25;
+<<<<<<< HEAD
     private static final double NEWGAME_PERC_HEIGHT = 0.23;
+=======
+    private static final double NEWGAME_PERC_HEIGHT = 0.2;
+>>>>>>> 72afa3ee7be3267f67c51ea7476c49ce9a72f149
     private static final int PVSC_MNEMONIC = 1;
 //    private static final int PVSP_MNEMONIC = 2;
     private static final int FORZA4_MNEMONIC = 4;
