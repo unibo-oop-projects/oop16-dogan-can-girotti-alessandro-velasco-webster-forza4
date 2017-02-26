@@ -15,26 +15,28 @@ public class Test {
          * - - - - - - - 
          * - - - - - - - 
          * - - - - - - -
-         * Y Y - - - - -
-         * Y Y Y R - - -
+         * Y - - - - - -
+         * Y Y Y - - - -
          * R Y R R R R -
          */
-        b.addmove(1, PlayerPiece.RED);
+        b.addmove(0, PlayerPiece.RED);
+        b.addmove(0, PlayerPiece.YELLOW);
+        b.addmove(2, PlayerPiece.RED);
         b.addmove(1, PlayerPiece.YELLOW);
         b.addmove(3, PlayerPiece.RED);
-        b.addmove(2, PlayerPiece.YELLOW);
+        b.addmove(0, PlayerPiece.YELLOW);
         b.addmove(4, PlayerPiece.RED);
         b.addmove(1, PlayerPiece.YELLOW);
         b.addmove(5, PlayerPiece.RED);
-        b.addmove(2, PlayerPiece.YELLOW);
-        b.addmove(6, PlayerPiece.RED);
         // horizontal check state test
         assertEquals(BoardState.REDWON, b.boardState());
+        b.reset();
     }
     
     @org.junit.Test
     public void VerticalTest() {
         Board b = new BoardImpl(6, 7);
+        assertEquals(true, b.isEmpty());
         /*
          * 
          * 
@@ -45,20 +47,21 @@ public class Test {
          * Y Y - - R - -
          * R Y R R R - -
          */
-        b.addmove(1, PlayerPiece.RED);
+        b.addmove(0, PlayerPiece.RED);
+        b.addmove(0, PlayerPiece.YELLOW);
+        b.addmove(2, PlayerPiece.RED);
         b.addmove(1, PlayerPiece.YELLOW);
         b.addmove(3, PlayerPiece.RED);
-        b.addmove(2, PlayerPiece.YELLOW);
+        b.addmove(0, PlayerPiece.YELLOW);
         b.addmove(4, PlayerPiece.RED);
         b.addmove(1, PlayerPiece.YELLOW);
-        b.addmove(5, PlayerPiece.RED);
-        b.addmove(2, PlayerPiece.YELLOW);
-        b.addmove(5, PlayerPiece.RED);
-        b.addmove(1, PlayerPiece.YELLOW);
-        b.addmove(5, PlayerPiece.RED);
-        b.addmove(1, PlayerPiece.YELLOW);
+        b.addmove(4, PlayerPiece.RED);
+        b.addmove(0, PlayerPiece.YELLOW);
+        b.addmove(4, PlayerPiece.RED);
+        b.addmove(0, PlayerPiece.YELLOW);
         // horizontal check state test
         assertEquals(BoardState.YELLOWWON, b.boardState());
+        b.reset();
     }
 
     @org.junit.Test
