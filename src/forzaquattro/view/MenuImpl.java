@@ -29,10 +29,10 @@ public final class MenuImpl implements Menu {
 
     private final Controller controller;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final double MENU_PERC_WIDTH = 0.15;
-    private static final double MENU_PERC_HEIGHT = 0.15;
-    private static final double NEWGAME_PERC_WIDTH = 0.20;
-    private static final double NEWGAME_PERC_HEIGHT = 0.18;
+    private static final double MENU_PERC_WIDTH = 0.2;
+    private static final double MENU_PERC_HEIGHT = 0.2;
+    private static final double NEWGAME_PERC_WIDTH = 0.25;
+    private static final double NEWGAME_PERC_HEIGHT = 0.23;
     private static final int PVSC_MNEMONIC = 1;
 //    private static final int PVSP_MNEMONIC = 2;
     private static final int FORZA4_MNEMONIC = 4;
