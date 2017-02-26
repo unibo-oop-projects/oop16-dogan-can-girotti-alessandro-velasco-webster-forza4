@@ -31,9 +31,9 @@ public final class Application {
         c.registerView(v);
 
         //Theese are for starting application before the Game Menu is implemented in View. (and also for testing purposes)
-        GameType g = GameType.PvsC;
-        Difficult d = Difficult.EASY;
-        c.setSettings(4, g, d);
+//        GameType g = GameType.PvsC;
+//        Difficult d = Difficult.EASY;
+//        c.setSettings(4, g, d);
 
         Menu menu = new MenuImpl(c);
         menu.showMenu();
