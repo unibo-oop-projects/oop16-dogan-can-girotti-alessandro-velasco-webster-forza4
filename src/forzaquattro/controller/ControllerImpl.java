@@ -8,6 +8,7 @@ import forzaquattro.model.Game;
 import forzaquattro.model.GameType;
 import forzaquattro.model.PlayerPiece;
 import forzaquattro.utils.MoveException;
+import forzaquattro.utils.Utility;
 import forzaquattro.view.View;
 
 /**
@@ -61,7 +62,7 @@ public class ControllerImpl implements Controller {
     public void newMove(final int col) {
         try {
             int row = this.model.setMove(col, this.getCurrentPlayer());
-            this.currentPlayer = this.currentPlayer == PlayerPiece.RED ? PlayerPiece.YELLOW : PlayerPiece.RED;
+            this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
             this.views.forEach(e -> e.drawMove(col, row));
 
         } catch (MoveException e) {
