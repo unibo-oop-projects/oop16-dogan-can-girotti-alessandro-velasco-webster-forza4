@@ -2,8 +2,6 @@ package forzaquattro;
 
 import forzaquattro.controller.Controller;
 import forzaquattro.controller.ControllerImpl;
-import forzaquattro.view.Menu;
-import forzaquattro.view.MenuImpl;
 import forzaquattro.view.View;
 import forzaquattro.view.ViewImpl;
 
@@ -22,13 +20,12 @@ public final class Application {
      *              unused
      */
     public static void main(final String[] args) {
-        System.out.println("Starting Forza4 application...");
+        System.out.println("Starting Forza4 application...");   // log
 
         Controller c = new ControllerImpl();
         View v = new ViewImpl(c);
         c.registerView(v);
-        Menu menu = new MenuImpl(c);
-        menu.showMenu();
+        v.getMenu().showMenu();
 
     }
 
