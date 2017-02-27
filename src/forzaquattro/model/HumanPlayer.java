@@ -1,4 +1,5 @@
 package forzaquattro.model;
+import forzaquattro.utils.MoveException;
 
 /**
  * this Model is the implementation on Player Interface and
@@ -7,8 +8,6 @@ package forzaquattro.model;
 public class HumanPlayer implements Player {
 
     private PlayerPiece piece;
-    private int move;
-
     private String playerName;
 
     /**
@@ -22,12 +21,12 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public Boolean makeMove(final Game currentGame) {
+    public int makeMove(final int col, final Game currentGame) throws MoveException {
         // TODO Auto-generated method stub
         if (currentGame == null) {
             throw new IllegalArgumentException("currentGame " + null);
         }
-        return currentGame.setMove(this.move, this.piece);
+        return currentGame.setMove(col, this.piece);
     }
 
     @Override
@@ -47,7 +46,7 @@ public class HumanPlayer implements Player {
      */
     @Override
     public String toString() {
-        return "Player " + this.playerName + " [c=" + this.piece + ", nextMoveCol=" + this.move + "]";
+        return "Player " + this.playerName + " [c=" + this.piece + "]";
     }
 
     @Override
@@ -57,9 +56,9 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public void setPlayerMove(final int col) {
-        // TODO Auto-generated method stub
-        this.move = col;
+    public int makeMove(final Game current) throws MoveException {
+        // not implemented. this method is used by ComputerPlayer.
+        return -1;
     }
 
 }

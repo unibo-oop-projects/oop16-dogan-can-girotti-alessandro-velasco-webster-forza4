@@ -1,6 +1,6 @@
 package forzaquattro.model;
 import java.util.List;
-
+import forzaquattro.utils.MoveException;;
 /**
  * Board Interface.
  */
@@ -11,8 +11,9 @@ public interface Board {
      * @param col - column where to draw player piece [0 ; colSize() - 1]assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.
      * @param piece - player piece to draw.
      * @return - true if operation succeed otherwise false when the row is full.
+     * @throws MoveException - .
      */
-    boolean addmove(int col, PlayerPiece piece);
+    int addmove(int col, PlayerPiece piece) throws MoveException;
     /**
      * 
      * @return - <code>STILL_PLAYING</code> if the current board is still playable.

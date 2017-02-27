@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 import forzaquattro.utils.Utility;
+import forzaquattro.utils.MoveException;
 
 /**
  * Board Implementation.
@@ -16,6 +17,7 @@ public class BoardImpl implements Board {
     private int maxCol;
     private int lastMove;
     private List<Integer> movesHistory;
+    private PlayerPiece pp;
 
     /**
      * BoardImpl constructor.
@@ -23,7 +25,6 @@ public class BoardImpl implements Board {
      * @param col - board max column(width).
      */
     public BoardImpl(final int row, final int col) {
-        // TODO Auto-generated method stub
         this.maxRow = row;
         this.maxCol = col;
         this.movesHistory = new ArrayList<Integer>();
@@ -43,23 +44,32 @@ public class BoardImpl implements Board {
     }
 
     @Override
-    public boolean addmove(final int col, final PlayerPiece piece) {
+    public int addmove(final int col, final PlayerPiece piece) throws MoveException {
+        if (pp == piece) {
+            throw new MoveException("Un giocatore non puo' giocare 2 volte di seguito!");
+        }
+        if (col < 0 || col >= this.maxCol) {
+            throw new MoveException("Colonna non valida! Impostare colonna con valore tra 0 e " + (this.maxCol - 1));
+        }
+
         for (int i = 0; i < this.maxRow; i++) {
             List<String> subList = this.board.get(i);
             if (subList.get(col) == "-") {
                 subList.set(col, Utility.getColorPieceEquivalentInChar(piece));
                 this.lastMove = col;
-                return true;
+                pp = piece;
+                return i;
             }
         }
-        return false;
+        throw new MoveException("Colonna piena!");
     }
 
     @Override
     public BoardState boardState() {
         for (int i = 0; i < this.maxRow; i++) {
             for (int j = 0; j < this.maxCol; j++) {
-                String p = this.board.get(i).get(j);
+                List<String> s = this.board.get(i);
+                String p = s.get(j);
                 BoardState state = this.checkHorizontal(p, i, j);
                 if (state != BoardState.STILL_PLAYING) {
                     return state;
@@ -82,19 +92,16 @@ public class BoardImpl implements Board {
 
     @Override
     public int colSize() {
-        // TODO Auto-generated method stub
         return this.maxCol;
     }
 
     @Override
     public int rowSize() {
-        // TODO Auto-generated method stub
         return this.maxRow;
     }
 
     @Override
     public void reset() {
-        // TODO Auto-generated method stub
         for (int i = 0; i < this.maxRow; i++) {
             List<String> subList = this.board.get(i);
             for (int j = 0; j < this.maxCol; j++) {
@@ -107,25 +114,21 @@ public class BoardImpl implements Board {
 
     @Override
     public int getLastMove() {
-        // TODO Auto-generated method stub
         return this.lastMove;
     }
 
     @Override
     public int moveCount() {
-        // TODO Auto-generated method stub
         return this.movesHistory.size();
     }
 
     @Override
     public List<Integer> getMovesMade() {
-        // TODO Auto-generated method stub
         return this.movesHistory;
     }
 
     @Override
     public Boolean isFull() {
-        // TODO Auto-generated method stub
         return this.maxCol * this.maxRow == this.moveCount();
     }
 
@@ -164,23 +167,28 @@ public class BoardImpl implements Board {
         int count = 0;
         int j = row;
         // from down -> up;
-        while (j < this.maxRow && this.board.get(j).get(col) == currpiece && count < 4) {
+        while (j < this.maxRow && (this.board.get(j)).get(col) == currpiece && count < 4) {
+            System.out.print(this.board.get(j).get(col));
             count++;
             j++;
         }
+        System.out.println();
         j = row;
         // from up -> down
         while (j >= 0 && this.board.get(j).get(col) == currpiece && count < 4) {
+            System.out.print(this.board.get(j).get(col));
             j--;
             count++;
         }
         if (count == 4) {
-            //
+            this.drawBoard();
             PlayerPiece p = Utility.convertCharIntoPlayerPiece(currpiece);
             return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
         }
+        System.out.println();
         return BoardState.STILL_PLAYING;
     }
+
     /**
      * 
      * @return
@@ -244,12 +252,12 @@ public class BoardImpl implements Board {
         }
         return empty;
     }
-    
+
     @Override
     public void drawBoard() {
         for (int i = this.maxRow - 1; i >= 0; i--) {
             List<String> item = this.board.get(i);
-            item.forEach(c -> System.out.println(c));
+            item.forEach(c -> System.out.print(c));
             System.out.println();
         }
     }

@@ -1,5 +1,6 @@
 package forzaquattro.model;
-import forzaquattro.utils.Utility;;
+
+import forzaquattro.utils.MoveException;
 /**
  * this model holds game logic and data.
  */
@@ -42,12 +43,9 @@ public class Game {
     }
 
     /**
-     * 
-     * @param col
-     * @param piece
-     * @return
+     * {@inheritDoc}
      */
-    public Boolean setMove(final int col, final PlayerPiece piece) {
+    public int setMove(final int col, final PlayerPiece piece) throws MoveException {
         return this.board.addmove(col, piece);
     }
 }
