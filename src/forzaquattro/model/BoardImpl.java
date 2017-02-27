@@ -3,7 +3,6 @@ package forzaquattro.model;
 import java.util.List;
 import java.util.stream.IntStream;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Iterator;
 
 import forzaquattro.utils.Utility;
@@ -57,7 +56,7 @@ public class BoardImpl implements Board {
         for (int i = 0; i < this.maxRow; i++) {
             List<Integer> subList = this.board.get(i);
             if (subList.get(col) == 0) {
-                subList.set(col, Utility.getColorPieceEquivalentInChar(piece));
+                subList.set(col, Utility.getColorPieceEquivalentInInt(piece));
                 this.lastMove = col;
                 pp = piece;
                 return i;
@@ -191,7 +190,7 @@ public class BoardImpl implements Board {
         }
         if (i >= 4 && col >= 4) {
             count = IntStream.range(row, row + 4)
-                            .map(r -> this.board.get(r).get((row + 4) - r -1))
+                            .map(r -> this.board.get(r).get((row + 4) - r - 1))
                             .sum();
             if (Math.abs(count) == 4) {
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
@@ -218,8 +217,9 @@ public class BoardImpl implements Board {
     public void drawBoard() {
         for (int i = this.maxRow - 1; i >= 0; i--) {
             List<Integer> item = this.board.get(i);
-            item.forEach(c -> System.out.print(c));
+            item.forEach(c -> System.out.print(Utility.intPlayerPieceToString(c)));
             System.out.println();
         }
+        System.out.println("-------------");
     }
 }

@@ -24,6 +24,7 @@ public class Test {
          * Y Y Y - - - -
          * R Y R R R R -
          */
+        System.out.println("horizontalTest");
         try {
             b.addmove(0, PlayerPiece.RED);
             b.addmove(0, PlayerPiece.YELLOW);
@@ -40,6 +41,7 @@ public class Test {
         }
         // horizontal check state test
         assertEquals(BoardState.REDWON, b.boardState());
+        b.drawBoard();
         b.reset();
     }
 
@@ -58,6 +60,7 @@ public class Test {
          * Y Y - - R - -
          * R Y R R R - -
          */
+        System.out.println("verticalTest");
         try {
             b.addmove(0, PlayerPiece.RED);
             b.addmove(0, PlayerPiece.YELLOW);
@@ -78,6 +81,7 @@ public class Test {
 
         // horizontal check state test
         assertEquals(BoardState.YELLOWWON, b.boardState());
+        b.drawBoard();
         b.reset();
     }
 
@@ -92,6 +96,7 @@ public class Test {
          * R Y Y - - - -
          * R R R Y - - -
          */
+        System.out.println("diagonalTestBackward");
         try {
             b.addmove(0, PlayerPiece.RED);
             b.addmove(3, PlayerPiece.YELLOW);
@@ -108,6 +113,7 @@ public class Test {
             e.printStackTrace();
         }
         assertEquals(BoardState.YELLOWWON, b.boardState());
+        b.drawBoard();
     }
     
     @org.junit.Test
@@ -121,6 +127,7 @@ public class Test {
          * - R Y R - - -
          * R Y Y Y - - -
          */
+        System.out.println("diagonalTestForward");
         try {
             b.addmove(0, PlayerPiece.RED);
             b.addmove(1, PlayerPiece.YELLOW);
@@ -138,6 +145,7 @@ public class Test {
             e.printStackTrace();
         }
         assertEquals(BoardState.REDWON, b.boardState());
+        b.drawBoard();
     }
 
     @org.junit.Test
