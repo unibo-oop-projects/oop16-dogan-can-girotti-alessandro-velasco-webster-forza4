@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 import forzaquattro.utils.Utility;
+import forzaquattro.utils.MoveException;
 
 /**
  * Board Implementation.
@@ -16,6 +17,7 @@ public class BoardImpl implements Board {
     private int maxCol;
     private int lastMove;
     private List<Integer> movesHistory;
+    private PlayerPiece pp;
 
     /**
      * BoardImpl constructor.
@@ -42,16 +44,24 @@ public class BoardImpl implements Board {
     }
 
     @Override
-    public boolean addmove(final int col, final PlayerPiece piece) {
+    public int addmove(final int col, final PlayerPiece piece) throws MoveException {
+        if (pp == piece) {
+            throw new MoveException("Un giocatore non puo' giocare 2 volte di seguito!");
+        }
+        if (col < 0 || col >= this.maxCol) {
+            throw new MoveException("Colonna non valida! Impostare colonna con valore tra 0 e " + (this.maxCol - 1));
+        }
+
         for (int i = 0; i < this.maxRow; i++) {
             List<String> subList = this.board.get(i);
             if (subList.get(col) == "-") {
                 subList.set(col, Utility.getColorPieceEquivalentInChar(piece));
                 this.lastMove = col;
-                return true;
+                pp = piece;
+                return i;
             }
         }
-        return false;
+        throw new MoveException("Colonna piena!");
     }
 
     @Override

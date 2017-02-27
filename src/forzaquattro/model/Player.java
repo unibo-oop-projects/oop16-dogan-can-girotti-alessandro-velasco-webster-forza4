@@ -3,23 +3,29 @@
  */
 package forzaquattro.model;
 
+import forzaquattro.utils.MoveException;
+
 /**
  *
  */
 public interface Player {
     /**
-     * this method update the current game by putting the piece to the selected column 
-     * set by the method setPlayerMove().
+     * this method update the current game by putting the piece to the selected column (col).
      * @param current - current game object.
-     * @return - <code>true</code> if move play is valid otherwise <code>false</code>..
+     * @return - <code>Row Number</code> if move play is valid.
+     * @throws MoveException -.
      */
-    Boolean makeMove(Game current);
+    int makeMove(Game current) throws MoveException;
 
     /**
-     * this method set where the player will drop his next piece.
+     * this method update the current game by putting the piece to the selected column (col).
      * @param col - number column where to drop piece.
+     * @param current - current game object.
+     * @return - <code>Row Number</code> if move play is valid.
+     * @throws MoveException -.
      */
-    void setPlayerMove(int col);
+    int makeMove(int col, Game current) throws MoveException;
+
     /**
      * @return if the current player is either human or computer.
      */

@@ -1,5 +1,7 @@
 package forzaquattro.model;
 
+import forzaquattro.utils.MoveException;
+
 /**
  * 
  */
@@ -46,7 +48,7 @@ public class ComputerPlayer implements Player {
     }
 
     @Override
-    public Boolean makeMove(final Game current) {
+    public int makeMove(final Game current) throws MoveException {
         if (current == null) {
             throw new IllegalArgumentException("currentGame " + null);
         }
@@ -54,15 +56,16 @@ public class ComputerPlayer implements Player {
         return current.setMove(this.move, this.piece);
     }
 
-    @Override
-    public void setPlayerMove(final int col) {
-        // no implementation since computer move is generated automatically.
-    }
-
     /**
      * this method will generate computer possible move
      */
     private void generateMove() {
 
+    }
+
+    @Override
+    public int makeMove(final int col, final Game current) throws MoveException {
+        // not implemented. this method is for human player
+        return -1;
     }
 }
