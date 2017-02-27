@@ -33,6 +33,20 @@ public interface View {
     MatchState matchFinished();
 
     /**
+     * Method called by the controller to get the option menu.
+     * @return
+     *          the option menu
+     */
+    Menu getMenu();
+
+    /**
+     * Method called by the View to set the option menu.
+     * @param menu
+     *              the option menu
+     */
+    void setMenu(Menu menu);
+
+    /**
      * States of the match when ended.
      *
      */

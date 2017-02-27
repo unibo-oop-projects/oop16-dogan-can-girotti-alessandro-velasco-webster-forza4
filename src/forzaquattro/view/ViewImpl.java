@@ -3,38 +3,39 @@ package forzaquattro.view;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JMenu;
-import javax.swing.JMenuBar;
-import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JRadioButtonMenuItem;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
 import forzaquattro.controller.Controller;
-import forzaquattro.controller.ControllerImpl;
-import forzaquattro.model.Board;
-import forzaquattro.model.BoardState;
-import forzaquattro.model.Player;
 import forzaquattro.model.PlayerPiece;
 
+/**
+ * 
+ * 
+ *
+ */
 public class ViewImpl implements View {
     private final Controller controller;
+    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    //private static final Dimension WINDOWDIMENSION = new Dimension(700, 600);
+    private static final double WIDTH_PERC = 0.5;
+    private static final double HEIGHT_PERC = 0.8;
     private static final String FRAMENAMEFQ = "Forza 4";
     private static final String FRAMENAMEFC = "Forza 5";
-    private static final Dimension WINDOWDIMENSION = new Dimension(700, 600);
     private static final int F4ROW = 6;
     private static final int F4COL = 7;
     //private static final int F5ROW = 7;
     //private static final int F5COL = 9;
+    private Menu menu;
+
     private JFrame frame;
     private JLabel[][] slots;
 
@@ -45,14 +46,15 @@ public class ViewImpl implements View {
      */
     public ViewImpl(final Controller ctrl) {
         this.controller = ctrl;
+        this.setMenu((new MenuImpl(ctrl)));
     }
 
     @Override
     public void drawTable(final int col, final int row) {
         if (row == F4ROW && col == F4COL) {
-            frame = new JFrame(FRAMENAMEFQ); // forza4
+            this.frame = new JFrame(FRAMENAMEFQ); // forza4
         } else {
-            frame = new JFrame(FRAMENAMEFC); // forza5
+            this.frame = new JFrame(FRAMENAMEFC); // forza5
         }
         GridLayout grid = new GridLayout(row + 1, col);
         final JPanel panel = new JPanel();
@@ -63,12 +65,12 @@ public class ViewImpl implements View {
         for (int i = 0; i < col; i++) {
             buttons[i] = new JButton("" + (i + 1));
             buttons[i].setActionCommand("" + i);
+
             //Buttons ActionListener
             buttons[i].addActionListener(new ActionListener() {
-
                 public void actionPerformed(final ActionEvent e) {
                     int choosenCol = Integer.parseInt(e.getActionCommand());
-                    controller.newMove(choosenCol); // check if there is a free space
+                    controller.newMove(choosenCol); // communicate the move to the controller
                 }
             });
 
@@ -86,11 +88,12 @@ public class ViewImpl implements View {
             }
         }
         // settings of the frame
-        frame.setContentPane(panel);
-        frame.setSize(WINDOWDIMENSION);
-        frame.setVisible(true);
-        frame.setLocationRelativeTo(null);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.frame.setContentPane(panel);
+        this.frame.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
+        //this.frame.setSize(WINDOWDIMENSION);
+        this.frame.setVisible(true);
+        this.frame.setLocationRelativeTo(null);
+        this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
     @Override
@@ -106,6 +109,16 @@ public class ViewImpl implements View {
     public MatchState matchFinished() {
         // TODO Auto-generated method stub
         return null;
+    }
+
+    @Override
+    public Menu getMenu() {
+        return this.menu;
+    }
+
+    @Override
+    public void setMenu(final Menu menu) {
+        this.menu = menu;
     }
 
 }
