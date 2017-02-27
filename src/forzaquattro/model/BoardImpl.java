@@ -1,7 +1,9 @@
 package forzaquattro.model;
 
 import java.util.List;
+import java.util.stream.IntStream;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
 
 import forzaquattro.utils.Utility;
@@ -12,7 +14,7 @@ import forzaquattro.utils.MoveException;
  */
 public class BoardImpl implements Board {
 
-    private List<List<String>> board;
+    private List<List<Integer>> board;
     private int maxRow;
     private int maxCol;
     private int lastMove;
@@ -33,11 +35,11 @@ public class BoardImpl implements Board {
     }
 
     private void createBoard() {
-        this.board = new ArrayList<List<String>>(this.maxRow);
-        for (int i = 0; i < this.maxRow; i++) {
-            List<String> subList = new ArrayList<String>(this.maxCol);
+        this.board = new ArrayList<List<Integer>>(this.maxRow);
+        for (int i = 0; i < this.maxRow; i++) { 
+            List<Integer> subList = new ArrayList<Integer>(this.maxCol);
             for (int j = 0; j < this.maxCol; j++) {
-                subList.add("-");
+                subList.add(0);
             }
             this.board.add(subList);
         }
@@ -53,8 +55,8 @@ public class BoardImpl implements Board {
         }
 
         for (int i = 0; i < this.maxRow; i++) {
-            List<String> subList = this.board.get(i);
-            if (subList.get(col) == "-") {
+            List<Integer> subList = this.board.get(i);
+            if (subList.get(col) == 0) {
                 subList.set(col, Utility.getColorPieceEquivalentInChar(piece));
                 this.lastMove = col;
                 pp = piece;
@@ -68,17 +70,15 @@ public class BoardImpl implements Board {
     public BoardState boardState() {
         for (int i = 0; i < this.maxRow; i++) {
             for (int j = 0; j < this.maxCol; j++) {
-                List<String> s = this.board.get(i);
-                String p = s.get(j);
-                BoardState state = this.checkHorizontal(p, i, j);
+                BoardState state = this.checkHorizontal(i, j);
                 if (state != BoardState.STILL_PLAYING) {
                     return state;
                 }
-                state = this.checkVertical(p, i, j);
+                state = this.checkVertical(i, j);
                 if (state != BoardState.STILL_PLAYING) {
                     return state;
                 }
-                state = this.checkDiagonal(p, i, j);
+                state = this.checkDiagonal(i, j);
                 if (state != BoardState.STILL_PLAYING) {
                     return state;
                 }
@@ -103,9 +103,9 @@ public class BoardImpl implements Board {
     @Override
     public void reset() {
         for (int i = 0; i < this.maxRow; i++) {
-            List<String> subList = this.board.get(i);
+            List<Integer> subList = this.board.get(i);
             for (int j = 0; j < this.maxCol; j++) {
-                subList.set(j, "-");
+                subList.set(j, 0);
             }
         }
         this.movesHistory.clear();
@@ -136,25 +136,18 @@ public class BoardImpl implements Board {
      * 
      * @return
      */
-    private BoardState checkHorizontal(final String currpiece, final int row, final int col) {
-        int count = 0;
-        int j = col;
+    private BoardState checkHorizontal(final int row, final int col) {
+        int j = (this.maxCol - 1 - col);
+        int count;
         // from left to right;
-        while (j < this.maxCol && this.board.get(row).get(j) == currpiece && count < 4) {
-            count++;
-            j++;
-        }
-        j = col;
-        count = 0;
-        while (j >= 0 && this.board.get(row).get(j) == currpiece && count < 4) {
-            j--;
-            count++;
-        }
-
-        if (count == 4) {
-            //
-            PlayerPiece p = Utility.convertCharIntoPlayerPiece(currpiece);
-            return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+        if (j >= 4) {
+            count = IntStream.range(col, col + 4)
+                            .map(i -> this.board.get(row).get(i))
+                            .sum();
+            if (Math.abs(count) == 4) {
+                PlayerPiece p = Utility.convertCountToPlayerPiece(count);
+                return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+            }
         }
         return BoardState.STILL_PLAYING;
     }
@@ -163,79 +156,47 @@ public class BoardImpl implements Board {
      * 
      * @return
      */
-    private BoardState checkVertical(final String currpiece, final int row, final int col) {
+    private BoardState checkVertical(final int row, final int col) {
+        int j = (this.maxRow - 1 - row);
+        int count;
+        if (j >= 4) {
+            count = IntStream.range(row, row + 4)
+                           .map(i -> this.board.get(i).get(col))
+                           .sum();
+            if (Math.abs(count) == 4) {
+                PlayerPiece p = Utility.convertCountToPlayerPiece(count);
+                return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+            }
+        }
+        return BoardState.STILL_PLAYING;
+    }
+
+    /**
+     * 
+     * @return
+     */
+    private BoardState checkDiagonal(final int row, final int col) {
         int count = 0;
-        int j = row;
-        // from down -> up;
-        while (j < this.maxRow && (this.board.get(j)).get(col) == currpiece && count < 4) {
-            System.out.print(this.board.get(j).get(col));
-            count++;
-            j++;
+        int j = (this.maxCol - 1 - col);
+        int i = (this.maxRow - 1 - row);
+        // diagonal forward
+        if (j >= 4 && i >= 4) {
+            count = IntStream.range(row, row + 4)
+                            .map(r -> this.board.get(r).get(r))
+                            .sum();
+            if (Math.abs(count) == 4) {
+                PlayerPiece p = Utility.convertCountToPlayerPiece(count);
+                return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+            }
         }
-        System.out.println();
-        j = row;
-        // from up -> down
-        while (j >= 0 && this.board.get(j).get(col) == currpiece && count < 4) {
-            System.out.print(this.board.get(j).get(col));
-            j--;
-            count++;
-        }
-        if (count == 4) {
-            this.drawBoard();
-            PlayerPiece p = Utility.convertCharIntoPlayerPiece(currpiece);
-            return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
-        }
-        System.out.println();
-        return BoardState.STILL_PLAYING;
-    }
-
-    /**
-     * 
-     * @return
-     */
-    private BoardState checkDiagonal(final String currpiece, final int row, final int col) {
-        int countB = 0;
-        int countF = 0;
-        int j = col;
-        int i = row;
-        // go downward forward
-        while (i < this.maxRow && j < this.maxCol && this.board.get(i).get(j) == currpiece
-                && countB < 4) {
-            countB++;
-            i++;
-            j++;
-        }
-        i = row;
-        j = col;
-        // go upward backward
-        while (i > 0 && j > 0 && this.board.get(i).get(j) == currpiece
-                && countB < 4) {
-            countB++;
-            i--;
-            j--;
-        }
-        i = row;
-        j = col;
-        // go upward forward
-        while (i > 0 && j < this.maxCol - 1 && this.board.get(i).get(j) == currpiece
-                && countF < 4) {
-            countF++;
-            i--;
-            j++;
-        }
-        i = row;
-        j = col;
-        // go downward backward
-        while (i < this.maxRow && j >= 0 && this.board.get(i).get(j) == currpiece
-                && countB < 4) {
-            countB++;
-            i++;
-            j--;
-        }
-        if (countB == 4 || countF == 4) {
-            //
-            PlayerPiece p = Utility.convertCharIntoPlayerPiece(currpiece);
-            return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+        if (i >= 4 && col >= 4) {
+            count = IntStream.range(row, row + 4)
+                            .map(r -> this.board.get(r).get((row + 4) - r -1))
+                            .sum();
+            if (Math.abs(count) == 4) {
+                PlayerPiece p = Utility.convertCountToPlayerPiece(count);
+                return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+            }
         }
         return BoardState.STILL_PLAYING; 
     }
@@ -243,9 +204,9 @@ public class BoardImpl implements Board {
     @Override
     public Boolean isEmpty() {
         Boolean empty = true;
-        for (Iterator<List<String>> i = this.board.iterator(); i.hasNext();) {
-            List<String> item = i.next();
-            empty = !item.stream().anyMatch(c -> c != "-");
+        for (Iterator<List<Integer>> i = this.board.iterator(); i.hasNext();) {
+            List<Integer> item = i.next();
+            empty = !item.stream().anyMatch(c -> c != 0);
             if (!empty) {
                 break;
             }
@@ -256,7 +217,7 @@ public class BoardImpl implements Board {
     @Override
     public void drawBoard() {
         for (int i = this.maxRow - 1; i >= 0; i--) {
-            List<String> item = this.board.get(i);
+            List<Integer> item = this.board.get(i);
             item.forEach(c -> System.out.print(c));
             System.out.println();
         }
