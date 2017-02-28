@@ -3,6 +3,7 @@ package forzaquattro.model;
 import java.util.List;
 import java.util.stream.IntStream;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 
 import forzaquattro.utils.Utility;
@@ -19,6 +20,7 @@ public class BoardImpl implements Board {
     private int lastMove;
     private List<Integer> movesHistory;
     private PlayerPiece pp;
+    private List<List<Integer>> winPos;
 
     /**
      * BoardImpl constructor.
@@ -30,6 +32,7 @@ public class BoardImpl implements Board {
         this.maxCol = col;
         this.movesHistory = new ArrayList<Integer>();
         this.lastMove = -1;
+        this.winPos = new ArrayList<List<Integer>>(4);
         createBoard();
     }
 
@@ -137,6 +140,7 @@ public class BoardImpl implements Board {
      */
     private BoardState checkHorizontal(final int row, final int col) {
         int j = (this.maxCol - 1 - col);
+        int c = col;
         int count;
         // from left to right;
         if (j >= 4) {
@@ -144,6 +148,13 @@ public class BoardImpl implements Board {
                             .map(i -> this.board.get(row).get(i))
                             .sum();
             if (Math.abs(count) == 4) {
+                // save winning positions.
+                for (int ii = 0; ii < 4; ii++) {
+                    ArrayList<Integer> wi =  new ArrayList<>();
+                    Collections.addAll(wi, row, c);
+                    this.winPos.add(wi);
+                    c++;
+                }
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
                 return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
             }
@@ -158,11 +169,19 @@ public class BoardImpl implements Board {
     private BoardState checkVertical(final int row, final int col) {
         int j = (this.maxRow - 1 - row);
         int count;
+        int r = row;
         if (j >= 4) {
             count = IntStream.range(row, row + 4)
                            .map(i -> this.board.get(i).get(col))
                            .sum();
             if (Math.abs(count) == 4) {
+                // save winning positions.
+                for (int ii = 0; ii < 4; ii++) {
+                    ArrayList<Integer> wi =  new ArrayList<>();
+                    Collections.addAll(wi, r, col);
+                    this.winPos.add(wi);
+                    r++;
+                }
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
                 return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
             }
@@ -221,5 +240,10 @@ public class BoardImpl implements Board {
             System.out.println();
         }
         System.out.println("-------------");
+    }
+
+    @Override
+    public List<List<Integer>> winningPositions() {
+        return this.winPos;
     }
 }

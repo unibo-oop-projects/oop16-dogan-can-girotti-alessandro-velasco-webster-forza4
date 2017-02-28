@@ -66,6 +66,7 @@ public interface Board {
      */
     Boolean isEmpty();
 
+    List<List<Integer>> winningPositions();
     /**
      * draw board console.
      */

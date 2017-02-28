@@ -21,7 +21,7 @@ public class Test {
          * - - - - - - - 
          * - - - - - - -
          * Y - - - - - -
-         * Y Y Y - - - -
+         * Y Y - - - - -
          * R Y R R R R -
          */
         System.out.println("horizontalTest");
