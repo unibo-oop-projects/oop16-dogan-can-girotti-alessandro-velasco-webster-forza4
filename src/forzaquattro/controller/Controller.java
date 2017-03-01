@@ -47,6 +47,12 @@ public interface Controller {
     void registerView(View v);
 
     /**
+     * Manipulates the statistics of the game.
+     * @return the class to manipulate stats
+     */
+    StatsManipulator getStatsManipulator();
+
+    /**
      * Settings for the Difficult.
      *
      */
