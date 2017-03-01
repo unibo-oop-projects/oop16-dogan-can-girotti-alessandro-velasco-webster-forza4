@@ -110,11 +110,11 @@ public class ViewImpl implements View {
 
     @Override
     public void matchFinished() {
+        final JOptionPane option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
+        final JDialog dialog = option.createDialog(this.frame, "Game Over");
+        dialog.pack();
+        dialog.setVisible(true);
         try {
-            final JOptionPane option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
-            final JDialog dialog = option.createDialog(this.frame, "Game Over");
-            dialog.pack();
-            dialog.setVisible(true);
             int n = ((Integer) option.getValue());
             if (n == JOptionPane.YES_OPTION) {
                 this.getMenu().showNewGameMenu();
