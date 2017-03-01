@@ -8,8 +8,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
@@ -61,7 +63,7 @@ public class ViewImpl implements View {
         panel.setLayout(grid);
         slots = new JLabel[row][col];
         final JButton[] buttons = new JButton[col];
-        // cicle used to create the buttons
+        // cycle used to create the buttons
         for (int i = 0; i < col; i++) {
             buttons[i] = new JButton("" + (i + 1));
             buttons[i].setActionCommand("" + i);
@@ -76,8 +78,8 @@ public class ViewImpl implements View {
 
             panel.add(buttons[i]);
         }
-        // cicle used to fill the grid with JLabel
-        for (int r = 0; r < row; r++) {
+        // cycle used to fill the grid with JLabel
+        for (int r = row - 1; r >= 0; r--) {
             for (int c = 0; c < col; c++) {
                 slots[r][c] = new JLabel();
                 slots[r][c].setHorizontalAlignment(SwingConstants.CENTER);
@@ -106,9 +108,20 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public MatchState matchFinished() {
-        // TODO Auto-generated method stub
-        return null;
+    public void matchFinished() {
+        final JOptionPane option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
+        final JDialog dialog = option.createDialog(this.frame, "Game Over");
+        dialog.pack();
+        dialog.setVisible(true);
+        int n = ((Integer) option.getValue());
+        if (n == JOptionPane.YES_OPTION) {
+            System.out.println("x:" + n); // stampa di prova
+            this.getMenu().showNewGameMenu();
+            this.frame.dispose(); // close the frame of the ended game
+        } else if (n == JOptionPane.NO_OPTION) {
+            System.out.println("Exit Forza4 application..");
+            System.exit(0);
+        }
     }
 
     @Override
