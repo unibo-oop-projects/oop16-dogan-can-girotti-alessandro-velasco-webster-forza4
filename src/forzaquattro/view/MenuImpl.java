@@ -8,6 +8,15 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.Optional;
 
 import javax.swing.ButtonGroup;
@@ -28,8 +37,7 @@ import forzaquattro.model.GameType;
  */
 public final class MenuImpl implements Menu {
 
-    private final Controller controller;
-    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    private static final String STATS_FILENAME = System.getProperty("user.home") + System.getProperty("file.separator") + "forza4-5_stats.dat";
     private static final double MENU_PERC_WIDTH = 0.2;
     private static final double MENU_PERC_HEIGHT = 0.2;
     private static final double NEWGAME_PERC_WIDTH = 0.25;
@@ -41,7 +49,8 @@ public final class MenuImpl implements Menu {
     private static final int EASY_MNEMONIC = 6;
     private static final int MEDIUM_MNEMONIC = 7;
 //    private static final int HARD_MNEMONIC = 8;
-
+    private final Controller controller;
+    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> menuFrame;
     private Optional<JFrame> newGameFrame;
 
@@ -212,8 +221,47 @@ public final class MenuImpl implements Menu {
 
     @Override
     public void showStats() {
-        // TODO
+        this.getStats();
 
     }
 
+    private Stats getStats() {
+
+        System.out.println("Looking at stats file " + STATS_FILENAME);
+
+        try (ObjectInputStream os = new ObjectInputStream(new BufferedInputStream(new FileInputStream(STATS_FILENAME)))) {
+
+            Stats s = (Stats) os.readObject();
+            System.out.println(s);
+            return s;
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Stats file not found. Trying to create a new one...");
+            try {
+                File f = new File(STATS_FILENAME);
+                f.createNewFile();
+            } catch (IOException e2) {
+                e2.printStackTrace();
+            }
+
+            try (ObjectOutputStream os2 = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(STATS_FILENAME)))) {
+                Stats s = new Stats();
+                os2.writeObject(s);
+                return s;
+
+            } catch (FileNotFoundException e2) {
+                e.printStackTrace();
+            } catch (IOException e2) {
+                e.printStackTrace();
+            }
+
+            this.showStats();
+        } catch (IOException e) {
+            e.printStackTrace();
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+        // if arrived here no object was read and nope was written
+        return new Stats();
+    }
 }
