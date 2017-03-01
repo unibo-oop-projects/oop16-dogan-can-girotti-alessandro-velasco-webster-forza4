@@ -43,14 +43,4 @@ public interface View {
      *              the option menu
      */
     void setMenu(Menu menu);
-
-    /**
-     * States of the match when ended.
-     *
-     */
-    enum MatchState {
-        DRAW,
-        YELLOW_WON,
-        RED_WON
-    }
 }

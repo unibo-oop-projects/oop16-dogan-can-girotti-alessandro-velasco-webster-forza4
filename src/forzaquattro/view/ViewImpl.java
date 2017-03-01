@@ -27,17 +27,17 @@ import forzaquattro.model.PlayerPiece;
 public class ViewImpl implements View {
     private final Controller controller;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    //private static final Dimension WINDOWDIMENSION = new Dimension(700, 600);
     private static final double WIDTH_PERC = 0.5;
     private static final double HEIGHT_PERC = 0.8;
-    private static final String FRAMENAMEFQ = "Forza 4";
-    private static final String FRAMENAMEFC = "Forza 5";
+    private static final String FRAME_NAME_FQ = "Forza 4";
+    private static final String FRAME_NAME_FC = "Forza 5";
+    private static final String ALTERNATIVE_FRAME_NAME = "Forza 4 alternativa";
     private static final int F4ROW = 6;
     private static final int F4COL = 7;
     private static final int F5ROW = 7;
     private static final int F5COL = 9;
-    private Menu menu;
 
+    private Menu menu;
     private JFrame frame;
     private JLabel[][] slots;
 
@@ -54,9 +54,11 @@ public class ViewImpl implements View {
     @Override
     public void drawTable(final int col, final int row) {
         if (row == F4ROW && col == F4COL) {
-            this.frame = new JFrame(FRAMENAMEFQ); // forza4
+            this.frame = new JFrame(FRAME_NAME_FQ); // forza4
         } else if (row == F5ROW && col == F5COL) {
-            this.frame = new JFrame(FRAMENAMEFC); // forza5
+            this.frame = new JFrame(FRAME_NAME_FC); // forza5
+        } else {
+            this.frame = new JFrame(ALTERNATIVE_FRAME_NAME); // forza4 alternative
         }
         GridLayout grid = new GridLayout(row + 1, col);
         final JPanel panel = new JPanel();
@@ -92,7 +94,6 @@ public class ViewImpl implements View {
         // settings of the frame
         this.frame.setContentPane(panel);
         this.frame.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
-        //this.frame.setSize(WINDOWDIMENSION);
         this.frame.setVisible(true);
         this.frame.setLocationRelativeTo(null);
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -116,7 +117,6 @@ public class ViewImpl implements View {
             dialog.setVisible(true);
             int n = ((Integer) option.getValue());
             if (n == JOptionPane.YES_OPTION) {
-                System.out.println("x:" + n); // stampa di prova
                 this.getMenu().showNewGameMenu();
                 this.frame.dispose(); // close the frame of the ended game
             } else if (n == JOptionPane.NO_OPTION) {
