@@ -93,7 +93,8 @@ public final class MenuImpl implements Menu {
 
             @Override
             public void actionPerformed(final ActionEvent e) {
-                MenuImpl.this.showStats();
+                // Disattivato per evitare creazioni di file inutili (testing)
+//                MenuImpl.this.showStats();
             }
         });
 
