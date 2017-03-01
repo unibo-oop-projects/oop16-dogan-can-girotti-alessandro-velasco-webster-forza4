@@ -1,6 +1,5 @@
 package forzaquattro.controller;
 
-import forzaquattro.model.BoardState;
 import forzaquattro.model.GameType;
 import forzaquattro.model.PlayerPiece;
 import forzaquattro.view.View;
@@ -46,17 +45,6 @@ public interface Controller {
      *          the view to be added.
      */
     void registerView(View v);
-
-    /**
-     * 
-     * @return
-     *          The game state
-     *          - no winner
-     *          - red won
-     *          - yellow won
-     *          - draw
-     */
-    BoardState getGameState();
 
     /**
      * Settings for the Difficult.
