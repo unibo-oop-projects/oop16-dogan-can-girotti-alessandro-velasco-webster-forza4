@@ -7,36 +7,37 @@ import java.util.List;
 import java.util.Map;
 
 import forzaquattro.controller.Controller.Difficult;
-import forzaquattro.model.GameType;
 
 /**
  * 
  *
  */
 public class Stats implements Serializable {
-    private static final long serialVersionUID = 5110169621877457671L;
-    private Map<Controller.Difficult, List<Integer>> mapP1vsP2 = new HashMap<>();
+
+    private static final long serialVersionUID = 4407384113050149929L;
     private static final int WON_INDEX = 0;
     private static final int LOST_INDEX = 1;
-    private static final int PAREGGIO_INDEX = 2;
+    private static final int DRAW_INDEX = 2;
+    private Map<Controller.Difficult, List<Integer>> map = new HashMap<>();
 
-    // only for testing 
+    /** 
+     * Constructs the stats map.
+     *
+     */
     public Stats() {
-        this.mapP1vsP2.put(Difficult.EASY, Arrays.asList(2, 8, 0));
-        this.mapP1vsP2.put(Difficult.MEDIUM, Arrays.asList(2, 14, 4));
-        this.mapP1vsP2.put(Difficult.HARD, Arrays.asList(0, 20, 1));
+        this.map.put(Difficult.EASY, Arrays.asList(0, 0, 0));
+        this.map.put(Difficult.MEDIUM, Arrays.asList(0, 0, 0));
+        this.map.put(Difficult.HARD, Arrays.asList(0, 0, 0));
     }
 
     /**
-     * Method to get how many matches player1 won.
+     * Method to get how many matches player1 won vs Computer.
      * @param d
      *          The difficult 
-     * @param gt
-     *          get stats of a specific game type (PvsP or PvsC)
      * @return
      *          Number of the won matches
      */
-    public int getWons(final Controller.Difficult d, final GameType gt) {
+    public int getWons(final Controller.Difficult d) {
         return this.getFromMap(d, WON_INDEX);
     }
 
@@ -51,16 +52,64 @@ public class Stats implements Serializable {
         return this.getFromMap(d, LOST_INDEX);
     }
 
-    public int getPareggi(final Controller.Difficult d) {
-        return this.getFromMap(d, PAREGGIO_INDEX);
+    /**
+     * Method to get how many matches finished draw.
+     * @param d
+     *          The difficult 
+     * @return
+     *          Number of the lost matches
+     */
+    public int getDraws(final Controller.Difficult d) {
+        return this.getFromMap(d, DRAW_INDEX);
     }
 
+    /**
+     * Adds a won match to stats.
+     * @param d the current difficult of the game
+     */
+    public void addWon(final Controller.Difficult d) {
+        this.map.get(d).set(WON_INDEX, this.map.get(d).get(WON_INDEX) + 1);
+    }
+
+    /**
+     * Adds a lost match to stats.
+     * @param d the current difficult of the game
+     */
+    public void addLost(final Controller.Difficult d) {
+        this.map.get(d).set(LOST_INDEX, this.map.get(d).get(LOST_INDEX) + 1);
+    }
+
+    /**
+     * Adds a draw match to stats.
+     * @param d the current difficult of the game
+     */
+    public void addDraw(final Controller.Difficult d) {
+        this.map.get(d).set(DRAW_INDEX, this.map.get(d).get(DRAW_INDEX) + 1);
+    }
+
+    /**
+     * 
+     * @param d the difficult
+     * @return total number of matches played vs Computer
+     */
+    public int getTotalMatches(final Controller.Difficult d) {
+        return this.getWons(d) + this.getLosts(d) + this.getDraws(d);
+    }
+
+    /**
+     * 
+     * @param d the difficult
+     * @return the percentage of wons
+     */
+    public double getWonPerc(final Controller.Difficult d) {
+        return this.getWons(d) / this.getTotalMatches(d);
+    }
     @Override
     public String toString() {
-        return "Stats: "+ this.mapP1vsP2;
+        return "Stats: " + this.map;
     }
-    
+
     private int getFromMap(final Controller.Difficult d, final int index) {
-        return this.mapP1vsP2.get(d).get(index);
+        return this.map.get(d).get(index);
     }
 }
