@@ -34,8 +34,8 @@ public class ViewImpl implements View {
     private static final String FRAMENAMEFC = "Forza 5";
     private static final int F4ROW = 6;
     private static final int F4COL = 7;
-    //private static final int F5ROW = 7;
-    //private static final int F5COL = 9;
+    private static final int F5ROW = 7;
+    private static final int F5COL = 9;
     private Menu menu;
 
     private JFrame frame;
@@ -55,7 +55,7 @@ public class ViewImpl implements View {
     public void drawTable(final int col, final int row) {
         if (row == F4ROW && col == F4COL) {
             this.frame = new JFrame(FRAMENAMEFQ); // forza4
-        } else {
+        } else if (row == F5ROW && col == F5COL) {
             this.frame = new JFrame(FRAMENAMEFC); // forza5
         }
         GridLayout grid = new GridLayout(row + 1, col);
@@ -109,18 +109,22 @@ public class ViewImpl implements View {
 
     @Override
     public void matchFinished() {
-        final JOptionPane option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
-        final JDialog dialog = option.createDialog(this.frame, "Game Over");
-        dialog.pack();
-        dialog.setVisible(true);
-        int n = ((Integer) option.getValue());
-        if (n == JOptionPane.YES_OPTION) {
-            System.out.println("x:" + n); // stampa di prova
-            this.getMenu().showNewGameMenu();
-            this.frame.dispose(); // close the frame of the ended game
-        } else if (n == JOptionPane.NO_OPTION) {
-            System.out.println("Exit Forza4 application..");
-            System.exit(0);
+        try {
+            final JOptionPane option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
+            final JDialog dialog = option.createDialog(this.frame, "Game Over");
+            dialog.pack();
+            dialog.setVisible(true);
+            int n = ((Integer) option.getValue());
+            if (n == JOptionPane.YES_OPTION) {
+                System.out.println("x:" + n); // stampa di prova
+                this.getMenu().showNewGameMenu();
+                this.frame.dispose(); // close the frame of the ended game
+            } else if (n == JOptionPane.NO_OPTION) {
+                System.out.println("Exit Forza4 application..");
+                System.exit(0);
+            }
+        } catch (NullPointerException e) {
+            e.getMessage();
         }
     }
 
