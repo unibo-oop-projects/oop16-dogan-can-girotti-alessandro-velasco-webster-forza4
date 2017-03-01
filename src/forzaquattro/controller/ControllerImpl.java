@@ -23,6 +23,7 @@ public class ControllerImpl implements Controller {
 
     private Game model;
     private PlayerPiece currentPlayer = PlayerPiece.RED;    // Player1 starts the game and is always red
+    private Difficult currentDifficult;
     private final Collection<View> views = Collections.synchronizedCollection(new LinkedList<>());
 
     private static final int FORZA4 = 4;
@@ -31,15 +32,17 @@ public class ControllerImpl implements Controller {
     private static final int FORZA4COLS = 7;
     private static final int FORZA5ROWS = 7;
     private static final int FORZA5COLS = 9;
+    private final StatsManipulator sm = new StatsManipulator();
+
     /**
      * The constructor of the Controller.
-     *          The Model passed as argument
      */
     public ControllerImpl() {
     }
 
     @Override
     public void setSettings(final int variant, final GameType gt, final Difficult d) {
+        this.currentDifficult = d;
         switch(variant) {
             case FORZA4:
                     this.model = new Game(gt, GameVariant.C4);
@@ -68,18 +71,25 @@ public class ControllerImpl implements Controller {
             this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
             this.views.forEach(e -> e.drawMove(col, row));
 
-            if (!this.getMatchResult().equals(BoardState.STILL_PLAYING)) {
-                System.out.println("Game finished. Result: " + getMatchResult());
+            if (!this.getMatchResult().equals(BoardState.STILL_PLAYING)) { // match is over
+                this.views.forEach(e -> e.matchFinished());
+                System.out.println("Game finished. Result: " + getMatchResult()); // log
+                switch (this.getMatchResult()) {
+                    case YELLOWWON:
+                            this.sm.getStats().addWon(this.currentDifficult);
+                            break;
+                    case REDWON:
+                            this.sm.getStats().addLost(this.currentDifficult);
+                            break;
+                    default:
+                            this.sm.getStats().addDraw(this.currentDifficult);
+                }
+                this.sm.writeStats(this.sm.getStats());
             }
 
-        } catch (MoveException e) {
+        } catch (MoveException me) {
 //            this.views.forEach(e -> e.showWrongMoveMessage());
         }
-    }
-
-    @Override
-    public BoardState getGameState() {
-        return this.model.getCurrentGameState();
     }
 
     @Override
@@ -87,7 +97,12 @@ public class ControllerImpl implements Controller {
        views.add(v);
     }
 
-    private BoardState getMatchResult(){
-        return this.model.getCurrentBoard().boardState();
+    @Override
+    public StatsManipulator getStatsManipulator() {
+        return this.sm;
+    }
+
+    private BoardState getMatchResult() {
+        return this.model.getCurrentGameState();
     }
 }
