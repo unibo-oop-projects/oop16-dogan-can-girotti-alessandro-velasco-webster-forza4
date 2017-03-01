@@ -25,6 +25,7 @@ public class BoardImpl implements Board {
     private GameVariant variant;
     private PlayerPiece firstMove;
     private int extraMoveOpponent = 0;
+    private BoardState lastWinner;
 
     /**
      * BoardImpl constructor. 
@@ -66,6 +67,7 @@ public class BoardImpl implements Board {
             this.maxRow = 7;
             this.maxCol = 9;
         }
+        this.lastWinner = null;
         this.createBoard();
     }
 
@@ -81,6 +83,9 @@ public class BoardImpl implements Board {
             }
             this.board.add(subList);
         }
+        this.movesHistory = new ArrayList<Integer>();
+        this.lastMove = -1;
+        this.winPos = new ArrayList<PiecePos>(4);
     }
 
     @Override
@@ -110,6 +115,29 @@ public class BoardImpl implements Board {
 
     @Override
     public BoardState boardState() {
+        BoardState state = checkWinner();
+        if (variant == GameVariant.Viviani) {
+            if (this.extraMoveOpponent == 0) {
+                if (state != BoardState.STILL_PLAYING && state != this.lastWinner &&
+                                state != BoardState.DRAW) {
+                    state = BoardState.DRAW;
+                } else {
+                    state = this.lastWinner;
+                }
+            } else {
+                this.extraMoveOpponent = 0;
+                if ((this.firstMove == PlayerPiece.RED && state == BoardState.REDWON) ||
+                                (this.firstMove == PlayerPiece.YELLOW &&
+                                state == BoardState.YELLOWWON)) {
+                    this.lastWinner = state;
+                    state = BoardState.STILL_PLAYING;
+                }
+            }
+        }
+        return state;
+    }
+    
+    private BoardState checkWinner() {
         for (int i = 0; i < this.maxRow; i++) {
             for (int j = 0; j < this.maxCol; j++) {
                 BoardState state = this.checkHorizontal(i, j);
@@ -129,7 +157,7 @@ public class BoardImpl implements Board {
         if (this.isFull()) {
             return BoardState.DRAW;
         }
-        return BoardState.STILL_PLAYING;
+        return BoardState.STILL_PLAYING; 
     }
 
     @Override
@@ -144,14 +172,7 @@ public class BoardImpl implements Board {
 
     @Override
     public void reset() {
-        for (int i = 0; i < this.maxRow; i++) {
-            List<Integer> subList = this.board.get(i);
-            for (int j = 0; j < this.maxCol; j++) {
-                subList.set(j, 0);
-            }
-        }
-        this.movesHistory.clear();
-        this.lastMove = -1;
+        this.setBoardSize();
     }
 
     @Override
@@ -178,6 +199,7 @@ public class BoardImpl implements Board {
      * @return
      */
     private BoardState checkHorizontal(final int row, final int col) {
+        BoardState state = BoardState.STILL_PLAYING;
         int j = (this.maxCol - 1 - col);
         int c = col;
         int count;
@@ -193,16 +215,20 @@ public class BoardImpl implements Board {
                     c++;
                 }
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
-                return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+                state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
+                if (this.variant == GameVariant.Viviani) {
+                    state = this.vivianiCheck(state);
+                }
             }
         }
-        return BoardState.STILL_PLAYING;
+        return state;
     }
 
     /**
      * @return
      */
     private BoardState checkVertical(final int row, final int col) {
+        BoardState state = BoardState.STILL_PLAYING;
         int j = (this.maxRow - 1 - row);
         int count;
         int r = row;
@@ -217,16 +243,20 @@ public class BoardImpl implements Board {
                     r++;
                 }
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
-                return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+                state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
+                if (this.variant == GameVariant.Viviani) {
+                    state = this.vivianiCheck(state);
+                }
             }
         }
-        return BoardState.STILL_PLAYING;
+        return state;
     }
 
     /**
      * @return
      */
     private BoardState checkDiagonal(final int row, final int col) {
+        BoardState state = BoardState.STILL_PLAYING;
         int count = 0;
         int j = (this.maxCol - 1 - col);
         int i = (this.maxRow - 1 - row);
@@ -246,12 +276,22 @@ public class BoardImpl implements Board {
                             .sum();
             if (Math.abs(count) == 4) {
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
-                return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+                state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
+                if (this.variant == GameVariant.Viviani) {
+                    state = this.vivianiCheck(state);
+                }
             }
         }
-        return BoardState.STILL_PLAYING; 
+        return state;
     }
 
+    private BoardState vivianiCheck(final BoardState p) {
+        if (this.lastWinner != null && p == this.lastWinner) {
+            return BoardState.STILL_PLAYING;
+        }
+        return p;
+    }
+    
     @Override
     public Boolean isEmpty() {
         Boolean empty = true;
@@ -267,10 +307,28 @@ public class BoardImpl implements Board {
 
     @Override
     public void drawBoard() {
+        String p;
+        Boolean pr = false;
+        System.out.println("-------------");
         for (int i = this.maxRow - 1; i >= 0; i--) {
-            List<Integer> item = this.board.get(i);
-            item.forEach(c -> System.out.print(Utility.intPlayerPieceToString(c)));
-            System.out.println();
+            System.out.print("|");
+            for (int j = 0; j < this.maxCol; j++) {
+                p = Utility.intPlayerPieceToString(this.board.get(i).get(j));
+                if (this.winPos.size() > 0) {
+                    for (int k = 0, l = this.winPos.size(); k < l; k++) {
+                        PiecePos pos = this.winPos.get(k);
+                        if (pos.getColIndex() == j && pos.getRowIndex() == i) {
+                            System.out.print("W");
+                            pr = true;
+                        }
+                    }
+                }
+                if (!pr) {
+                    System.out.print(p);
+                }
+                pr = false;
+            }
+            System.out.println("|");
         }
         System.out.println("-------------");
     }

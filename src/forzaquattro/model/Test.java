@@ -1,21 +1,21 @@
 package forzaquattro.model;
 
 import static org.junit.Assert.*;
-import java.util.List;
-
 import forzaquattro.utils.MoveException;
 
-import java.util.ArrayList;
-
+/**
+ * .
+ *
+ */
 public class Test {
-
     /**
      * test for horizontal piece winning positions.
      */
-    
+    //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void horizontalTest() {
-        Board b = new BoardImpl(6, 7);
+        Board b = new BoardImpl(GameVariant.C4);
+        PiecePos mov;
         /* 
          * - - - - - - - 
          * - - - - - - - 
@@ -26,15 +26,19 @@ public class Test {
          */
         System.out.println("horizontalTest");
         try {
-            b.addmove(0, PlayerPiece.RED);
-            b.addmove(0, PlayerPiece.YELLOW);
-            b.addmove(2, PlayerPiece.RED);
-            b.addmove(1, PlayerPiece.YELLOW);
-            b.addmove(3, PlayerPiece.RED);
-            b.addmove(0, PlayerPiece.YELLOW);
-            b.addmove(4, PlayerPiece.RED);
-            b.addmove(1, PlayerPiece.YELLOW);
-            b.addmove(5, PlayerPiece.RED);
+            mov = b.droppiece(0, PlayerPiece.RED);
+            mov = b.droppiece(0, PlayerPiece.YELLOW);
+            mov = b.droppiece(2, PlayerPiece.RED);
+            // piece board indexes.
+            mov = b.droppiece(1, PlayerPiece.YELLOW);
+            assertEquals(0, mov.getRowIndex());
+            assertEquals(1, mov.getColIndex());
+
+            mov = b.droppiece(3, PlayerPiece.RED);
+            mov = b.droppiece(0, PlayerPiece.YELLOW);
+            mov = b.droppiece(4, PlayerPiece.RED);
+            mov = b.droppiece(1, PlayerPiece.YELLOW);
+            mov = b.droppiece(5, PlayerPiece.RED);
         } catch (MoveException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
@@ -48,9 +52,10 @@ public class Test {
     /**
      * use for testing vertical winning pieces.
      */
+    //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void verticalTest() {
-        Board b = new BoardImpl(6, 7);
+        Board b = new BoardImpl(GameVariant.C4);
         assertEquals(true, b.isEmpty());
         /*
          * - - - - - - - 
@@ -62,18 +67,18 @@ public class Test {
          */
         System.out.println("verticalTest");
         try {
-            b.addmove(0, PlayerPiece.RED);
-            b.addmove(0, PlayerPiece.YELLOW);
-            b.addmove(2, PlayerPiece.RED);
-            b.addmove(1, PlayerPiece.YELLOW);
-            b.addmove(3, PlayerPiece.RED);
-            b.addmove(0, PlayerPiece.YELLOW);
-            b.addmove(4, PlayerPiece.RED);
-            b.addmove(1, PlayerPiece.YELLOW);
-            b.addmove(4, PlayerPiece.RED);
-            b.addmove(0, PlayerPiece.YELLOW);
-            b.addmove(4, PlayerPiece.RED);
-            b.addmove(0, PlayerPiece.YELLOW);
+            b.droppiece(0, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(2, PlayerPiece.RED);
+            b.droppiece(1, PlayerPiece.YELLOW);
+            b.droppiece(3, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(4, PlayerPiece.RED);
+            b.droppiece(1, PlayerPiece.YELLOW);
+            b.droppiece(4, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(4, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
         } catch (MoveException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
@@ -85,9 +90,10 @@ public class Test {
         b.reset();
     }
 
+    //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void diagonalTestBackward () {
-        Board b = new BoardImpl(6, 7);
+        Board b = new BoardImpl(GameVariant.C4);
         /*
          * - - - - - - - 
          * - - - - - - - 
@@ -98,16 +104,16 @@ public class Test {
          */
         System.out.println("diagonalTestBackward");
         try {
-            b.addmove(0, PlayerPiece.RED);
-            b.addmove(3, PlayerPiece.YELLOW);
-            b.addmove(2, PlayerPiece.RED);
-            b.addmove(2, PlayerPiece.YELLOW);
-            b.addmove(1, PlayerPiece.RED);
-            b.addmove(1, PlayerPiece.YELLOW);
-            b.addmove(0, PlayerPiece.RED);
-            b.addmove(1, PlayerPiece.YELLOW);
-            b.addmove(0, PlayerPiece.RED);
-            b.addmove(0, PlayerPiece.YELLOW);
+            b.droppiece(0, PlayerPiece.RED);
+            b.droppiece(3, PlayerPiece.YELLOW);
+            b.droppiece(2, PlayerPiece.RED);
+            b.droppiece(2, PlayerPiece.YELLOW);
+            b.droppiece(1, PlayerPiece.RED);
+            b.droppiece(1, PlayerPiece.YELLOW);
+            b.droppiece(0, PlayerPiece.RED);
+            b.droppiece(1, PlayerPiece.YELLOW);
+            b.droppiece(0, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
         } catch (MoveException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
@@ -116,9 +122,10 @@ public class Test {
         b.drawBoard();
     }
     
+    //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void diagonalTestForward () {
-        Board b = new BoardImpl(6, 7);
+        Board b = new BoardImpl(GameVariant.C4);
         /*
          * - - - - - - - 
          * - - - - - - - 
@@ -129,17 +136,17 @@ public class Test {
          */
         System.out.println("diagonalTestForward");
         try {
-            b.addmove(0, PlayerPiece.RED);
-            b.addmove(1, PlayerPiece.YELLOW);
-            b.addmove(1, PlayerPiece.RED);
-            b.addmove(2, PlayerPiece.YELLOW);
-            b.addmove(1, PlayerPiece.RED);
-            b.addmove(2, PlayerPiece.YELLOW);
-            b.addmove(2, PlayerPiece.RED);
-            b.addmove(3, PlayerPiece.YELLOW);
-            b.addmove(3, PlayerPiece.RED);
-            b.addmove(3, PlayerPiece.YELLOW);
-            b.addmove(3, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.RED);
+            b.droppiece(1, PlayerPiece.YELLOW);
+            b.droppiece(1, PlayerPiece.RED);
+            b.droppiece(2, PlayerPiece.YELLOW);
+            b.droppiece(1, PlayerPiece.RED);
+            b.droppiece(2, PlayerPiece.YELLOW);
+            b.droppiece(2, PlayerPiece.RED);
+            b.droppiece(3, PlayerPiece.YELLOW);
+            b.droppiece(3, PlayerPiece.RED);
+            b.droppiece(3, PlayerPiece.YELLOW);
+            b.droppiece(3, PlayerPiece.RED);
         } catch (MoveException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
@@ -147,20 +154,20 @@ public class Test {
         assertEquals(BoardState.REDWON, b.boardState());
         b.drawBoard();
     }
-
+    //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void exceptionTests() {
-        Board b = new BoardImpl(6, 7);
+        Board b = new BoardImpl(GameVariant.C4);
         PlayerPiece p = PlayerPiece.RED;
 
         try {
-            b.addmove(-1, p);
+            b.droppiece(-1, p);
         } catch (MoveException e) {
             assertEquals("Colonna non valida! Impostare colonna con valore tra 0 e " + 6, e.getMessage());
         }
         try {
-            b.addmove(0, p);
-            b.addmove(0, p);
+            b.droppiece(0, p);
+            b.droppiece(0, p);
         } catch (MoveException e) {
             assertEquals("Un giocatore non puo' giocare 2 volte di seguito!", e.getMessage());
         }
@@ -170,6 +177,82 @@ public class Test {
         assertEquals(b.moveCount(), 0);
         // test if board columns are resetted.
         assertEquals(true, b.isEmpty());
-        
+
+    }
+    
+    //CHECKSTYLE:OFF: checkstyle:magicnumber
+    @org.junit.Test
+    public void vivianiDrawTest() {
+        Board b = new BoardImpl(GameVariant.Viviani);
+        assertEquals(true, b.isEmpty());
+        /*
+         * - - - - - - - -
+         * - - - - - - - -
+         * - - - - - - - -
+         * Y - - - - - - -
+         * Y - - - - - - -
+         * Y - - - R - - -
+         * Y Y Y - R - - -
+         * R Y R R R R - -
+         */
+        try {
+            b.droppiece(0, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(2, PlayerPiece.RED);
+            b.droppiece(1, PlayerPiece.YELLOW);
+            b.droppiece(3, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(4, PlayerPiece.RED);
+            b.droppiece(1, PlayerPiece.YELLOW);
+            b.droppiece(4, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(4, PlayerPiece.RED);
+            b.droppiece(2, PlayerPiece.YELLOW);
+            b.droppiece(5, PlayerPiece.RED);
+            assertEquals(BoardState.STILL_PLAYING, b.boardState());
+            b.droppiece(0, PlayerPiece.YELLOW);
+        }  catch (MoveException e) {
+            e.printStackTrace();
+        }
+        assertEquals(BoardState.DRAW, b.boardState());
+        b.drawBoard();
+    }
+    
+    //CHECKSTYLE:OFF: checkstyle:magicnumber
+    @org.junit.Test
+    public void vivianiWinTest() {
+        Board b = new BoardImpl(GameVariant.Viviani);
+        assertEquals(true, b.isEmpty());
+        /*
+         * - - - - - - - -
+         * - - - - - - - -
+         * - - - - - - - -
+         * - - - - - - - -
+         * Y - - - - - - -
+         * Y Y - - R - - -
+         * Y Y Y - R - - -
+         * R Y R R R R - -
+         */
+        try {
+            b.droppiece(0, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(2, PlayerPiece.RED);
+            b.droppiece(1, PlayerPiece.YELLOW);
+            b.droppiece(3, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(4, PlayerPiece.RED);
+            b.droppiece(1, PlayerPiece.YELLOW);
+            b.droppiece(4, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(4, PlayerPiece.RED);
+            b.droppiece(2, PlayerPiece.YELLOW);
+            b.droppiece(5, PlayerPiece.RED);
+            assertEquals(BoardState.STILL_PLAYING, b.boardState());
+            b.droppiece(1, PlayerPiece.YELLOW);
+        }  catch (MoveException e) {
+            e.printStackTrace();
+        }
+        assertEquals(BoardState.REDWON, b.boardState());
+        b.drawBoard();
     }
 }
