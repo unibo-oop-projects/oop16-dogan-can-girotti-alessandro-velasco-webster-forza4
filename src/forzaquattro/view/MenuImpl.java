@@ -27,6 +27,7 @@ import javax.swing.JRadioButton;
 import javax.swing.border.TitledBorder;
 
 import forzaquattro.controller.Controller;
+import forzaquattro.controller.Stats;
 import forzaquattro.controller.Controller.Difficult;
 import forzaquattro.model.GameType;
 

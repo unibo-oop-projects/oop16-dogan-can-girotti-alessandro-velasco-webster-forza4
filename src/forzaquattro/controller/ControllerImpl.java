@@ -6,6 +6,7 @@ import java.util.LinkedList;
 import forzaquattro.model.BoardState;
 import forzaquattro.model.Game;
 import forzaquattro.model.GameType;
+import forzaquattro.model.GameVariant;
 import forzaquattro.model.PlayerPiece;
 import forzaquattro.utils.MoveException;
 import forzaquattro.utils.Utility;
@@ -35,19 +36,21 @@ public class ControllerImpl implements Controller {
      *          The Model passed as argument
      */
     public ControllerImpl() {
-
     }
 
     @Override
     public void setSettings(final int variant, final GameType gt, final Difficult d) {
         switch(variant) {
             case FORZA4:
-                    this.model = new Game(FORZA4COLS, FORZA4ROWS, gt);
+                    this.model = new Game(gt, GameVariant.C4);
+//                    this.model = new Game(FORZA4COLS, FORZA4ROWS, gt);
                     this.views.forEach(e -> e.drawTable(FORZA4COLS, FORZA4ROWS));
                  break;
             case FORZA5:
-                this.model = new Game(FORZA5COLS, FORZA5ROWS, gt);
+                    this.model = new Game(gt, GameVariant.C5);
+//                  this.model = new Game(FORZA5COLS, FORZA5ROWS, gt);
                 this.views.forEach(e -> e.drawTable(FORZA5COLS, FORZA5ROWS));
+                break;
             default:
         }
     }
@@ -61,9 +64,13 @@ public class ControllerImpl implements Controller {
     @Override
     public void newMove(final int col) {
         try {
-            int row = this.model.setMove(col, this.getCurrentPlayer());
+            int row = this.model.addpiece(col, this.getCurrentPlayer()).getRowIndex();
             this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
             this.views.forEach(e -> e.drawMove(col, row));
+
+            if (!this.getMatchResult().equals(BoardState.STILL_PLAYING)) {
+                System.out.println("Game finished. Result: " + getMatchResult());
+            }
 
         } catch (MoveException e) {
 //            this.views.forEach(e -> e.showWrongMoveMessage());
@@ -80,4 +87,7 @@ public class ControllerImpl implements Controller {
        views.add(v);
     }
 
+    private BoardState getMatchResult(){
+        return this.model.getCurrentBoard().boardState();
+    }
 }

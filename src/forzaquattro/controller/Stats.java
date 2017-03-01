@@ -1,13 +1,12 @@
-package forzaquattro.view;
+package forzaquattro.controller;
 
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import forzaquattro.controller.Controller;
+
 import forzaquattro.controller.Controller.Difficult;
-import forzaquattro.model.BoardState;
 import forzaquattro.model.GameType;
 
 /**
