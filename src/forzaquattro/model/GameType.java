@@ -8,7 +8,7 @@ public enum GameType {
      */
     PvsP, 
     /**
-     * Player vs Computer(AI)
+     * Player vs Computer(AI).
      */
     PvsC
 }

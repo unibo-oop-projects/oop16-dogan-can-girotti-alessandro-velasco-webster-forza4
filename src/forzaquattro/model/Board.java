@@ -5,15 +5,25 @@ import forzaquattro.utils.MoveException;;
  * Board Interface.
  */
 public interface Board {
+
     /**
-     * 
      * Place player piece to given column.
      * @param col - column where to draw player piece [0 ; colSize() - 1]assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.
      * @param piece - player piece to draw.
      * @return - true if operation succeed otherwise false when the row is full.
      * @throws MoveException - .
+     * @deprecated - keep to avoid compilation error (use droppiece).
      */
     int addmove(int col, PlayerPiece piece) throws MoveException;
+    /** 
+     * Place player piece to given column.
+     * @param col - column where to draw player piece [0 ; colSize() - 1]assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.
+     * @param piece - player piece to draw.
+     * @return - PiecePos[ contains row index and column index].
+     * @throws MoveException - .
+     */
+    PiecePos droppiece(int col, PlayerPiece piece) throws MoveException;
+
     /**
      * 
      * @return - <code>STILL_PLAYING</code> if the current board is still playable.
@@ -66,7 +76,12 @@ public interface Board {
      */
     Boolean isEmpty();
 
-    List<List<Integer>> winningPositions();
+    /**
+     * Holds indexes of winning piece combination.
+     * @return - collections.
+     */
+    List<PiecePos> winningPositions();
+
     /**
      * draw board console.
      */

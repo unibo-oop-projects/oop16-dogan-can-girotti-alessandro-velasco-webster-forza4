@@ -3,7 +3,6 @@ package forzaquattro.model;
 import java.util.List;
 import java.util.stream.IntStream;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Iterator;
 
 import forzaquattro.utils.Utility;
@@ -18,24 +17,61 @@ public class BoardImpl implements Board {
     private int maxRow;
     private int maxCol;
     private int lastMove;
+
     private List<Integer> movesHistory;
     private PlayerPiece pp;
-    private List<List<Integer>> winPos;
+    private List<PiecePos> winPos;
+
+    private GameVariant variant;
+    private PlayerPiece firstMove;
+    private int extraMoveOpponent = 0;
+
+    /**
+     * BoardImpl constructor. 
+     * @param game - define what rules to use base on game variant.
+     */
+    public BoardImpl(final GameVariant game) {
+        this.variant = game;
+        this.setBoardSize();
+    }
 
     /**
      * BoardImpl constructor.
      * @param row - board max row(height).
      * @param col - board max column(width).
+     * @deprecated - to be removed.
      */
     public BoardImpl(final int row, final int col) {
         this.maxRow = row;
         this.maxCol = col;
         this.movesHistory = new ArrayList<Integer>();
         this.lastMove = -1;
-        this.winPos = new ArrayList<List<Integer>>(4);
+        this.winPos = new ArrayList<PiecePos>(4);
         createBoard();
     }
 
+    /**
+     * set board size base on game variant.
+     */
+    //CHECKSTYLE:OFF: checkstyle:magicnumber
+    private void setBoardSize() {
+        if (this.variant == GameVariant.Viviani) {
+            this.maxCol = 8;
+            this.maxRow = 8;
+            this.extraMoveOpponent = 1;
+        } else if (this.variant == GameVariant.C4 || this.variant == GameVariant.Attenta) {
+            this.maxCol = 7;
+            this.maxRow = 6;
+        } else if (this.variant == GameVariant.C5) {
+            this.maxRow = 7;
+            this.maxCol = 9;
+        }
+        this.createBoard();
+    }
+
+    /**
+     * create board array and setting 0 to each cell.
+     */
     private void createBoard() {
         this.board = new ArrayList<List<Integer>>(this.maxRow);
         for (int i = 0; i < this.maxRow; i++) { 
@@ -62,6 +98,10 @@ public class BoardImpl implements Board {
                 subList.set(col, Utility.getColorPieceEquivalentInInt(piece));
                 this.lastMove = col;
                 pp = piece;
+                // save first move if variant is viviani.
+                if (this.firstMove == null && this.variant == GameVariant.Viviani) {
+                    this.firstMove = piece;
+                }
                 return i;
             }
         }
@@ -135,7 +175,6 @@ public class BoardImpl implements Board {
     }
 
     /**
-     * 
      * @return
      */
     private BoardState checkHorizontal(final int row, final int col) {
@@ -150,9 +189,7 @@ public class BoardImpl implements Board {
             if (Math.abs(count) == 4) {
                 // save winning positions.
                 for (int ii = 0; ii < 4; ii++) {
-                    ArrayList<Integer> wi =  new ArrayList<>();
-                    Collections.addAll(wi, row, c);
-                    this.winPos.add(wi);
+                    this.winPos.add(new PiecePos(row, c));
                     c++;
                 }
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
@@ -163,7 +200,6 @@ public class BoardImpl implements Board {
     }
 
     /**
-     * 
      * @return
      */
     private BoardState checkVertical(final int row, final int col) {
@@ -177,9 +213,7 @@ public class BoardImpl implements Board {
             if (Math.abs(count) == 4) {
                 // save winning positions.
                 for (int ii = 0; ii < 4; ii++) {
-                    ArrayList<Integer> wi =  new ArrayList<>();
-                    Collections.addAll(wi, r, col);
-                    this.winPos.add(wi);
+                    this.winPos.add(new PiecePos(r, col));
                     r++;
                 }
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
@@ -190,7 +224,6 @@ public class BoardImpl implements Board {
     }
 
     /**
-     * 
      * @return
      */
     private BoardState checkDiagonal(final int row, final int col) {
@@ -243,7 +276,32 @@ public class BoardImpl implements Board {
     }
 
     @Override
-    public List<List<Integer>> winningPositions() {
+    public List<PiecePos> winningPositions() {
         return this.winPos;
+    }
+
+    @Override
+    public PiecePos droppiece(int col, PlayerPiece piece) throws MoveException {
+        if (pp == piece) {
+            throw new MoveException("Un giocatore non puo' giocare 2 volte di seguito!");
+        }
+        if (col < 0 || col >= this.maxCol) {
+            throw new MoveException("Colonna non valida! Impostare colonna con valore tra 0 e " + (this.maxCol - 1));
+        }
+
+        for (int i = 0; i < this.maxRow; i++) {
+            List<Integer> subList = this.board.get(i);
+            if (subList.get(col) == 0) {
+                subList.set(col, Utility.getColorPieceEquivalentInInt(piece));
+                this.lastMove = col;
+                pp = piece;
+                // save first move if variant is viviani.
+                if (this.firstMove == null && this.variant == GameVariant.Viviani) {
+                    this.firstMove = piece;
+                }
+                return new PiecePos(i, col);
+            }
+        }
+        throw new MoveException("Colonna piena!");
     }
 }
