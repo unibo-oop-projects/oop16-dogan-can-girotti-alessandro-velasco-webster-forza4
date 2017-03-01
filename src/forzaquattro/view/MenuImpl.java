@@ -28,6 +28,7 @@ import javax.swing.border.TitledBorder;
 
 import forzaquattro.controller.Controller;
 import forzaquattro.controller.Stats;
+import forzaquattro.controller.StatsManipulator;
 import forzaquattro.controller.Controller.Difficult;
 import forzaquattro.model.GameType;
 
@@ -38,7 +39,6 @@ import forzaquattro.model.GameType;
  */
 public final class MenuImpl implements Menu {
 
-    private static final String STATS_FILENAME = System.getProperty("user.home") + System.getProperty("file.separator") + "forza4-5_stats.dat";
     private static final double MENU_PERC_WIDTH = 0.2;
     private static final double MENU_PERC_HEIGHT = 0.2;
     private static final double NEWGAME_PERC_WIDTH = 0.25;
@@ -95,7 +95,7 @@ public final class MenuImpl implements Menu {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 // Disattivato per evitare creazioni di file inutili (testing)
-//                MenuImpl.this.showStats();
+                MenuImpl.this.showStats();
             }
         });
 
@@ -223,47 +223,8 @@ public final class MenuImpl implements Menu {
 
     @Override
     public void showStats() {
-        this.getStats();
+//            System.out.println(this.controller.getStatsManipulator().getStats());
 
     }
 
-    private Stats getStats() {
-
-        System.out.println("Looking at stats file " + STATS_FILENAME);
-
-        try (ObjectInputStream os = new ObjectInputStream(new BufferedInputStream(new FileInputStream(STATS_FILENAME)))) {
-
-            Stats s = (Stats) os.readObject();
-            System.out.println(s);
-            return s;
-
-        } catch (FileNotFoundException e) {
-            System.out.println("Stats file not found. Trying to create a new one...");
-            try {
-                File f = new File(STATS_FILENAME);
-                f.createNewFile();
-            } catch (IOException e2) {
-                e2.printStackTrace();
-            }
-
-            try (ObjectOutputStream os2 = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(STATS_FILENAME)))) {
-                Stats s = new Stats();
-                os2.writeObject(s);
-                return s;
-
-            } catch (FileNotFoundException e2) {
-                e.printStackTrace();
-            } catch (IOException e2) {
-                e.printStackTrace();
-            }
-
-            this.showStats();
-        } catch (IOException e) {
-            e.printStackTrace();
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-        }
-        // if arrived here no object was read and nope was written
-        return new Stats();
-    }
 }
