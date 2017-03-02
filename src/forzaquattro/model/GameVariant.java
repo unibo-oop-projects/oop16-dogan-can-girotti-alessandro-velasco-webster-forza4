@@ -17,6 +17,9 @@ public enum GameVariant {
      * if player that move first made 4, the opponent has 1 more chance to connect 4 pieces.
      * if other player make 4 too the game will end draw.
      * (H(8) x W(8)) board size.
+     * resources: 
+     * http://www.pergioco.net/Giochi/GiochiDiTavoliere/Forza4/Forza4.htm
+     * http://www.genovagioca.it/Giochi/Recensioni/Forza4Varianti.aspx.
      */
     Viviani,
     /**

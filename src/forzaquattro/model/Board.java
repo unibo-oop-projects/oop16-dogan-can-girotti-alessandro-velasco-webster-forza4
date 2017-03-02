@@ -4,7 +4,7 @@ import forzaquattro.utils.MoveException;;
 /**
  * Board Interface.
  */
-public interface Board {
+public interface Board extends Cloneable {
 
     /**
      * Place player piece to given column.
@@ -19,10 +19,10 @@ public interface Board {
      * Place player piece to given column.
      * @param col - column where to draw player piece [0 ; colSize() - 1]assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.
      * @param piece - player piece to draw.
-     * @return - PiecePos[ contains row index and column index].
+     * @return - Move[ contains row index and column index].
      * @throws MoveException - .
      */
-    PiecePos droppiece(int col, PlayerPiece piece) throws MoveException;
+    Move droppiece(int col, PlayerPiece piece) throws MoveException;
 
     /**
      * 
@@ -52,7 +52,7 @@ public interface Board {
      * 
      * @return - last column where the piece is set/drop.
      */
-    int getLastMove();
+    Move getLastMove();
     /**
      * 
      * @return - total moves done.
@@ -63,7 +63,7 @@ public interface Board {
      * 
      * @return - list of all moves done.
      */
-    List<Integer> getMovesMade();
+    List<Move> getMovesMade();
     /**
      * tells if current board is already full.
      * @return - <code>true</code> if full otherwise <code>false</code>.
@@ -80,10 +80,16 @@ public interface Board {
      * Holds indexes of winning piece combination.
      * @return - collections.
      */
-    List<PiecePos> winningPositions();
+    List<Move> winningPositions();
 
     /**
      * draw board console.
      */
     void drawBoard();
+
+    /**
+     * make a copy of current board object.
+     * @return - A new Board.
+     */
+    Object clone();
 }

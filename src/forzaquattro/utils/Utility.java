@@ -36,7 +36,7 @@ public final class Utility {
     public static String intPlayerPieceToString(final int p) {
         return (p == 1 ? "R" : p == -1 ? "Y" : "-");
     }
-    
+
     /**
      * Convert number to PlayerPiece (ENUM).
      * @param c - <code>number</code> > 0 := PlayerPiece.RED ortherwise PlayerPiece.YELLOW.

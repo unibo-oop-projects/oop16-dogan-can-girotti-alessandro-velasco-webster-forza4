@@ -15,7 +15,7 @@ public interface Player {
      * @return - <code>Row Number</code> if move play is valid.
      * @throws MoveException -.
      */
-    int makeMove(Game current) throws MoveException;
+    Move makeMove(Game current) throws MoveException;
 
     /**
      * this method update the current game by putting the piece to the selected column (col).
@@ -24,7 +24,7 @@ public interface Player {
      * @return - <code>Row Number</code> if move play is valid.
      * @throws MoveException -.
      */
-    int makeMove(int col, Game current) throws MoveException;
+    Move makeMove(int col, Game current) throws MoveException;
 
     /**
      * @return if the current player is either human or computer.

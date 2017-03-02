@@ -3,7 +3,7 @@ package forzaquattro.model;
 /**
  * Object to indicate where Piece is set.
  */
-public class PiecePos {
+public class Move {
     /**
      * Piece row index position.
      */
@@ -17,7 +17,7 @@ public class PiecePos {
      * @param r - row index where Piece is set.
      * @param c - col index where piece is set.
      */
-    public PiecePos(final int r, final int c) {
+    public Move(final int r, final int c) {
         this.row = r;
         this.col = c;
     }

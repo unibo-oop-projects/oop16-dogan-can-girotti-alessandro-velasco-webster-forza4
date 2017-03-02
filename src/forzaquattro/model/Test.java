@@ -1,7 +1,9 @@
 package forzaquattro.model;
 
+//CHECKSTYLE:OFF
 import static org.junit.Assert.*;
 import forzaquattro.utils.MoveException;
+import forzaquattro.utils.Utility;
 
 /**
  * .
@@ -15,7 +17,7 @@ public class Test {
     @org.junit.Test
     public void horizontalTest() {
         Board b = new BoardImpl(GameVariant.C4);
-        PiecePos mov;
+        Move mov;
         /* 
          * - - - - - - - 
          * - - - - - - - 
@@ -166,18 +168,39 @@ public class Test {
             assertEquals("Colonna non valida! Impostare colonna con valore tra 0 e " + 6, e.getMessage());
         }
         try {
+            b.droppiece(8, p);
+        } catch (MoveException e) {
+            assertEquals("Colonna non valida! Impostare colonna con valore tra 0 e " + 6, e.getMessage());
+        }
+        try {
             b.droppiece(0, p);
             b.droppiece(0, p);
         } catch (MoveException e) {
             assertEquals("Un giocatore non puo' giocare 2 volte di seguito!", e.getMessage());
         }
+
         // reset test
         b.reset();
         assertEquals(b.getLastMove(), -1);
         assertEquals(b.moveCount(), 0);
         // test if board columns are resetted.
         assertEquals(true, b.isEmpty());
+        
+        try {
+            for (int i = 0; i < b.rowSize(); i++) {
+                for (int j = 0; j < b.colSize(); j++) {
+                    b.droppiece(j, p);
+                    p = Utility.getOpponentPiece(p);
+                }
+            }
+            assertEquals(true, b.isFull());
+            b.droppiece(0, p);
+        } catch (MoveException e) {
+            assertEquals("Colonna piena!", e.getMessage());
+        }
 
+        b.drawBoard();
+        
     }
     
     //CHECKSTYLE:OFF: checkstyle:magicnumber
@@ -254,5 +277,22 @@ public class Test {
         }
         assertEquals(BoardState.REDWON, b.boardState());
         b.drawBoard();
+    }
+    
+    @org.junit.Test
+    public void cloningTest() {
+        Board b = new BoardImpl(GameVariant.Viviani);
+        Board bcopy = (Board) b.clone();
+        
+        assertEquals(-1, b.getLastMove());
+        try {
+            bcopy.droppiece(0, PlayerPiece.RED);
+        }  catch (MoveException e) {
+            e.printStackTrace();
+        }
+        assertEquals(-1, b.getLastMove());
+        assertEquals(0, bcopy.getLastMove());
+        assertEquals(0, b.moveCount());
+        assertEquals(1, bcopy.moveCount());
     }
 }

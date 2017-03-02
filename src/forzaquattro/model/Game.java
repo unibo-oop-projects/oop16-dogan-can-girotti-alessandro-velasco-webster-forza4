@@ -64,7 +64,7 @@ public class Game {
     /**
      * {@inheritDoc}
      */
-    public PiecePos addpiece(final int col, final PlayerPiece piece) throws MoveException {
+    public Move addpiece(final int col, final PlayerPiece piece) throws MoveException {
         return this.board.droppiece(col, piece);
     }
 

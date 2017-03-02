@@ -1,6 +1,8 @@
 package forzaquattro.model;
 
+import java.util.List;
 import forzaquattro.utils.MoveException;
+import forzaquattro.utils.Utility;
 
 /**
  * 
@@ -10,6 +12,7 @@ public class ComputerPlayer implements Player {
     private int move;
     private PlayerPiece piece;
     private int aiLevel;
+    private Board board;
 
     /**
      * 
@@ -48,24 +51,32 @@ public class ComputerPlayer implements Player {
     }
 
     @Override
-    public int makeMove(final Game current) throws MoveException {
+    public Move makeMove(final Game current) throws MoveException {
         if (current == null) {
             throw new IllegalArgumentException("currentGame " + null);
         }
+        this.board = (Board) current.getCurrentBoard().clone();
         generateMove();
-        return current.setMove(this.move, this.piece);
+        return current.addpiece(this.move, this.piece);
     }
 
     /**
      * this method will generate computer possible move
      */
     private void generateMove() {
+        this.alphabeta(aiLevel, Utility.getColorPieceEquivalentInInt(this.piece), Integer.MIN_VALUE, Integer.MAX_VALUE, true);
+    }
 
+
+    private int alphabeta(final int depth, final int pl, final int minval, final int maxval, Boolean maximize) {
+
+        return 0;
     }
 
     @Override
-    public int makeMove(final int col, final Game current) throws MoveException {
+    public Move makeMove(final int col, final Game current) throws MoveException {
         // not implemented. this method is for human player
-        return -1;
+        return null;
     }
+
 }
