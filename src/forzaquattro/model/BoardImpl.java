@@ -26,6 +26,7 @@ public class BoardImpl implements Board {
     private PlayerPiece firstMove;
     private int extraMoveOpponent = 0;
     private BoardState lastWinner;
+    private int winningPoints;
 
     /**
      * BoardImpl constructor. 
@@ -56,6 +57,7 @@ public class BoardImpl implements Board {
      */
     //CHECKSTYLE:OFF: checkstyle:magicnumber
     private void setBoardSize() {
+        this.winningPoints = 4;
         if (this.variant == GameVariant.Viviani) {
             this.maxCol = 8;
             this.maxRow = 8;
@@ -66,6 +68,7 @@ public class BoardImpl implements Board {
         } else if (this.variant == GameVariant.C5) {
             this.maxRow = 7;
             this.maxCol = 9;
+            this.winningPoints = 5;
         }
         this.lastWinner = null;
         this.createBoard();
@@ -85,7 +88,7 @@ public class BoardImpl implements Board {
         }
         this.movesHistory = new ArrayList<Move>();
         this.lastMove = null;
-        this.winPos = new ArrayList<Move>(4);
+        this.winPos = new ArrayList<Move>(this.winningPoints);
         this.pp = null;
     }
 
@@ -206,12 +209,12 @@ public class BoardImpl implements Board {
         int count;
         // from left to right;
         if (j >= 4) {
-            count = IntStream.range(col, col + 4)
+            count = IntStream.range(col, col + this.winningPoints)
                             .map(i -> this.board.get(row).get(i))
                             .sum();
-            if (Math.abs(count) == 4) {
+            if (Math.abs(count) == this.winningPoints) {
                 // save winning positions.
-                for (int ii = 0; ii < 4; ii++) {
+                for (int ii = 0; ii < this.winningPoints; ii++) {
                     this.winPos.add(new Move(row, c));
                     c++;
                 }
@@ -233,13 +236,13 @@ public class BoardImpl implements Board {
         int j = (this.maxRow - 1 - row);
         int count;
         int r = row;
-        if (j >= 4) {
-            count = IntStream.range(row, row + 4)
+        if (j >= this.winningPoints) {
+            count = IntStream.range(row, row + this.winningPoints)
                            .map(i -> this.board.get(i).get(col))
                            .sum();
-            if (Math.abs(count) == 4) {
+            if (Math.abs(count) == this.winningPoints) {
                 // save winning positions.
-                for (int ii = 0; ii < 4; ii++) {
+                for (int ii = 0; ii < this.winningPoints; ii++) {
                     this.winPos.add(new Move(r, col));
                     r++;
                 }
@@ -263,19 +266,19 @@ public class BoardImpl implements Board {
         int i = (this.maxRow - 1 - row);
         // diagonal forward
         if (j >= 4 && i >= 4) {
-            count = IntStream.range(row, row + 4)
+            count = IntStream.range(row, row + this.winningPoints)
                             .map(r -> this.board.get(r).get(r))
                             .sum();
-            if (Math.abs(count) == 4) {
+            if (Math.abs(count) == this.winningPoints) {
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
                 return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
             }
         }
-        if (i >= 4 && col >= 4) {
-            count = IntStream.range(row, row + 4)
-                            .map(r -> this.board.get(r).get((row + 4) - r - 1))
+        if (i >= this.winningPoints && col >= this.winningPoints) {
+            count = IntStream.range(row, row + this.winningPoints)
+                            .map(r -> this.board.get(r).get((row + this.winningPoints) - r - 1))
                             .sum();
-            if (Math.abs(count) == 4) {
+            if (Math.abs(count) == this.winningPoints) {
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
                 state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
                 if (this.variant == GameVariant.Viviani) {
@@ -381,8 +384,10 @@ public class BoardImpl implements Board {
 
         clone.maxRow = this.maxRow;
         clone.maxCol = this.maxCol;
-        clone.lastMove = this.lastMove;
-
+        if (this.lastMove != null) {
+            clone.lastMove = new Move(this.lastMove.getRowIndex(), this.lastMove.getColIndex());
+        }
+        
         // copy moves done till now.
         clone.movesHistory = new ArrayList<Move>(this.movesHistory.size());
         clone.movesHistory.addAll(this.movesHistory);
@@ -395,6 +400,7 @@ public class BoardImpl implements Board {
         clone.firstMove = this.firstMove;
         clone.extraMoveOpponent = this.extraMoveOpponent;
         clone.lastWinner = this.lastWinner;
+        clone.winningPoints = this.winningPoints;
         return clone;
     }
 }

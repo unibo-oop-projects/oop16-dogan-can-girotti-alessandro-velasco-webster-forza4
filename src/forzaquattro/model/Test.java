@@ -181,7 +181,7 @@ public class Test {
 
         // reset test
         b.reset();
-        assertEquals(b.getLastMove(), -1);
+        assertEquals(b.getLastMove(), null);
         assertEquals(b.moveCount(), 0);
         // test if board columns are resetted.
         assertEquals(true, b.isEmpty());
@@ -283,16 +283,23 @@ public class Test {
     public void cloningTest() {
         Board b = new BoardImpl(GameVariant.Viviani);
         Board bcopy = (Board) b.clone();
-        
-        assertEquals(-1, b.getLastMove());
+        Board bcopy1;
+        Move m = new Move(0, 0);
+        assertEquals(null, b.getLastMove());
         try {
             bcopy.droppiece(0, PlayerPiece.RED);
         }  catch (MoveException e) {
             e.printStackTrace();
         }
-        assertEquals(-1, b.getLastMove());
-        assertEquals(0, bcopy.getLastMove());
+        assertEquals(null, b.getLastMove());
+        assertEquals(m.getRowIndex(), bcopy.getLastMove().getRowIndex());
+        assertEquals(m.getColIndex(), bcopy.getLastMove().getColIndex());
         assertEquals(0, b.moveCount());
         assertEquals(1, bcopy.moveCount());
+        
+        bcopy1 = (Board) bcopy.clone();
+        assertEquals(bcopy.moveCount(), bcopy.moveCount());
+        assertEquals(bcopy1.getLastMove().getRowIndex(), bcopy.getLastMove().getRowIndex());
+        assertEquals(bcopy1.getLastMove().getColIndex(), bcopy.getLastMove().getColIndex());
     }
 }
