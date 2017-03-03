@@ -302,4 +302,41 @@ public class Test {
         assertEquals(bcopy1.getLastMove().getRowIndex(), bcopy.getLastMove().getRowIndex());
         assertEquals(bcopy1.getLastMove().getColIndex(), bcopy.getLastMove().getColIndex());
     }
+    
+    @org.junit.Test
+    public void c5Test () {
+        Board b = new BoardImpl(GameVariant.C5);
+        /*
+         * - - - - - - - 
+         * Y - - - - - - 
+         * Y Y - - - - - -
+         * R R Y - - - - -
+         * Y R Y Y - - - -
+         * R R R R Y R - -
+         */
+        System.out.println("diagonalTestBackward");
+        try {
+            b.droppiece(1, PlayerPiece.RED);
+            b.droppiece(4, PlayerPiece.YELLOW);
+            b.droppiece(3, PlayerPiece.RED);
+            b.droppiece(3, PlayerPiece.YELLOW);
+            b.droppiece(2, PlayerPiece.RED);
+            b.droppiece(2, PlayerPiece.YELLOW);
+            b.droppiece(1, PlayerPiece.RED);
+            b.droppiece(2, PlayerPiece.YELLOW);
+            b.droppiece(1, PlayerPiece.RED);
+            b.droppiece(1, PlayerPiece.YELLOW);
+            b.droppiece(0, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(0, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(5, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+        } catch (MoveException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        assertEquals(BoardState.YELLOWWON, b.boardState());
+        b.drawBoard();
+    }
 }

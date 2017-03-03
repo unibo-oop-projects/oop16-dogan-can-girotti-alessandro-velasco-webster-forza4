@@ -92,4 +92,8 @@ public interface Board extends Cloneable {
      * @return - A new Board.
      */
     Object clone();
+    
+    int numWinPieces();
+    
+    int boardCellValue(int r, int c);
 }

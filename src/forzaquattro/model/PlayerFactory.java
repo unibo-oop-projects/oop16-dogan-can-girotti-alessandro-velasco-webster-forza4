@@ -15,6 +15,8 @@ public final class PlayerFactory {
         super();
     }
     private static final Integer DEF_LEVEL = 5;
+    private static final String DEF_HUMAN_NAME = " Human-Player ";
+
     /**
      * Factory method responsible for creating player object.
      * @param typeOfPlayer - indicate what type of player must be created.
@@ -25,7 +27,7 @@ public final class PlayerFactory {
      * @return             - player object.
      */
     public static Player createPlayer(final PlayerType typeOfPlayer, final PlayerPiece piece, final Optional<String> name, final Optional<Integer> level) {
-        String humanName = name.isPresent() ? name.get() : " Human-Player ";
+        String humanName = name.isPresent() ? name.get() : DEF_HUMAN_NAME;
         if (typeOfPlayer == PlayerType.HUMAN) {
             return new HumanPlayer(piece, humanName);
         } else if (typeOfPlayer == PlayerType.COMPUTER) {

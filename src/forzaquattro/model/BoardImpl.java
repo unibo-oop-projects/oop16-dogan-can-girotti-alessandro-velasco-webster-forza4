@@ -403,4 +403,14 @@ public class BoardImpl implements Board {
         clone.winningPoints = this.winningPoints;
         return clone;
     }
+    
+    @Override
+    public int numWinPieces() {
+        return this.winningPoints;
+    }
+    
+    @Override
+    public int boardCellValue(final int r, final int c) {
+        return this.board.get(r).get(c);
+    }
 }
