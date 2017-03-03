@@ -53,12 +53,16 @@ public class ViewImpl implements View {
 
     @Override
     public void drawTable(final int col, final int row) {
-        if (row == F4ROW && col == F4COL) {
-            this.frame = new JFrame(FRAME_NAME_FQ); // forza4
-        } else if (row == F5ROW && col == F5COL) {
-            this.frame = new JFrame(FRAME_NAME_FC); // forza5
-        } else {
-            this.frame = new JFrame(ALTERNATIVE_FRAME_NAME); // forza4 alternative
+        try {
+            if (row == F4ROW && col == F4COL) {
+                this.frame = new JFrame(FRAME_NAME_FQ); // forza4
+            } else if (row == F5ROW && col == F5COL) {
+                this.frame = new JFrame(FRAME_NAME_FC); // forza5
+            } else {
+                this.frame = new JFrame(ALTERNATIVE_FRAME_NAME); // forza4 alternative
+            }
+        } catch (NullPointerException e) {
+            e.getMessage();
         }
         GridLayout grid = new GridLayout(row + 1, col);
         final JPanel panel = new JPanel();
@@ -112,12 +116,12 @@ public class ViewImpl implements View {
     public void matchFinished() {
         final JOptionPane option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
         final JDialog dialog = option.createDialog(this.frame, "Game Over");
-        dialog.pack();
+        dialog.pack(); // set the dialog panel to the minimum size
         dialog.setVisible(true);
         try {
             int n = ((Integer) option.getValue());
             if (n == JOptionPane.YES_OPTION) {
-                this.getMenu().showNewGameMenu();
+                this.getMenu().showNewGameMenu(); // show the newGameMenu
                 this.frame.dispose(); // close the frame of the ended game
             } else if (n == JOptionPane.NO_OPTION) {
                 System.out.println("Exit Forza4 application..");
@@ -138,4 +142,8 @@ public class ViewImpl implements View {
         this.menu = menu;
     }
 
+    @Override
+    public void showWrongMoveMessage() {
+        JOptionPane.showMessageDialog(this.frame, "La colonna selezionata è piena. Selezionare un'altra colonna.", "Warning Message", JOptionPane.WARNING_MESSAGE);
+    }
 }

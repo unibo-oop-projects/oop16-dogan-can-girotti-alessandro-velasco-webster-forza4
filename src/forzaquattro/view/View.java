@@ -43,4 +43,9 @@ public interface View {
      *              the option menu
      */
     void setMenu(Menu menu);
+
+    /**
+     * Method called by the controller when the user choose an already full column.
+     */
+    void showWrongMoveMessage();
 }
