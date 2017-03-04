@@ -21,35 +21,38 @@ public class StatsManager {
     private Stats localStats;
 
     /**
-     * 
-     * @return the stats object
+     * Checks if a Stats file exists.
+     * if yes loads it to memory.
+     * if no creates a new file.
      */
-    public Stats getStats() {
-        if (this.localStats != null) {
-            System.out.println("Local stats found.");
-            return this.localStats;
-        }
-        System.out.println("Looking at stats file " + STATS_FILENAME);
+    public StatsManager() {
+        System.out.println("[StatsManager] Looking at stats file " + STATS_FILENAME);
 
         try (ObjectInputStream os = new ObjectInputStream(new BufferedInputStream(new FileInputStream(STATS_FILENAME)))) {
 
             Stats s = (Stats) os.readObject();
             this.localStats = s;
-            return s;
+            System.out.println("[StatsManager] Stats file found.");
 
         } catch (FileNotFoundException e) {
-            System.out.println("Stats file not found. Trying to create a new one...");
+            System.out.println("[StatsManager] Stats file not found. Trying to create a new one...");
             Stats s = new Stats();
             this.writeNewStatsFile(s);
             this.localStats = s;
-            return s;
-
+            System.out.println("[StatsManager] Stats file created.");
         } catch (IOException e) {
             e.printStackTrace();
         } catch (ClassNotFoundException e) {
             e.printStackTrace();
         }
-        return this.localStats;
+    }
+
+    /**
+     * 
+     * @return the stats object
+     */
+    public Stats getStats() {
+            return this.localStats;
     }
 
     /**
@@ -59,7 +62,7 @@ public class StatsManager {
     public void writeStats(final Stats s) {
         try (ObjectOutputStream os = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(STATS_FILENAME)))) {
             os.writeObject(s);
-
+            System.out.println("[StatsManager] Writing Stats object to " + STATS_FILENAME);
 
         } catch (FileNotFoundException e) {
             e.printStackTrace();

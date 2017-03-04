@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import forzaquattro.controller.Controller.Difficult;
 
 /**
@@ -13,7 +12,6 @@ import forzaquattro.controller.Controller.Difficult;
  *
  */
 public class Stats implements Serializable {
-
     private static final long serialVersionUID = 4407384113050149929L;
     private static final int WON_INDEX = 0;
     private static final int LOST_INDEX = 1;
