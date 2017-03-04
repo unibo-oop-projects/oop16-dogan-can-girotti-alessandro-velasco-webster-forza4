@@ -157,6 +157,9 @@ public class Stats implements Serializable {
      * @return the percentage of wons
      */
     public double getWonPerc(final GameVariant v, final GameType gt, final Controller.Difficult d) {
+        if (this.getWons(v, gt, d) == 0 ) {
+            return 0;
+        }
         return this.getWons(v, gt, d) / this.getTotalMatches(v, gt, d);
     }
     @Override
@@ -167,9 +170,9 @@ public class Stats implements Serializable {
     private int getFromMap(final GameVariant v, final GameType gt, final Controller.Difficult d, final int index) {
         switch(gt) {
         case PvsC:
-            return this.mapPvsC.get(gt).get(d).get(index);
+            return this.mapPvsC.get(v).get(d).get(index);
         case PvsP:
-            return this.mapPvsP.get(gt).get(index);
+            return this.mapPvsP.get(v).get(index);
         default:
             break;
         }
