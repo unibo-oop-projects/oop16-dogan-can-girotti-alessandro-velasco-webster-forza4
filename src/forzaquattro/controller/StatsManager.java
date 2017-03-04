@@ -14,7 +14,7 @@ import java.io.ObjectOutputStream;
  * 
  *
  */
-public class StatsManipulator {
+public class StatsManager {
 
     private static final String STATS_FILENAME = System.getProperty("user.home") + System.getProperty("file.separator") + "forza4-5_stats.dat";
 
