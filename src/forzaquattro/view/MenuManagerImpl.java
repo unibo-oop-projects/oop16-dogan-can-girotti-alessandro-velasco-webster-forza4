@@ -41,7 +41,7 @@ public final class MenuManagerImpl implements MenuManager {
     @Override
     public void showStats() {
             System.out.println(this.controller.getStatsManager().getStats());
-            this.statsMenu.show();
+            new StatsMenu(this.controller).show();
     }
 
 }

@@ -44,6 +44,8 @@ public class Stats implements Serializable {
      *          The difficult 
      * @param v
      *          The variant
+     * @param gt
+     *          The game type
      * @return
      *          Number of the won matches
      */
@@ -57,6 +59,8 @@ public class Stats implements Serializable {
      *          The difficult 
      * @param v
      *          The variant 
+     * @param gt
+     *          The game type
      * @return
      *          Number of the lost matches
      */
@@ -70,6 +74,8 @@ public class Stats implements Serializable {
      *          The difficult 
      * @param v
      *          The variant 
+     * @param gt
+     *          The game type
      * @return
      *          Number of the lost matches
      */
@@ -79,12 +85,12 @@ public class Stats implements Serializable {
 
     /**
      * Adds a won match to stats.
-     * @param d 
-     *          the current difficult of the game
      * @param v
      *          The variant 
      * @param gt
      *          The game type
+     * @param d 
+     *          the current difficult of the game
      */
     public void addWon(final GameVariant v, final GameType gt, final Controller.Difficult d) {
         switch (gt) {
@@ -144,6 +150,8 @@ public class Stats implements Serializable {
      * @return total number of matches played vs Computer
      * @param v
      *          The variant 
+     * @param gt
+     *          the game type
      */
     public int getTotalMatches(final GameVariant v, final GameType gt, final Controller.Difficult d) {
         return this.getWons(v, gt, d) + this.getLosts(v, gt, d) + this.getDraws(v, gt, d);
@@ -160,7 +168,7 @@ public class Stats implements Serializable {
         if (this.getWons(v, gt, d) == 0) {
             return 0;
         }
-        return this.getWons(v, gt, d)*100 / this.getTotalMatches(v, gt, d);
+        return this.getWons(v, gt, d) * 100 / this.getTotalMatches(v, gt, d);
     }
     @Override
     public String toString() {

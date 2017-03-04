@@ -52,7 +52,7 @@ public class StatsManager {
      * @return the stats object
      */
     public Stats getStats() {
-            return this.localStats;
+        return this.localStats;
     }
 
     /**
