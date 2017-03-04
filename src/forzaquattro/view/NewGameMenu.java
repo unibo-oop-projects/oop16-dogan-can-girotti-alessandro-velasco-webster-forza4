@@ -19,8 +19,8 @@ import javax.swing.JRadioButton;
 import javax.swing.border.TitledBorder;
 
 import forzaquattro.controller.Controller;
-import forzaquattro.controller.Controller.Difficult;
 import forzaquattro.model.GameType;
+import forzaquattro.model.GameVariant;
 
 
 /**
@@ -31,17 +31,14 @@ public class NewGameMenu implements Menu {
 
     private static final double NEWGAME_PERC_WIDTH = 0.25;
     private static final double NEWGAME_PERC_HEIGHT = 0.25;
-    private static final int PVSC_MNEMONIC = 1;
-//  private static final int PVSP_MNEMONIC = 2;
-    private static final int FORZA4_MNEMONIC = 4;
-    private static final int FORZA5_MNEMONIC = 5;
-    private static final int EASY_MNEMONIC = 6;
-    private static final int MEDIUM_MNEMONIC = 7;
-//  private static final int HARD_MNEMONIC = 8;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> newGameFrame;
     private JPanel difficultPanel;
     private Controller controller;
+
+    private GameVariant selectedGameVariant;
+    private GameType selectedGameType;
+    private Controller.Difficult selectedDifficult;
 
     /**
      * Constructor for the New Game menu.
@@ -72,15 +69,28 @@ public class NewGameMenu implements Menu {
 /*        final JPanel*/ difficultPanel = new JPanel(); // Easy, Medium or Hard
 
         final JButton startButton = new JButton("Start Game");
+
         final JRadioButton forza4Button = new JRadioButton("Forza 4");
-        forza4Button.setMnemonic(FORZA4_MNEMONIC);
+        forza4Button.setName(GameVariant.C4.toString());
+
         final JRadioButton forza5Button = new JRadioButton("Forza 5");
-        forza5Button.setMnemonic(FORZA5_MNEMONIC);
+        forza5Button.setName(GameVariant.C5.toString());
+
         final JRadioButton playerVsComputer = new JRadioButton("Player vs Computer");
+        playerVsComputer.setName(GameType.PvsC.toString());
+
         final JRadioButton playerVsPlayer = new JRadioButton("Player vs Player");
+        playerVsComputer.setName(GameType.PvsP.toString());
+
         final JRadioButton easyButton = new JRadioButton("EASY");
+        easyButton.setName(Controller.Difficult.EASY.toString());
+
         final JRadioButton mediumButton = new JRadioButton("MEDIUM");
+        mediumButton.setName(Controller.Difficult.MEDIUM.toString());
+
         final JRadioButton hardButton = new JRadioButton("HARD");
+        hardButton.setName(Controller.Difficult.HARD.toString());
+
         final ButtonGroup bgVariant = new ButtonGroup();
         final ButtonGroup bgVs = new ButtonGroup();
         final ButtonGroup bgDiffucult = new ButtonGroup();
@@ -124,37 +134,43 @@ public class NewGameMenu implements Menu {
         mainPanel.add(difficultPanel, BorderLayout.EAST);
         mainPanel.add(startButton, BorderLayout.SOUTH);
 
-        forza4Button.setSelected(true);     // Default config: forza4, Player vs Computer, difficult Hard
-        playerVsComputer.setSelected(true);
-        hardButton.setSelected(true);
+        forza4Button.doClick();     // Default config: forza4, Player vs Computer, difficult Hard
+        playerVsComputer.doClick();
+        hardButton.doClick();
+        this.selectedGameVariant = GameVariant.C4;
+        this.selectedGameType = GameType.PvsC;
+        this.selectedDifficult = Controller.Difficult.HARD;
+        System.out.println("Variant: " + NewGameMenu.this.selectedGameVariant + " GameType: "
+                        + NewGameMenu.this.selectedGameType + " Difficult: " +  NewGameMenu.this.selectedDifficult);
 
-        playerVsPlayer.addActionListener(new ActionListener() {
+        forza4Button.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.C4);
+        forza5Button.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.C5);
 
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                NewGameMenu.this.setDifficultPanelStatus(false);
-            }
+        playerVsPlayer.addActionListener(e -> { 
+            NewGameMenu.this.selectedGameType = GameType.PvsP;
+            NewGameMenu.this.setDifficultPanelStatus(false);
         });
 
-        playerVsComputer.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                NewGameMenu.this.setDifficultPanelStatus(true);
-            }
+        playerVsComputer.addActionListener(e -> {
+            NewGameMenu.this.selectedGameType = GameType.PvsC;
+            NewGameMenu.this.setDifficultPanelStatus(true);
         });
+
+        easyButton.addActionListener(e -> NewGameMenu.this.selectedDifficult = Controller.Difficult.EASY);
+        mediumButton.addActionListener(e -> NewGameMenu.this.selectedDifficult = Controller.Difficult.MEDIUM);
+        hardButton.addActionListener(e -> NewGameMenu.this.selectedDifficult = Controller.Difficult.HARD);
 
         startButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-                int variant = bgVariant.getSelection().getMnemonic();
-                GameType gt = bgVs.getSelection().getMnemonic() == PVSC_MNEMONIC ? GameType.PvsC : GameType.PvsP;
 
-                int dMnem = bgDiffucult.getSelection().getMnemonic();
-                Controller.Difficult d = dMnem == EASY_MNEMONIC ? Difficult.EASY : dMnem == MEDIUM_MNEMONIC ? Difficult.MEDIUM : Difficult.HARD;
+                System.out.println("Variant: " + NewGameMenu.this.selectedGameVariant + " GameType: "
+                                + NewGameMenu.this.selectedGameType + " Difficult: " +  NewGameMenu.this.selectedDifficult);
 
                 NewGameMenu.this.newGameFrame.get().setVisible(false);
-                NewGameMenu.this.controller.setSettings(variant, gt, d);
+
+                NewGameMenu.this.controller.setSettings(NewGameMenu.this.selectedGameVariant, 
+                                NewGameMenu.this.selectedGameType, NewGameMenu.this.selectedDifficult);
             }
         });
         this.newGameFrame.get().getContentPane().add(mainPanel);
