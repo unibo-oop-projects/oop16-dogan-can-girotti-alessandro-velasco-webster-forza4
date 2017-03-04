@@ -55,7 +55,7 @@ public class StartMenu implements Menu {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 // Disattivato per evitare creazioni di file inutili (testing)
-                m.showStats();
+                //m.showStats();
             }
         });
 
