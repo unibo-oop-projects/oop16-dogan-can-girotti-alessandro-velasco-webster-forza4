@@ -3,6 +3,7 @@ package forzaquattro.controller;
 import forzaquattro.model.GameType;
 import forzaquattro.model.GameVariant;
 import forzaquattro.model.PlayerPiece;
+import forzaquattro.view.MenuManager;
 import forzaquattro.view.View;
 
 /**
@@ -29,6 +30,12 @@ public interface Controller {
      */
     PlayerPiece getCurrentPlayer();
 
+    /**
+     * getter for menu manager
+     * @return
+     *          the reference to the menu
+     */
+    MenuManager getMenuManager();
     /**
      * Called by the view.
      * Communicates a new move to the model.

@@ -10,6 +10,7 @@ import forzaquattro.model.GameVariant;
 import forzaquattro.model.PlayerPiece;
 import forzaquattro.utils.MoveException;
 import forzaquattro.utils.Utility;
+import forzaquattro.view.MenuManager;
 import forzaquattro.view.View;
 
 /**
@@ -34,6 +35,7 @@ public class ControllerImpl implements Controller {
     private GameType currentGameType;
     private GameVariant currentGameVariant;
     private StatsManager sm;
+    private MenuManager mm;
 
     /**
      * The constructor of the Controller.
@@ -69,6 +71,16 @@ public class ControllerImpl implements Controller {
         return this.currentPlayer;
     }
 
+    @Override
+    public MenuManager getMenuManager() {
+        for (View v: this.views) {
+            if ((this.mm = v.getMenu()) != null) {
+                break;
+            }
+        }
+        return this.mm;
+    }
+    
     @Override
     public void newMove(final int col) {
         try {
