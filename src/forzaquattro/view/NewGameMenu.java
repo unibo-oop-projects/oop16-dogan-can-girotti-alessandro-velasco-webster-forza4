@@ -69,6 +69,7 @@ public class NewGameMenu implements Menu {
 /*        final JPanel*/ difficultPanel = new JPanel(); // Easy, Medium or Hard
 
         final JButton startButton = new JButton("Start Game");
+        final JButton backButton = new JButton("Back");
 
         final JRadioButton forza4Button = new JRadioButton("Forza 4");
         forza4Button.setName(GameVariant.C4.toString());
@@ -132,7 +133,10 @@ public class NewGameMenu implements Menu {
         mainPanel.add(variantPanel, BorderLayout.WEST);
         mainPanel.add(vsPanel, BorderLayout.CENTER);
         mainPanel.add(difficultPanel, BorderLayout.EAST);
-        mainPanel.add(startButton, BorderLayout.SOUTH);
+        JPanel southPanel = new JPanel();
+        southPanel.add(startButton);
+        southPanel.add(backButton);
+        mainPanel.add(southPanel, BorderLayout.SOUTH);
 
         forza4Button.doClick();     // Default config: forza4, Player vs Computer, difficult Hard
         playerVsComputer.doClick();
@@ -173,9 +177,12 @@ public class NewGameMenu implements Menu {
                                 NewGameMenu.this.selectedGameType, NewGameMenu.this.selectedDifficult);
             }
         });
-        this.newGameFrame.get().getContentPane().add(mainPanel);
 
-//        this.newGameFrame.get().setResizable(false);
+        backButton.addActionListener(e -> {
+            NewGameMenu.this.newGameFrame.get().setVisible(false); 
+            NewGameMenu.this.controller.getMenuManager().showMenu();
+        });
+
         this.newGameFrame.get().getContentPane().add(mainPanel);
         this.newGameFrame.get().setLocationRelativeTo(null);
         this.newGameFrame.get().setVisible(true);
