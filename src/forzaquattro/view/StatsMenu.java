@@ -2,35 +2,18 @@ package forzaquattro.view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.Insets;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
-
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JComponent;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.AbstractTableModel;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableColumn;
-import javax.swing.table.TableModel;
-
 import forzaquattro.controller.Controller;
 import forzaquattro.controller.Controller.Difficult;
 import forzaquattro.controller.Stats;
@@ -56,13 +39,14 @@ public class StatsMenu implements Menu {
      * @param m
      *          reference to Main Menu to be able to navigate through the other menus
      */
-    
+
 
     /**
      * 
      * @param c
+     *              the controller to get reference of stats manager
      */
-    public StatsMenu(final Controller c, final MenuManager m) {
+    public StatsMenu(final Controller c) {
         this.sm = c.getStatsManager();
 
         System.out.println("Creating StatsMenu..."); // log for testing
@@ -77,12 +61,10 @@ public class StatsMenu implements Menu {
         panelPvsC.setBorder(new TitledBorder("Player vs Computer"));
         panelPvsP.setBorder(new TitledBorder("Player vs Player"));
 
-        List<List<StatLine>> variants = new ArrayList<>();
-
-        for(GameVariant v: GameVariant.values()) {
+        for (GameVariant v: GameVariant.values()) {
 
             List<StatLine> lines = new ArrayList<>();
-            for(Difficult d: Controller.Difficult.values()) {
+            for (Difficult d: Controller.Difficult.values()) {
                 lines.add(new StatLine(d.toString(), s.getWons(v, GameType.PvsC, d), 
                                 s.getLosts(v, GameType.PvsC, d), s.getDraws(v, GameType.PvsC, d), s.getWonPerc(v, GameType.PvsC, d)));
             }
@@ -105,33 +87,55 @@ public class StatsMenu implements Menu {
 
     }
 
-    public class StatLine {
+    private class StatLine {
         private String difficult;
         private int wons;
         private int losts;
         private int draws;
         private double perc;
-        
-        public StatLine(String difficult, int wons, int losts, int draws, double perc) {
+
+        StatLine(final String difficult, final int wons, final int losts, final int draws, final double perc) {
             this.difficult = difficult;
             this.wons = wons;
             this.losts = losts;
             this.draws = draws;
             this.perc = perc;
         }
-        
-        public String getDifficult() { return this.difficult; }
-        public int getWons() { return this.wons; }
-        public int getLosts() { return this.losts; }
-        public int getDraws() { return this.draws; }
-        public double getPerc() { return this.perc; }
+        String getDifficult() {
+            return this.difficult;
+        }
+        int getWons() {
+            return this.wons; 
+        }
+        int getLosts() {
+            return this.losts;
+        }
+        int getDraws() {
+            return this.draws;
+        }
+        double getPerc() {
+            return this.perc;
+        }
     }
-    
+
+    /**
+     * 
+     *
+     */
     public class StatsTableModel extends AbstractTableModel {
 
+        /**
+         * 
+         */
+        private static final long serialVersionUID = 434851830275214191L;
         private List<StatLine> values;
 
-        public StatsTableModel(List<StatLine> list) {
+        /**
+         * 
+         * @param list
+         *              the list of rows to show in the table
+         */
+        public StatsTableModel(final List<StatLine> list) {
             this.values = list;
         }
         @Override
@@ -145,10 +149,10 @@ public class StatsMenu implements Menu {
         }
 
         @Override
-        public Object getValueAt(int rowIndex, int columnIndex) {
-            
+        public Object getValueAt(final int rowIndex, final int columnIndex) {
+
             StatLine s = this.values.get(rowIndex);
-            
+
             switch (columnIndex) {
             case 0:
                 return s.getDifficult();
@@ -157,42 +161,43 @@ public class StatsMenu implements Menu {
             case 2:
                 return s.getLosts();
             case 3: 
-                return s.draws;
+                return s.getDraws();
             case 4:
                 return s.getPerc();
+            default:
             }
            return 0;
         }
 
-        public String getColumnName(int column) {
+ 
+        @Override
+        public String getColumnName(final int column) {
             switch (column) {
                 case 0: return "Difficult";
                 case 1: return "Won";
                 case 2: return "Lost";
                 case 3: return "Draw";
                 case 4: return "Won %";
+                default:
             }
 
             return "";
         }
 
-        public Class getColumnClass(int column) {
+        @Override
+        public Class<?> getColumnClass(final int column) {
             switch (column) {
                 case 0: return String.class;
                 case 1: return Integer.class;
-                case 2: return Integer.class;   
-                case 3: return Double.class;   
+                case 2: return Integer.class;
+                case 3: return Double.class;
+                default:
             }
 
             return Object.class;
         }
     }
 
-    private JPanel flowBoxed(JComponent jc){
-        JPanel jp = new JPanel(new FlowLayout());
-        jp.add(jc);
-        return jp;
-    }
 
     @Override
     public void show() {
