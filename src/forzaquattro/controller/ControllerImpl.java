@@ -32,6 +32,7 @@ public class ControllerImpl implements Controller {
     private PlayerPiece currentPlayer = PlayerPiece.RED;    // Player1 starts the game and is always red
     private Difficult currentDifficult;
     private GameType currentGameType;
+    private GameVariant currentGameVariant;
     private StatsManager sm;
 
     /**
@@ -79,13 +80,13 @@ public class ControllerImpl implements Controller {
                 System.out.println("Game finished. Result: " + getMatchResult()); // log
                 switch (this.getMatchResult()) {
                     case YELLOWWON:
-                            this.sm.getStats().addWon(this.currentDifficult);
+                            this.sm.getStats().addWon(this.currentGameVariant, this.currentDifficult);
                             break;
                     case REDWON:
-                            this.sm.getStats().addLost(this.currentDifficult);
+                            this.sm.getStats().addLost(this.currentGameVariant, this.currentDifficult);
                             break;
                     default:
-                            this.sm.getStats().addDraw(this.currentDifficult);
+                            this.sm.getStats().addDraw(this.currentGameVariant, this.currentDifficult);
                 }
                 this.sm.writeStats(this.sm.getStats());
                 this.views.forEach(e -> e.matchFinished());
