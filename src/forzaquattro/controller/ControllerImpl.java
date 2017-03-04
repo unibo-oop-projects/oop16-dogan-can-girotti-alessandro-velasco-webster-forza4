@@ -24,6 +24,7 @@ public class ControllerImpl implements Controller {
     private Game model;
     private PlayerPiece currentPlayer = PlayerPiece.RED;    // Player1 starts the game and is always red
     private Difficult currentDifficult;
+    private GameType currentGameType;
     private final Collection<View> views = Collections.synchronizedCollection(new LinkedList<>());
 
     private static final int FORZA4 = 4;
@@ -32,7 +33,7 @@ public class ControllerImpl implements Controller {
     private static final int FORZA4COLS = 7;
     private static final int FORZA5ROWS = 7;
     private static final int FORZA5COLS = 9;
-    private final StatsManipulator sm = new StatsManipulator();
+    private final StatsManager sm = new StatsManager();
 
     /**
      * The constructor of the Controller.
@@ -43,6 +44,7 @@ public class ControllerImpl implements Controller {
     @Override
     public void setSettings(final int variant, final GameType gt, final Difficult d) {
         this.currentDifficult = d;
+        this.currentGameType = gt;
         switch(variant) {
             case FORZA4:
                     this.model = new Game(gt, GameVariant.C4);
@@ -72,7 +74,7 @@ public class ControllerImpl implements Controller {
             this.views.forEach(e -> e.drawMove(col, row));
 
             if (!this.getMatchResult().equals(BoardState.STILL_PLAYING)) { // match is over
-                this.views.forEach(e -> e.matchFinished());
+
                 System.out.println("Game finished. Result: " + getMatchResult()); // log
                 switch (this.getMatchResult()) {
                     case YELLOWWON:
@@ -85,10 +87,11 @@ public class ControllerImpl implements Controller {
                             this.sm.getStats().addDraw(this.currentDifficult);
                 }
                 this.sm.writeStats(this.sm.getStats());
+                this.views.forEach(e -> e.matchFinished());
             }
 
         } catch (MoveException me) {
-//            this.views.forEach(e -> e.showWrongMoveMessage());
+            this.views.forEach(e -> e.showWrongMoveMessage());
         }
     }
 
@@ -98,7 +101,7 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public StatsManipulator getStatsManipulator() {
+    public StatsManager getStatsManipulator() {
         return this.sm;
     }
 

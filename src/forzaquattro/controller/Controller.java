@@ -50,7 +50,7 @@ public interface Controller {
      * Manipulates the statistics of the game.
      * @return the class to manipulate stats
      */
-    StatsManipulator getStatsManipulator();
+    StatsManager getStatsManipulator();
 
     /**
      * Settings for the Difficult.

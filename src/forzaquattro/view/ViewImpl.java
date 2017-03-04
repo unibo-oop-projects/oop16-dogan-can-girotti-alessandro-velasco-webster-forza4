@@ -37,7 +37,7 @@ public class ViewImpl implements View {
     private static final int F5ROW = 7;
     private static final int F5COL = 9;
 
-    private Menu menu;
+    private MenuManager menu;
     private JFrame frame;
     private JLabel[][] slots;
 
@@ -48,7 +48,7 @@ public class ViewImpl implements View {
      */
     public ViewImpl(final Controller ctrl) {
         this.controller = ctrl;
-        this.setMenu((new MenuImpl(ctrl)));
+        this.setMenu((new MenuManagerImpl(ctrl)));
     }
 
     @Override
@@ -133,12 +133,12 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public Menu getMenu() {
+    public MenuManager getMenu() {
         return this.menu;
     }
 
     @Override
-    public void setMenu(final Menu menu) {
+    public void setMenu(final MenuManager menu) {
         this.menu = menu;
     }
 

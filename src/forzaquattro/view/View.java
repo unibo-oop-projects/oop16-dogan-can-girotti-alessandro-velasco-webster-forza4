@@ -35,14 +35,14 @@ public interface View {
      * @return
      *          the option menu
      */
-    Menu getMenu();
+    MenuManager getMenu();
 
     /**
      * Method called by the View to set the option menu.
      * @param menu
      *              the option menu
      */
-    void setMenu(Menu menu);
+    void setMenu(MenuManager menu);
 
     /**
      * Method called by the controller when the user choose an already full column.

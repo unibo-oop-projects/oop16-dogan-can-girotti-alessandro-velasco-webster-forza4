@@ -1,26 +1,13 @@
 package forzaquattro.view;
 
 /**
- * This is the interface for the starting game menu.
+ * A simple interface that models a generic menu.
  *
  */
 public interface Menu {
 
     /**
-     * Shows the first menu.
-     *      Options: New Game, Statistics, Exit.
+     * Method to show the implemented menu.
      */
-    void showMenu();
-
-    /**
-     * Shows the new game menu.
-     *      Options: Forza4 / Forza5 , PvsP, PvsC  , Difficult (EASY, MEDIUM, HARD)
-     */
-    void showNewGameMenu();
-
-
-    /**
-     * Shows a window with the statistics.
-     */
-    void showStats();
+    void show();
 }
