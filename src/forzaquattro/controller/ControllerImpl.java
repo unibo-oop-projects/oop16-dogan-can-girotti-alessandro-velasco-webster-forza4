@@ -21,43 +21,44 @@ import forzaquattro.view.View;
  */
 public class ControllerImpl implements Controller {
 
-    private Game model;
-    private PlayerPiece currentPlayer = PlayerPiece.RED;    // Player1 starts the game and is always red
-    private Difficult currentDifficult;
-    private GameType currentGameType;
-    private final Collection<View> views = Collections.synchronizedCollection(new LinkedList<>());
-
     private static final int FORZA4 = 4;
     private static final int FORZA5 = 5;
     private static final int FORZA4ROWS = 6;
     private static final int FORZA4COLS = 7;
     private static final int FORZA5ROWS = 7;
     private static final int FORZA5COLS = 9;
-    private final StatsManager sm = new StatsManager();
+    private Game model;
+    private Collection<View> views = Collections.synchronizedCollection(new LinkedList<>());
+    private PlayerPiece currentPlayer = PlayerPiece.RED;    // Player1 starts the game and is always red
+    private Difficult currentDifficult;
+    private GameType currentGameType;
+    private StatsManager sm;
 
     /**
      * The constructor of the Controller.
      */
     public ControllerImpl() {
+        this.sm = new StatsManager();
     }
 
     @Override
-    public void setSettings(final int variant, final GameType gt, final Difficult d) {
+    public void setSettings(final GameVariant gv, final GameType gt, final Difficult d) {
         this.currentDifficult = d;
         this.currentGameType = gt;
-        switch(variant) {
-            case FORZA4:
-                    this.model = new Game(gt, GameVariant.C4);
+  
+//        switch(gv) {
+//            case FORZA4:
+                    this.model = new Game(gt, gv);
 //                    this.model = new Game(FORZA4COLS, FORZA4ROWS, gt);
                     this.views.forEach(e -> e.drawTable(FORZA4COLS, FORZA4ROWS));
-                 break;
-            case FORZA5:
-                    this.model = new Game(gt, GameVariant.C5);
+//                 break;
+//            case FORZA5:
+//                    this.model = new Game(gt, GameVariant.C5);
 //                  this.model = new Game(FORZA5COLS, FORZA5ROWS, gt);
-                this.views.forEach(e -> e.drawTable(FORZA5COLS, FORZA5ROWS));
-                break;
-            default:
-        }
+//                this.views.forEach(e -> e.drawTable(FORZA5COLS, FORZA5ROWS));
+//                break;
+//            default:
+//        }
     }
 
     @Override
@@ -101,7 +102,7 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public StatsManager getStatsManipulator() {
+    public StatsManager getStatsManager() {
         return this.sm;
     }
 

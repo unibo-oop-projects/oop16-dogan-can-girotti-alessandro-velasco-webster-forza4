@@ -1,6 +1,7 @@
 package forzaquattro.controller;
 
 import forzaquattro.model.GameType;
+import forzaquattro.model.GameVariant;
 import forzaquattro.model.PlayerPiece;
 import forzaquattro.view.View;
 
@@ -13,14 +14,14 @@ public interface Controller {
 
     /**
      * Method called by the View to set the Settings.
-     * @param variant
+     * @param gv
      *                  Forza4 or Forza5
      * @param gt
      *                  Player vs Player or Player vs Computer
      * @param d
      *                  Difficult (Easy, Medium, Hard)
      */
-    void setSettings(int variant, GameType gt, Difficult d);
+    void setSettings(GameVariant gv, GameType gt, Difficult d);
     /**
      * 
      * @return
@@ -50,7 +51,7 @@ public interface Controller {
      * Manipulates the statistics of the game.
      * @return the class to manipulate stats
      */
-    StatsManager getStatsManipulator();
+    StatsManager getStatsManager();
 
     /**
      * Settings for the Difficult.
