@@ -175,7 +175,7 @@ public class NewGameMenu implements Menu {
         });
         this.newGameFrame.get().getContentPane().add(mainPanel);
 
-        this.newGameFrame.get().setResizable(false);
+//        this.newGameFrame.get().setResizable(false);
         this.newGameFrame.get().getContentPane().add(mainPanel);
         this.newGameFrame.get().setLocationRelativeTo(null);
         this.newGameFrame.get().setVisible(true);
