@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import forzaquattro.controller.Controller.Difficult;
+import forzaquattro.model.GameType;
 import forzaquattro.model.GameVariant;
 
 /**
@@ -13,7 +14,7 @@ import forzaquattro.model.GameVariant;
  *
  */
 public class Stats implements Serializable {
-    private static final long serialVersionUID = 4407384113050149929L;
+    private static final long serialVersionUID = 4407387783050149929L;
     private static final int WON_INDEX = 0;
     private static final int LOST_INDEX = 1;
     private static final int DRAW_INDEX = 2;
@@ -46,8 +47,8 @@ public class Stats implements Serializable {
      * @return
      *          Number of the won matches
      */
-    public int getWons(final GameVariant v, final Controller.Difficult d) {
-        return this.getFromMap(v, d, WON_INDEX);
+    public int getWons(final GameVariant v, final GameType gt, final Controller.Difficult d) {
+        return this.getFromMap(v, gt,  d, WON_INDEX);
     }
 
     /**
@@ -59,8 +60,8 @@ public class Stats implements Serializable {
      * @return
      *          Number of the lost matches
      */
-    public int getLosts(final GameVariant v, final Controller.Difficult d) {
-        return this.getFromMap(v, d, LOST_INDEX);
+    public int getLosts(final GameVariant v, final GameType gt, final Controller.Difficult d) {
+        return this.getFromMap(v, gt, d, LOST_INDEX);
     }
 
     /**
@@ -72,8 +73,8 @@ public class Stats implements Serializable {
      * @return
      *          Number of the lost matches
      */
-    public int getDraws(final GameVariant v, final Controller.Difficult d) {
-        return this.getFromMap(v, d, DRAW_INDEX);
+    public int getDraws(final GameVariant v, final GameType gt, final Controller.Difficult d) {
+        return this.getFromMap(v, gt, d, DRAW_INDEX);
     }
 
     /**
@@ -82,9 +83,19 @@ public class Stats implements Serializable {
      *          the current difficult of the game
      * @param v
      *          The variant 
+     * @param gt
+     *          The game type
      */
-    public void addWon(final GameVariant v, final Controller.Difficult d) {
-        this.mapPvsC.get(v).get(d).set(WON_INDEX, this.mapPvsC.get(v).get(d).get(WON_INDEX) + 1);
+    public void addWon(final GameVariant v, final GameType gt, final Controller.Difficult d) {
+        switch (gt) {
+            case PvsC:
+                this.mapPvsC.get(v).get(d).set(WON_INDEX, this.mapPvsC.get(v).get(d).get(WON_INDEX) + 1);
+                break;
+            case PvsP:
+                this.mapPvsP.get(v).set(WON_INDEX, this.mapPvsP.get(v).get(WON_INDEX) + 1);
+                break;
+            default:
+        }
     }
 
     /**
@@ -92,9 +103,19 @@ public class Stats implements Serializable {
      * @param d the current difficult of the game
      * @param v
      *          The variant 
+     * @param gt
+     *          The game type
      */
-    public void addLost(final GameVariant v, final Controller.Difficult d) {
-        this.mapPvsC.get(v).get(d).set(LOST_INDEX, this.mapPvsC.get(v).get(d).get(LOST_INDEX) + 1);
+    public void addLost(final GameVariant v, final GameType gt, final Controller.Difficult d) {
+        switch (gt) {
+            case PvsC:
+                this.mapPvsC.get(v).get(d).set(LOST_INDEX, this.mapPvsC.get(v).get(d).get(LOST_INDEX) + 1);
+                break;
+            case PvsP:
+                this.mapPvsP.get(v).set(LOST_INDEX, this.mapPvsP.get(v).get(LOST_INDEX) + 1);
+                break;
+            default:
+        }
     }
 
     /**
@@ -102,9 +123,19 @@ public class Stats implements Serializable {
      * @param d the current difficult of the game
      * @param v
      *          The variant 
+     * @param gt
+     *          The game type
      */
-    public void addDraw(final GameVariant v, final Controller.Difficult d) {
-        this.mapPvsC.get(v).get(d).set(DRAW_INDEX, this.mapPvsC.get(v).get(d).get(DRAW_INDEX) + 1);
+    public void addDraw(final GameVariant v, final GameType gt, final Controller.Difficult d) {
+        switch (gt) {
+            case PvsC:
+                this.mapPvsC.get(v).get(d).set(DRAW_INDEX, this.mapPvsC.get(v).get(d).get(DRAW_INDEX) + 1);
+                break;
+            case PvsP:
+                this.mapPvsP.get(v).set(DRAW_INDEX, this.mapPvsP.get(v).get(DRAW_INDEX) + 1);
+                break;
+            default:
+        }
     }
 
     /**
@@ -114,8 +145,8 @@ public class Stats implements Serializable {
      * @param v
      *          The variant 
      */
-    public int getTotalMatches(final GameVariant v, final Controller.Difficult d) {
-        return this.getWons(v, d) + this.getLosts(v, d) + this.getDraws(v, d);
+    public int getTotalMatches(final GameVariant v, final GameType gt, final Controller.Difficult d) {
+        return this.getWons(v, gt, d) + this.getLosts(v, gt, d) + this.getDraws(v, gt, d);
     }
 
     /**
@@ -125,15 +156,23 @@ public class Stats implements Serializable {
      *          The variant 
      * @return the percentage of wons
      */
-    public double getWonPerc(final GameVariant v, final Controller.Difficult d) {
-        return this.getWons(v, d) / this.getTotalMatches(v, d);
+    public double getWonPerc(final GameVariant v, final GameType gt, final Controller.Difficult d) {
+        return this.getWons(v, gt, d) / this.getTotalMatches(v, gt, d);
     }
     @Override
     public String toString() {
         return "Stats PvsComputer: " + this.mapPvsC + "\n Stats PvsPlayer: " + this.mapPvsP;
     }
 
-    private int getFromMap(final GameVariant v, final Controller.Difficult d, final int index) {
-        return this.mapPvsC.get(v).get(d).get(index);
+    private int getFromMap(final GameVariant v, final GameType gt, final Controller.Difficult d, final int index) {
+        switch(gt) {
+        case PvsC:
+            return this.mapPvsC.get(gt).get(d).get(index);
+        case PvsP:
+            return this.mapPvsP.get(gt).get(index);
+        default:
+            break;
+        }
+        return 0;
     }
 }

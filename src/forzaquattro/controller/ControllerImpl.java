@@ -46,20 +46,21 @@ public class ControllerImpl implements Controller {
     public void setSettings(final GameVariant gv, final GameType gt, final Difficult d) {
         this.currentDifficult = d;
         this.currentGameType = gt;
-  
-//        switch(gv) {
-//            case FORZA4:
-                    this.model = new Game(gt, gv);
-//                    this.model = new Game(FORZA4COLS, FORZA4ROWS, gt);
+        this.currentGameVariant = gv;
+
+        for (GameVariant g: GameVariant.values()) {
+
+            if (gv.equals(g)) {
+                this.model = new Game(gt, gv);
+
+                if (gv.equals(GameVariant.C5)) {
+                    this.views.forEach(e -> e.drawTable(FORZA5COLS, FORZA5ROWS));
+                } else {
                     this.views.forEach(e -> e.drawTable(FORZA4COLS, FORZA4ROWS));
-//                 break;
-//            case FORZA5:
-//                    this.model = new Game(gt, GameVariant.C5);
-//                  this.model = new Game(FORZA5COLS, FORZA5ROWS, gt);
-//                this.views.forEach(e -> e.drawTable(FORZA5COLS, FORZA5ROWS));
-//                break;
-//            default:
-//        }
+                }
+            }
+        }
+
     }
 
     @Override
@@ -80,13 +81,13 @@ public class ControllerImpl implements Controller {
                 System.out.println("Game finished. Result: " + getMatchResult()); // log
                 switch (this.getMatchResult()) {
                     case YELLOWWON:
-                            this.sm.getStats().addWon(this.currentGameVariant, this.currentDifficult);
+                            this.sm.getStats().addWon(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
                             break;
                     case REDWON:
-                            this.sm.getStats().addLost(this.currentGameVariant, this.currentDifficult);
+                            this.sm.getStats().addLost(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
                             break;
                     default:
-                            this.sm.getStats().addDraw(this.currentGameVariant, this.currentDifficult);
+                            this.sm.getStats().addDraw(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
                 }
                 this.sm.writeStats(this.sm.getStats());
                 this.views.forEach(e -> e.matchFinished());
