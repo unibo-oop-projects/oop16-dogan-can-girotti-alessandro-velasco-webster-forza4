@@ -152,15 +152,15 @@ public class Stats implements Serializable {
     /**
      * 
      * @param d the difficult
-     * @param v
-     *          The variant 
+     * @param v The variant 
+     * @param gt the gametype
      * @return the percentage of wons
      */
     public double getWonPerc(final GameVariant v, final GameType gt, final Controller.Difficult d) {
-        if (this.getWons(v, gt, d) == 0 ) {
+        if (this.getWons(v, gt, d) == 0) {
             return 0;
         }
-        return this.getWons(v, gt, d) / this.getTotalMatches(v, gt, d);
+        return this.getWons(v, gt, d)*100 / this.getTotalMatches(v, gt, d);
     }
     @Override
     public String toString() {
