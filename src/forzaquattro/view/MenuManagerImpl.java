@@ -24,7 +24,7 @@ public final class MenuManagerImpl implements MenuManager {
         this.controller = c;
         this.startMenu = new StartMenu(this);
         this.newGameMenu = new NewGameMenu(this.controller);
-        this.statsMenu = new StatsMenu(this.controller);
+        this.statsMenu = new StatsMenu(this.controller, this);
 
     }
     @Override
@@ -41,7 +41,7 @@ public final class MenuManagerImpl implements MenuManager {
     @Override
     public void showStats() {
             System.out.println(this.controller.getStatsManager().getStats());
-
+            this.statsMenu.show();
     }
 
 }
