@@ -12,7 +12,6 @@ public final class MenuManagerImpl implements MenuManager {
     private final Controller controller;
     private StartMenu startMenu;
     private NewGameMenu newGameMenu;
-    private StatsMenu statsMenu;
 
 
     /**
@@ -24,7 +23,6 @@ public final class MenuManagerImpl implements MenuManager {
         this.controller = c;
         this.startMenu = new StartMenu(this);
         this.newGameMenu = new NewGameMenu(this.controller);
-        this.statsMenu = new StatsMenu(this.controller);
 
     }
     @Override
