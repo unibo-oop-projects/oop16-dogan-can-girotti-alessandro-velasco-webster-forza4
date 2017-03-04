@@ -1,15 +1,15 @@
 package forzaquattro.model;
 
 /**
- * Defines what kind of player is playing the game
+ * Defines what kind of player is playing the game.
  */
 public enum PlayerType {
-    /*
-     * current player is a human
+    /**
+     * current player is a human.
      */
     HUMAN,
-    /*
-     * current player is a computer using some AI
+    /**
+     * current player is a computer using some AI.
      */
     COMPUTER
 }

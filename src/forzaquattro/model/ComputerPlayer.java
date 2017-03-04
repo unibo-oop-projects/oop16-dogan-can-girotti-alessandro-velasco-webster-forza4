@@ -36,13 +36,11 @@ public class ComputerPlayer implements Player {
 
     @Override
     public PlayerType getType() {
-        // TODO Auto-generated method stub
         return PlayerType.COMPUTER;
     }
 
     @Override
     public PlayerPiece getPlayerColorPiece() {
-        // TODO Auto-generated method stub
         return this.piece;
     }
 
@@ -80,7 +78,6 @@ public class ComputerPlayer implements Player {
         try {
             this.move = node.droppiece(col, p);
         } catch (MoveException e) {
-            // TODO Auto-generated catch block
             return false;
         }
         return true;

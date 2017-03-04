@@ -92,8 +92,25 @@ public interface Board extends Cloneable {
      * @return - A new Board.
      */
     Object clone();
-    
+
+    /**
+     * 
+     * @return - how many pieces needs to win the game.
+     */
     int numWinPieces();
-    
+
+    /**
+     * Given row and column index return it's content.
+     * @param r - row index.
+     * @param c - column index.
+     * @return - current value of matrix [r][c].
+     */
     int boardCellValue(int r, int c);
+
+    /**
+     * Given row and column index reset it's content to original value.
+     * @param r - row index.
+     * @param c - column index.
+     */
+    void undomove(int r, int c);
 }

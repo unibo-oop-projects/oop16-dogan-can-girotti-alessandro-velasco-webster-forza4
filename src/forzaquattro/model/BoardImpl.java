@@ -413,4 +413,9 @@ public class BoardImpl implements Board {
     public int boardCellValue(final int r, final int c) {
         return this.board.get(r).get(c);
     }
+    
+    @Override
+    public void undomove(int r, int c) {
+        this.board.get(r).set(c, 0);
+    }
 }
