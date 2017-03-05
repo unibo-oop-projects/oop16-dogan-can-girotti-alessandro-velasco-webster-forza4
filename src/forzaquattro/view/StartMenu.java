@@ -33,7 +33,7 @@ public class StartMenu implements Menu {
      *          reference to Main Menu to be able to navigate through the other menus
      */
     public StartMenu(final MenuManager m) {
-        System.out.println("Creating menu..."); // log for testing
+        System.out.println("Creating StartMenu..."); // log for testing
         this.frame = Optional.of(new JFrame("Forza4-5"));
         this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -54,14 +54,14 @@ public class StartMenu implements Menu {
         stats.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-                // Disattivato per evitare creazioni di file inutili (testing)
-                //m.showStats();
+                m.showStats();
             }
         });
 
         exit.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
+                System.out.println("Exiting application...");
                 System.exit(0);
             }
         });
@@ -86,7 +86,7 @@ public class StartMenu implements Menu {
 
     @Override
     public void show() {
-        if (this.frame.isPresent()) { // If menu is already created show it and don't repeat instructions
+        if (this.frame.isPresent()) {
             this.frame.get().setVisible(true);
             System.out.println("Showing StartMenu..."); // log for testing
             return;

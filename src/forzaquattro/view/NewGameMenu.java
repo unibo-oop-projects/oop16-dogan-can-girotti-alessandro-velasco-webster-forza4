@@ -125,23 +125,23 @@ public class NewGameMenu implements Menu {
         difficultPanel.setLayout(new GridBagLayout());
 
         final GridBagConstraints cnst = new GridBagConstraints(); 
-        cnst.gridy = 0; // riga 1
+        cnst.gridy = 0; // row1
         cnst.insets = new Insets(3, 3, 3, 3);
         cnst.fill = GridBagConstraints.HORIZONTAL; 
         variantPanel.add(forza4Button, cnst); 
         vsPanel.add(playerVsComputer, cnst);
         difficultPanel.add(easyButton, cnst);
-        
-        cnst.gridy++; // riga 2
+
+        cnst.gridy++; // row 2
         variantPanel.add(forza5Button, cnst);
         vsPanel.add(playerVsPlayer, cnst);
         difficultPanel.add(mediumButton, cnst);
-        
-        cnst.gridy++; // riga 3
+
+        cnst.gridy++; // row 3
         variantPanel.add(forza4VivianiButton, cnst);
         difficultPanel.add(hardButton, cnst);
-        
-        cnst.gridy++;
+
+        cnst.gridy++; // row 4
         variantPanel.add(forza4AttentaButton, cnst);
 
         mainPanel.add(variantPanel, BorderLayout.WEST);
