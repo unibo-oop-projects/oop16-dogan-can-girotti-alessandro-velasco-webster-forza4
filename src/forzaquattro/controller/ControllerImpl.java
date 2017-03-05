@@ -60,19 +60,18 @@ public class ControllerImpl implements Controller {
                 }
             }
         }
-
     }
 
     @Override
     public PlayerPiece getCurrentPlayer() {
-//      return this.model.getCurrentPlayer();
         return this.currentPlayer;
     }
 
     @Override
     public MenuManager getMenuManager() {
         for (View v: this.views) {
-            if ((this.mm = v.getMenu()) != null) {
+            this.mm = v.getMenu();
+            if (this.mm != null) {
                 break;
             }
         }
@@ -82,23 +81,25 @@ public class ControllerImpl implements Controller {
     @Override
     public void newMove(final int col) {
         try {
-            int row = this.model.addpiece(col, this.getCurrentPlayer()).getRowIndex();
-            this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
+            int row = this.model.addpiece(col, this.getCurrentPlayer()).getRowIndex(); // exception may be thrown here
+
             this.views.forEach(e -> e.drawMove(col, row));
+            this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
 
             if (!this.getMatchResult().equals(BoardState.STILL_PLAYING)) { // match is over
-
-                System.out.println("Game finished. Result: " + getMatchResult()); // log
-                switch (this.getMatchResult()) {
-                    case YELLOWWON:
+                BoardState b = this.getMatchResult();
+                System.out.println("Game finished. Result: " + b); // log
+                switch (b) {
+                    case REDWON:
                             this.sm.getStats().addWon(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
                             break;
-                    case REDWON:
+                    case YELLOWWON:
                             this.sm.getStats().addLost(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
                             break;
                     default:
                             this.sm.getStats().addDraw(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
                 }
+                this.currentPlayer = PlayerPiece.RED; // reset first player to RED
                 this.sm.writeStats(this.sm.getStats());
                 this.views.forEach(e -> e.matchFinished());
             }

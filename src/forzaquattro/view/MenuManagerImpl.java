@@ -15,7 +15,7 @@ public final class MenuManagerImpl implements MenuManager {
 
 
     /**
-     * This is only to get the controller reference.
+     * Constructor to get the controller reference and initialize variables.
      * @param c
      *          The controller to which communicate the settings of the game.
      */
@@ -41,5 +41,4 @@ public final class MenuManagerImpl implements MenuManager {
             System.out.println(this.controller.getStatsManager().getStats());
             new StatsMenu(this.controller).show();
     }
-
 }
