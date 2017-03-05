@@ -64,9 +64,9 @@ public class NewGameMenu implements Menu {
                         (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
         this.newGameFrame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final JPanel mainPanel = new JPanel();
-        final JPanel variantPanel = new JPanel();   // Forza4 or Forza5
+        final JPanel variantPanel = new JPanel();   // Forza4 or Forza5 or Viviani or Attenta
         final JPanel vsPanel = new JPanel();        // PvsP or PvsC
-/*        final JPanel*/ difficultPanel = new JPanel(); // Easy, Medium or Hard
+        this.difficultPanel = new JPanel(); // Easy, Medium or Hard
 
         final JButton startButton = new JButton("Start Game");
         final JButton backButton = new JButton("Back");
@@ -76,6 +76,12 @@ public class NewGameMenu implements Menu {
 
         final JRadioButton forza5Button = new JRadioButton("Forza 5");
         forza5Button.setName(GameVariant.C5.toString());
+
+        final JRadioButton forza4VivianiButton = new JRadioButton("Viviani");
+        forza4VivianiButton.setName(GameVariant.Viviani.toString());
+
+        final JRadioButton forza4AttentaButton = new JRadioButton("Attenta");
+        forza4AttentaButton.setName(GameVariant.Attenta.toString());
 
         final JRadioButton playerVsComputer = new JRadioButton("Player vs Computer");
         playerVsComputer.setName(GameType.PvsC.toString());
@@ -98,6 +104,8 @@ public class NewGameMenu implements Menu {
 
         bgVariant.add(forza4Button);
         bgVariant.add(forza5Button);
+        bgVariant.add(forza4VivianiButton);
+        bgVariant.add(forza4AttentaButton);
 
         bgVs.add(playerVsPlayer);
         bgVs.add(playerVsComputer);
@@ -123,12 +131,18 @@ public class NewGameMenu implements Menu {
         variantPanel.add(forza4Button, cnst); 
         vsPanel.add(playerVsComputer, cnst);
         difficultPanel.add(easyButton, cnst);
+        
         cnst.gridy++; // riga 2
         variantPanel.add(forza5Button, cnst);
         vsPanel.add(playerVsPlayer, cnst);
         difficultPanel.add(mediumButton, cnst);
+        
         cnst.gridy++; // riga 3
+        variantPanel.add(forza4VivianiButton, cnst);
         difficultPanel.add(hardButton, cnst);
+        
+        cnst.gridy++;
+        variantPanel.add(forza4AttentaButton, cnst);
 
         mainPanel.add(variantPanel, BorderLayout.WEST);
         mainPanel.add(vsPanel, BorderLayout.CENTER);
@@ -149,6 +163,8 @@ public class NewGameMenu implements Menu {
 
         forza4Button.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.C4);
         forza5Button.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.C5);
+        forza4VivianiButton.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.Viviani);
+        forza4AttentaButton.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.Attenta);
 
         playerVsPlayer.addActionListener(e -> { 
             NewGameMenu.this.selectedGameType = GameType.PvsP;
