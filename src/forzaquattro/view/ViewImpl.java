@@ -1,5 +1,6 @@
 package forzaquattro.view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -7,6 +8,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -67,6 +69,10 @@ public class ViewImpl implements View {
         GridLayout grid = new GridLayout(row + 1, col);
         final JPanel panel = new JPanel();
         panel.setLayout(grid);
+
+        final JPanel statPanel = new JPanel();
+        statPanel.setLayout(new BoxLayout(statPanel, BoxLayout.LINE_AXIS));
+
         slots = new JLabel[row][col];
         final JButton[] buttons = new JButton[col];
         // cycle used to create the buttons
@@ -96,7 +102,8 @@ public class ViewImpl implements View {
             }
         }
         // settings of the frame
-        this.frame.setContentPane(panel);
+        this.frame.getContentPane().add(panel);
+        this.frame.getContentPane().add(statPanel, BorderLayout.SOUTH);
         this.frame.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
         this.frame.setVisible(true);
         this.frame.setLocationRelativeTo(null);
