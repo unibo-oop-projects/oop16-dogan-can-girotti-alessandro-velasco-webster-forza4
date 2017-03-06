@@ -15,6 +15,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
@@ -38,10 +39,12 @@ public class ViewImpl implements View {
     private static final int F4COL = 7;
     private static final int F5ROW = 7;
     private static final int F5COL = 9;
+    private PlayerPiece currentPlayer = PlayerPiece.RED; //the red player always start the match
 
     private MenuManager menu;
     private JFrame frame;
     private JLabel[][] slots;
+    private JTextField playerTurnField;
 
     /**
      * This is only to get the controller reference.
@@ -72,6 +75,11 @@ public class ViewImpl implements View {
 
         final JPanel statPanel = new JPanel();
         statPanel.setLayout(new BoxLayout(statPanel, BoxLayout.LINE_AXIS));
+
+        playerTurnField = new JTextField("Tocca al giocatore: " + this.currentPlayer);
+        playerTurnField.setEditable(false);
+        playerTurnField.setBackground(Color.RED); //setto il colore in base al giocatore di turno
+        statPanel.add(playerTurnField); //aggiungo al pannello il textfield
 
         slots = new JLabel[row][col];
         final JButton[] buttons = new JButton[col];
