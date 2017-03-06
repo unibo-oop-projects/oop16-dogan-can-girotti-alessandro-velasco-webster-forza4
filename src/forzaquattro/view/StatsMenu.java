@@ -29,7 +29,7 @@ import forzaquattro.model.GameVariant;
 public class StatsMenu implements Menu {
 
     private static final double MENU_PERC_WIDTH = 0.3;
-    private static final double MENU_PERC_HEIGHT = 0.6;
+    private static final double MENU_PERC_HEIGHT = 0.8;
     private static final int TABLES_NUM = 5;
 
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
