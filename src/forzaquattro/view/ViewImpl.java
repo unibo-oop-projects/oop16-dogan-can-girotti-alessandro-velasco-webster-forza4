@@ -40,11 +40,13 @@ public class ViewImpl implements View {
     private static final int F5ROW = 7;
     private static final int F5COL = 9;
     private PlayerPiece currentPlayer = PlayerPiece.RED; //the red player always start the match
+    private int nOfMove = 0; //number of move 
 
     private MenuManager menu;
     private JFrame frame;
     private JLabel[][] slots;
     private JTextField playerTurnField;
+    private JTextField numberOfMoveField;
 
     /**
      * This is only to get the controller reference.
@@ -80,6 +82,10 @@ public class ViewImpl implements View {
         playerTurnField.setEditable(false);
         playerTurnField.setBackground(Color.RED); //setto il colore in base al giocatore di turno
         statPanel.add(playerTurnField); //aggiungo al pannello il textfield
+
+        numberOfMoveField = new JTextField("Numero di mosse eseguite in totale: " + this.nOfMove);
+        numberOfMoveField.setEditable(false);
+        statPanel.add(numberOfMoveField);
 
         slots = new JLabel[row][col];
         final JButton[] buttons = new JButton[col];
