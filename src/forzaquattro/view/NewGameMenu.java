@@ -29,8 +29,8 @@ import forzaquattro.model.GameVariant;
  */
 public class NewGameMenu implements Menu {
 
-    private static final double NEWGAME_PERC_WIDTH = 0.25;
-    private static final double NEWGAME_PERC_HEIGHT = 0.25;
+    private static final double NEWGAME_PERC_WIDTH = 0.3;
+    private static final double NEWGAME_PERC_HEIGHT = 0.3;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> newGameFrame;
     private JPanel difficultPanel;

@@ -31,7 +31,7 @@ public interface Controller {
     PlayerPiece getCurrentPlayer();
 
     /**
-     * getter for menu manager
+     * getter for menu manager.
      * @return
      *          the reference to the menu
      */
