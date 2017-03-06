@@ -40,7 +40,7 @@ public class ViewImpl implements View {
     private static final int F5ROW = 7;
     private static final int F5COL = 9;
     private PlayerPiece currentPlayer = PlayerPiece.RED; //the red player always start the match
-    private int nOfMove = 0; //number of move 
+    private int nOfMove; //number of move 
 
     private MenuManager menu;
     private JFrame frame;
@@ -78,11 +78,12 @@ public class ViewImpl implements View {
         final JPanel statPanel = new JPanel();
         statPanel.setLayout(new BoxLayout(statPanel, BoxLayout.LINE_AXIS));
 
-        playerTurnField = new JTextField("Tocca al giocatore: " + this.currentPlayer);
+        playerTurnField = new JTextField("Tocca al giocatore: " + this.controller.getCurrentPlayer());
         playerTurnField.setEditable(false);
         playerTurnField.setBackground(Color.RED); //setto il colore in base al giocatore di turno
         statPanel.add(playerTurnField); //aggiungo al pannello il textfield
 
+        this.nOfMove = 0;
         numberOfMoveField = new JTextField("Numero di mosse eseguite in totale: " + this.nOfMove);
         numberOfMoveField.setEditable(false);
         statPanel.add(numberOfMoveField);
@@ -128,14 +129,10 @@ public class ViewImpl implements View {
     public void drawMove(final int col, final int row) {
         if (this.controller.getCurrentPlayer() == PlayerPiece.RED) {
             slots[row][col].setBackground(Color.RED); // change the background color of the selected label
-            changeCurrentPlayer();
-            this.playerTurnField.setText("Tocca al giocatore: " + this.currentPlayer);
-            this.playerTurnField.setBackground(Color.YELLOW);
+            updateTextField();
         } else {
             slots[row][col].setBackground(Color.YELLOW); // change the background color of the selected label
-            changeCurrentPlayer();
-            this.playerTurnField.setText("Tocca al giocatore: " + this.currentPlayer); 
-            this.playerTurnField.setBackground(Color.RED);
+            updateTextField();
         }
     }
 
@@ -156,6 +153,18 @@ public class ViewImpl implements View {
             }
         } catch (NullPointerException e) {
             e.getMessage();
+        }
+    }
+
+    private void updateTextField() {
+        newMove();
+        this.numberOfMoveField.setText("Numero di mosse eseguite in totale: " + this.nOfMove);
+        changeCurrentPlayer();
+        this.playerTurnField.setText("Tocca al giocatore: " + this.currentPlayer);
+        if (this.currentPlayer == PlayerPiece.YELLOW) {
+            this.playerTurnField.setBackground(Color.YELLOW);
+        } else {
+            this.playerTurnField.setBackground(Color.RED);
         }
     }
 
@@ -180,5 +189,9 @@ public class ViewImpl implements View {
         } else {
             this.currentPlayer = PlayerPiece.RED;
         }
+    }
+
+    private void newMove() {
+        this.nOfMove += 1;
     }
 }
