@@ -122,8 +122,14 @@ public class ViewImpl implements View {
     public void drawMove(final int col, final int row) {
         if (this.controller.getCurrentPlayer() == PlayerPiece.RED) {
             slots[row][col].setBackground(Color.RED); // change the background color of the selected label
+            changeCurrentPlayer();
+            this.playerTurnField.setText("Tocca al giocatore: " + this.currentPlayer);
+            this.playerTurnField.setBackground(Color.YELLOW);
         } else {
             slots[row][col].setBackground(Color.YELLOW); // change the background color of the selected label
+            changeCurrentPlayer();
+            this.playerTurnField.setText("Tocca al giocatore: " + this.currentPlayer); 
+            this.playerTurnField.setBackground(Color.RED);
         }
     }
 
@@ -160,5 +166,13 @@ public class ViewImpl implements View {
     @Override
     public void showWrongMoveMessage() {
         JOptionPane.showMessageDialog(this.frame, "La colonna selezionata è piena. Selezionare un'altra colonna.", "Warning Message", JOptionPane.WARNING_MESSAGE);
+    }
+
+    private void changeCurrentPlayer() {
+        if (this.currentPlayer == PlayerPiece.RED) {
+            this.currentPlayer = PlayerPiece.YELLOW;
+        } else {
+            this.currentPlayer = PlayerPiece.RED;
+        }
     }
 }
