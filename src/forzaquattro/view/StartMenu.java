@@ -20,8 +20,8 @@ import javax.swing.border.TitledBorder;
  */
 public class StartMenu implements Menu {
 
-    private static final double MENU_PERC_WIDTH = 0.2;
-    private static final double MENU_PERC_HEIGHT = 0.2;
+    private static final double MENU_PERC_WIDTH = 0.22;
+    private static final double MENU_PERC_HEIGHT = 0.22;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
 
