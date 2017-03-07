@@ -82,7 +82,6 @@ public class Test {
             b.droppiece(4, PlayerPiece.RED);
             b.droppiece(0, PlayerPiece.YELLOW);
         } catch (MoveException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
 
@@ -117,7 +116,6 @@ public class Test {
             b.droppiece(0, PlayerPiece.RED);
             b.droppiece(0, PlayerPiece.YELLOW);
         } catch (MoveException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         assertEquals(BoardState.YELLOWWON, b.boardState());
@@ -156,6 +154,51 @@ public class Test {
         assertEquals(BoardState.REDWON, b.boardState());
         b.drawBoard();
     }
+    
+    @org.junit.Test
+    public void diagonalC5TestForward () {
+        Board b = new BoardImpl(GameVariant.C5);
+        /*
+         * - - - - - - - - -
+         * - - - - - - - - -
+         * - - - - - - - - R
+         * - - - - - - - R R
+         * - - - - Y Y R R Y
+         * - - - - Y R R R R
+         * Y - - - R Y Y Y Y
+         * 0 1 2 3 4 5 6 7 8
+         */
+        System.out.println("diagonalTestForward");
+        try {
+            b.droppiece(4, PlayerPiece.RED);
+            b.droppiece(5, PlayerPiece.YELLOW);
+            b.droppiece(5, PlayerPiece.RED);
+            b.droppiece(6, PlayerPiece.YELLOW);
+            b.droppiece(6, PlayerPiece.RED);
+            b.droppiece(7, PlayerPiece.YELLOW);
+            b.droppiece(7, PlayerPiece.RED);
+            b.droppiece(8, PlayerPiece.YELLOW);
+            b.droppiece(8, PlayerPiece.RED);
+            b.droppiece(4, PlayerPiece.YELLOW);
+            
+            b.droppiece(7, PlayerPiece.RED);
+            b.droppiece(4, PlayerPiece.YELLOW);
+            b.droppiece(7, PlayerPiece.RED);
+            b.droppiece(8, PlayerPiece.YELLOW);
+            
+            b.droppiece(8, PlayerPiece.RED);
+            b.droppiece(5, PlayerPiece.YELLOW);
+            b.droppiece(8, PlayerPiece.RED);
+            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(6, PlayerPiece.RED);
+        } catch (MoveException e) {
+            e.printStackTrace();
+        }
+        b.drawBoard();
+        assertEquals(BoardState.REDWON, b.boardState());
+    }
+    
+    
     //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void exceptionTests() {
@@ -307,12 +350,14 @@ public class Test {
     public void c5Test () {
         Board b = new BoardImpl(GameVariant.C5);
         /*
-         * - - - - - - - 
-         * Y - - - - - - 
-         * Y Y - - - - - -
-         * R R Y - - - - -
-         * Y R Y Y - - - -
-         * R R R R Y R - -
+         * - - - - - - - - -
+         * - - - - - - - - -
+         * Y - - - - - - - -
+         * Y Y - - - - - - -
+         * R R Y - - - - - -
+         * Y R Y Y - - - - -
+         * R R R R Y R - - -
+         * 0 1 2 3 4 5 6 7 8
          */
         System.out.println("diagonalTestBackward");
         try {

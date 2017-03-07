@@ -204,7 +204,7 @@ public class BoardImpl implements Board {
      */
     private BoardState checkHorizontal(final int row, final int col) {
         BoardState state = BoardState.STILL_PLAYING;
-        int j = (this.maxCol - 1 - col);
+        int j = (this.maxCol - col);
         int c = col;
         int count;
         // from left to right;
@@ -233,7 +233,7 @@ public class BoardImpl implements Board {
      */
     private BoardState checkVertical(final int row, final int col) {
         BoardState state = BoardState.STILL_PLAYING;
-        int j = (this.maxRow - 1 - row);
+        int j = (this.maxRow - row);
         int count;
         int r = row;
         if (j >= this.winningPoints) {
@@ -262,28 +262,44 @@ public class BoardImpl implements Board {
     private BoardState checkDiagonal(final int row, final int col) {
         BoardState state = BoardState.STILL_PLAYING;
         int count = 0;
-        int j = (this.maxCol - 1 - col);
-        int i = (this.maxRow - 1 - row);
+        int r = (this.maxRow - row);
+        int c = (this.maxCol - col);
         // diagonal forward
-        if (j >= 4 && i >= 4) {
-            count = IntStream.range(row, row + this.winningPoints)
-                            .map(r -> this.board.get(r).get(r))
-                            .sum();
-            if (Math.abs(count) == this.winningPoints) {
-                PlayerPiece p = Utility.convertCountToPlayerPiece(count);
-                return p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+        if (r >= this.winningPoints && c >= this.winningPoints) {
+            c = col;
+            for (r = row; r < this.winningPoints; r++) {
+                this.winPos.add(new Move(r, c));
+                count += this.board.get(r).get(c);
+                c++;
             }
-        }
-        if (i >= this.winningPoints && col >= this.winningPoints) {
-            count = IntStream.range(row, row + this.winningPoints)
-                            .map(r -> this.board.get(r).get((row + this.winningPoints) - r - 1))
-                            .sum();
+
             if (Math.abs(count) == this.winningPoints) {
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
                 state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
                 if (this.variant == GameVariant.Viviani) {
                     state = this.vivianiCheck(state);
                 }
+            } else {
+                this.winPos = new ArrayList<Move>(this.winningPoints);
+            }
+        }
+        
+        if (r >= this.winningPoints && col >= (this.winningPoints -1) && state == BoardState.STILL_PLAYING) {
+            c = col;
+            count = 0;
+            for (r = row; r < this.winningPoints; r++) {
+                this.winPos.add(new Move(r, c));
+                count += this.board.get(r).get(c);
+                c--;
+            }
+            if (Math.abs(count) == this.winningPoints) {
+                PlayerPiece p = Utility.convertCountToPlayerPiece(count);
+                state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
+                if (this.variant == GameVariant.Viviani) {
+                    state = this.vivianiCheck(state);
+                }
+            } else {
+                this.winPos = new ArrayList<Move>(this.winningPoints);
             }
         }
         return state;
