@@ -47,7 +47,7 @@ public class ViewImpl implements View {
     private JLabel[][] slots;
     private JTextField playerTurnField;
     private JTextField whosNextField;
-    private JTextField numberOfMoveField;
+    private JTextField totMoveDoneField;
 
     /**
      * This is only to get the controller reference.
@@ -89,10 +89,17 @@ public class ViewImpl implements View {
         whosNextField.setBackground(Color.RED); //setto il colore in base al giocatore di turno(il rosso inizia sempre)
         statPanel.add(whosNextField);
 
+        final JPanel numberOfMovePanel = new JPanel();
+        numberOfMovePanel.setLayout(new BoxLayout(numberOfMovePanel, BoxLayout.Y_AXIS));
+
         this.nOfMove = 0;
-        numberOfMoveField = new JTextField("Numero di mosse eseguite in totale: " + this.nOfMove);
-        numberOfMoveField.setEditable(false);
-        statPanel.add(numberOfMoveField);
+        totMoveDoneField = new JTextField("Numero di mosse eseguite in totale: " + this.nOfMove);
+        totMoveDoneField.setEditable(false);
+        //statPanel.add(numberOfMoveField);
+
+        numberOfMovePanel.add(totMoveDoneField);
+
+        statPanel.add(numberOfMovePanel);
 
         slots = new JLabel[row][col];
         final JButton[] buttons = new JButton[col];
@@ -165,7 +172,7 @@ public class ViewImpl implements View {
 
     private void updateTextField() {
         newMove();
-        this.numberOfMoveField.setText("Numero di mosse eseguite in totale: " + this.nOfMove);
+        this.totMoveDoneField.setText("Numero di mosse eseguite in totale: " + this.nOfMove);
         changeCurrentPlayer();
         this.whosNextField.setText("" + this.currentPlayer);
         if (this.currentPlayer == PlayerPiece.YELLOW) {
