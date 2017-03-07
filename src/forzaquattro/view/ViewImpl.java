@@ -40,7 +40,9 @@ public class ViewImpl implements View {
     private static final int F5ROW = 7;
     private static final int F5COL = 9;
     private PlayerPiece currentPlayer = PlayerPiece.RED; //the red player always start the match
-    private int nOfMove; //number of move 
+    private int nOfTotMove; //number of Totmove 
+    private int nOfRedMove; //number of redMove
+    private int nOfYellowMove; // number of YellowMove
 
     private MenuManager menu;
     private JFrame frame;
@@ -48,6 +50,8 @@ public class ViewImpl implements View {
     private JTextField playerTurnField;
     private JTextField whosNextField;
     private JTextField totMoveDoneField;
+    private JTextField redTotMoveDoneField;
+    private JTextField yellowTotMoveDoneField;
 
     /**
      * This is only to get the controller reference.
@@ -91,12 +95,17 @@ public class ViewImpl implements View {
 
         final JPanel numberOfMovePanel = new JPanel();
         numberOfMovePanel.setLayout(new BoxLayout(numberOfMovePanel, BoxLayout.Y_AXIS));
-
-        this.nOfMove = 0;
-        totMoveDoneField = new JTextField("Numero di mosse eseguite in totale: " + this.nOfMove);
+        this.nOfTotMove = 0;
+        totMoveDoneField = new JTextField("Numero di mosse eseguite in totale: " + this.nOfTotMove);
         totMoveDoneField.setEditable(false);
-        //statPanel.add(numberOfMoveField);
-
+        this.nOfRedMove = 0;
+        redTotMoveDoneField = new JTextField("Numero di mosse eseguite dal giocatore RED: " + this.nOfRedMove);
+        redTotMoveDoneField.setEditable(false);
+        this.nOfYellowMove = 0;
+        yellowTotMoveDoneField = new JTextField("Numero di mosse eseguite dal giocatore YELLOW: " + this.nOfYellowMove);
+        yellowTotMoveDoneField.setEditable(false);
+        numberOfMovePanel.add(redTotMoveDoneField);
+        numberOfMovePanel.add(yellowTotMoveDoneField);
         numberOfMovePanel.add(totMoveDoneField);
 
         statPanel.add(numberOfMovePanel);
@@ -155,7 +164,6 @@ public class ViewImpl implements View {
         final JDialog dialog = option.createDialog(this.frame, "Game Over - Il vincitore e': " + this.controller.getCurrentPlayer());
         dialog.pack(); // set the dialog panel to the minimum size
         dialog.setVisible(true);
-        //TODO dialog.setDefaultClose
         try {
             int n = ((Integer) option.getValue());
             if (n == JOptionPane.YES_OPTION) {
@@ -164,22 +172,28 @@ public class ViewImpl implements View {
             } else if (n == JOptionPane.NO_OPTION) {
                 System.out.println("Exit Forza4 application..");
                 System.exit(0);
-            }
+            } 
         } catch (NullPointerException e) {
             e.getMessage();
+            System.out.println("" + e);
+            //matchFinished();
         }
     }
 
     private void updateTextField() {
-        newMove();
-        this.totMoveDoneField.setText("Numero di mosse eseguite in totale: " + this.nOfMove);
         changeCurrentPlayer();
         this.whosNextField.setText("" + this.currentPlayer);
         if (this.currentPlayer == PlayerPiece.YELLOW) {
+            this.nOfRedMove += 1;
+            this.redTotMoveDoneField.setText("Numero di mosse eseguite dal giocatore RED: " + this.nOfRedMove);
             this.whosNextField.setBackground(Color.YELLOW);
         } else {
+            this.nOfYellowMove += 1;
+            this.yellowTotMoveDoneField.setText("Numero di mosse eseguite dal giocatore YELLOW: " + this.nOfYellowMove);
             this.whosNextField.setBackground(Color.RED);
         }
+        this.nOfTotMove = this.nOfRedMove + this.nOfYellowMove;
+        this.totMoveDoneField.setText("Numero di mosse eseguite in totale: " + this.nOfTotMove);
     }
 
     @Override
@@ -203,9 +217,5 @@ public class ViewImpl implements View {
         } else {
             this.currentPlayer = PlayerPiece.RED;
         }
-    }
-
-    private void newMove() {
-        this.nOfMove += 1;
     }
 }
