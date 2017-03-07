@@ -46,6 +46,7 @@ public class ViewImpl implements View {
     private JFrame frame;
     private JLabel[][] slots;
     private JTextField playerTurnField;
+    private JTextField whosNextField;
     private JTextField numberOfMoveField;
 
     /**
@@ -78,10 +79,15 @@ public class ViewImpl implements View {
         final JPanel statPanel = new JPanel();
         statPanel.setLayout(new BoxLayout(statPanel, BoxLayout.LINE_AXIS));
 
-        playerTurnField = new JTextField("Tocca al giocatore: " + this.controller.getCurrentPlayer());
+        playerTurnField = new JTextField("Tocca al giocatore: ");
         playerTurnField.setEditable(false);
-        playerTurnField.setBackground(Color.RED); //setto il colore in base al giocatore di turno
+        //playerTurnField.setSize(width, height);
         statPanel.add(playerTurnField); //aggiungo al pannello il textfield
+
+        whosNextField = new JTextField("" + this.controller.getCurrentPlayer());
+        whosNextField.setEditable(false);
+        whosNextField.setBackground(Color.RED); //setto il colore in base al giocatore di turno(il rosso inizia sempre)
+        statPanel.add(whosNextField);
 
         this.nOfMove = 0;
         numberOfMoveField = new JTextField("Numero di mosse eseguite in totale: " + this.nOfMove);
@@ -139,9 +145,10 @@ public class ViewImpl implements View {
     @Override
     public void matchFinished() {
         final JOptionPane option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
-        final JDialog dialog = option.createDialog(this.frame, "Game Over");
+        final JDialog dialog = option.createDialog(this.frame, "Game Over - Il vincitore e': " + this.controller.getCurrentPlayer());
         dialog.pack(); // set the dialog panel to the minimum size
         dialog.setVisible(true);
+        //TODO dialog.setDefaultClose
         try {
             int n = ((Integer) option.getValue());
             if (n == JOptionPane.YES_OPTION) {
@@ -160,11 +167,11 @@ public class ViewImpl implements View {
         newMove();
         this.numberOfMoveField.setText("Numero di mosse eseguite in totale: " + this.nOfMove);
         changeCurrentPlayer();
-        this.playerTurnField.setText("Tocca al giocatore: " + this.currentPlayer);
+        this.whosNextField.setText("" + this.currentPlayer);
         if (this.currentPlayer == PlayerPiece.YELLOW) {
-            this.playerTurnField.setBackground(Color.YELLOW);
+            this.whosNextField.setBackground(Color.YELLOW);
         } else {
-            this.playerTurnField.setBackground(Color.RED);
+            this.whosNextField.setBackground(Color.RED);
         }
     }
 
