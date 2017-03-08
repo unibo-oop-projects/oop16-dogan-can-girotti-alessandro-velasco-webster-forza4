@@ -78,16 +78,18 @@ public class ControllerImpl implements Controller {
                 switch (b) {
                     case REDWON:
                             this.sm.getStats().addWon(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
+                            this.views.forEach(e -> e.matchFinished(false));
                             break;
                     case YELLOWWON:
                             this.sm.getStats().addLost(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
+                            this.views.forEach(e -> e.matchFinished(false));
                             break;
                     default:
                             this.sm.getStats().addDraw(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
+                            this.views.forEach(e -> e.matchFinished(true));
                 }
                 this.currentPlayer = PlayerPiece.RED; // reset first player to RED
                 this.sm.writeStats(this.sm.getStats());
-                this.views.forEach(e -> e.matchFinished());
             }
 
         } catch (MoveException me) {
