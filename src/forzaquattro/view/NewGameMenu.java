@@ -148,11 +148,6 @@ public class NewGameMenu implements Menu {
         this.selectedGameVariant = GameVariant.C4;
         this.selectedGameType = GameType.PvsC;
         this.selectedDifficult = Controller.Difficult.HARD;
-        System.out.print("Variant: " + NewGameMenu.this.selectedGameVariant + " GameType: "
-                        + NewGameMenu.this.selectedGameType);
-        if (this.selectedGameType.equals(GameType.PvsC)) {
-            System.out.println(" Difficult: "  +  NewGameMenu.this.selectedDifficult);
-        }
 
         forza4Button.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.C4);
         forza5Button.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.C5);
@@ -177,11 +172,14 @@ public class NewGameMenu implements Menu {
             @Override
             public void actionPerformed(final ActionEvent e) {
 
-                System.out.println("Variant: " + NewGameMenu.this.selectedGameVariant + " GameType: "
-                                + NewGameMenu.this.selectedGameType + " Difficult: " +  NewGameMenu.this.selectedDifficult);
+                // log
+                System.out.println("[Game Settings]\nVariant: " + NewGameMenu.this.selectedGameVariant + "\nGameType: "
+                                + NewGameMenu.this.selectedGameType);
+                if (NewGameMenu.this.selectedGameType.equals(GameType.PvsC)) {
+                    System.out.println("Difficult: " +  NewGameMenu.this.selectedDifficult);
+                }
 
                 NewGameMenu.this.newGameFrame.get().setVisible(false);
-
                 NewGameMenu.this.controller.setSettings(NewGameMenu.this.selectedGameVariant, 
                                 NewGameMenu.this.selectedGameType, NewGameMenu.this.selectedDifficult);
             }
@@ -200,7 +198,7 @@ public class NewGameMenu implements Menu {
     public void show() {
         if (this.newGameFrame.isPresent()) {
             this.newGameFrame.get().setVisible(true);
-            System.out.println("Showing ew Game menu..."); // log for testing
+            System.out.println("Showing New Game menu..."); // log for testing
             return;
         }
     }
