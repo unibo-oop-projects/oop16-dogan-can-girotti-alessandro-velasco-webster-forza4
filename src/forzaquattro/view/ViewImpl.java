@@ -42,9 +42,9 @@ public class ViewImpl implements View {
     private static final int F4VIVC = 8;
     private Player currentPlayer; //the red player always start the match
     private Player possibleWinner;
-    private int nOfTotMove; //number of Totmove 
-    //private int lastRedMove; //number of redMove
-    //private int lastYellowMove; // number of YellowMove
+    private int nOfTotMove; //number of totMove 
+    private int lastRedMove = 0; //last redMove
+    private int lastYellowMove = 0; // last yellowMove
 
     private MenuManager menu;
     private JFrame frame;
@@ -52,8 +52,8 @@ public class ViewImpl implements View {
     private JTextField playerTurnField;
     private JLabel whosNextField;
     private JTextField totMoveDoneField;
-    //private JTextField redMoveDoneField;
-    //private JTextField yellowMoveDoneField;
+    private JTextField redMoveDoneField;
+    private JTextField yellowMoveDoneField;
 
     /**
      * This is only to get the controller reference.
@@ -101,14 +101,12 @@ public class ViewImpl implements View {
         this.nOfTotMove = 0;
         totMoveDoneField = new JTextField("Numero di mosse eseguite in totale: " + this.nOfTotMove);
         totMoveDoneField.setEditable(false);
-        /*this.lastRedMove = 0;
-        redMoveDoneField = new JTextField("Numero di mosse eseguite dal giocatore RED: " + this.lastRedMove);
+        redMoveDoneField = new JTextField("Il giocatore 1 deve ancora fare la prima mossa.");
         redMoveDoneField.setEditable(false);
-        this.lastYellowMove = 0;
-        yellowMoveDoneField = new JTextField("Numero di mosse eseguite dal giocatore YELLOW: " + this.lastYellowMove);
+        yellowMoveDoneField = new JTextField("Il giocatore 2 deve ancora fare la prima mossa.");
         yellowMoveDoneField.setEditable(false);
         numberOfMovePanel.add(redMoveDoneField);
-        numberOfMovePanel.add(yellowMoveDoneField);*/
+        numberOfMovePanel.add(yellowMoveDoneField);
         numberOfMovePanel.add(totMoveDoneField);
 
         statPanel.add(numberOfMovePanel);
@@ -154,14 +152,14 @@ public class ViewImpl implements View {
     public void drawMove(final int col, final int row) {
         if (this.currentPlayer == Player.PLAYER1) {
             slots[row][col].setBackground(Color.RED); // change the background color of the selected label
-            updateTextField();
+            updateTextField(col);
             this.possibleWinner = this.currentPlayer;
             changeCurrentPlayer();
             this.whosNextField.setText("" + this.currentPlayer);
             this.whosNextField.setBackground(Color.YELLOW);
         } else {
             slots[row][col].setBackground(Color.YELLOW); // change the background color of the selected label
-            updateTextField();
+            updateTextField(col);
             this.possibleWinner = this.currentPlayer;
             changeCurrentPlayer();
             this.whosNextField.setText("" + this.currentPlayer);
@@ -201,15 +199,15 @@ public class ViewImpl implements View {
         }
     }
 
-    private void updateTextField() {
-        /*if (this.currentPlayer == Player.PLAYER1) {
-            this.nOfRedMove += 1;
-            this.redTotMoveDoneField.setText("Numero di mosse eseguite dal giocatore RED: " + this.nOfRedMove);
+    private void updateTextField(final int col) {
+        if (this.currentPlayer == Player.PLAYER1) {
+            this.lastRedMove = col + 1;
+            this.redMoveDoneField.setText("L'ultima mossa fatta dal giocatore 1 e' sulla colonna: " + this.lastRedMove);
         } else {
-            this.nOfYellowMove += 1;
-            this.yellowTotMoveDoneField.setText("Numero di mosse eseguite dal giocatore YELLOW: " + this.nOfYellowMove);
-        }*/
-        //this.nOfTotMove = this.nOfRedMove + this.nOfYellowMove;
+            this.lastYellowMove = col + 1;
+            this.yellowMoveDoneField.setText("L'ultima mossa fatta dal giocatore 2 e' sulla colonna: " + this.lastYellowMove);
+        }
+        this.nOfTotMove += 1;
         this.totMoveDoneField.setText("Numero di mosse eseguite in totale: " + this.nOfTotMove);
     }
 
