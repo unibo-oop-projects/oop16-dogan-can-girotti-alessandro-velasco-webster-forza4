@@ -19,7 +19,6 @@ import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
 import forzaquattro.controller.Controller;
-import forzaquattro.model.PlayerPiece;
 
 /**
  * Implements the View interface.
@@ -41,7 +40,7 @@ public class ViewImpl implements View {
     private static final int F5COL = 9;
     private static final int F4VIVR = 8;
     private static final int F4VIVC = 8;
-    private PlayerPiece currentPlayer; //the red player always start the match
+    private Player currentPlayer; //the red player always start the match
     private int nOfTotMove; //number of Totmove 
     private int nOfRedMove; //number of redMove
     private int nOfYellowMove; // number of YellowMove
@@ -52,8 +51,8 @@ public class ViewImpl implements View {
     private JTextField playerTurnField;
     private JTextField whosNextField;
     private JTextField totMoveDoneField;
-    private JTextField redTotMoveDoneField;
-    private JTextField yellowTotMoveDoneField;
+    //private JTextField redTotMoveDoneField;
+    //private JTextField yellowTotMoveDoneField;
 
     /**
      * This is only to get the controller reference.
@@ -89,7 +88,7 @@ public class ViewImpl implements View {
         playerTurnField.setEditable(false);
         statPanel.add(playerTurnField); //add the textfield to the panel
 
-        this.currentPlayer = PlayerPiece.RED; //the red player always start the game
+        this.currentPlayer = Player.PLAYER1; //the red player always start the game
         whosNextField = new JTextField("" + this.currentPlayer);
         whosNextField.setEditable(false);
         whosNextField.setBackground(Color.RED); //the red player always start the game
@@ -100,14 +99,14 @@ public class ViewImpl implements View {
         this.nOfTotMove = 0;
         totMoveDoneField = new JTextField("Numero di mosse eseguite in totale: " + this.nOfTotMove);
         totMoveDoneField.setEditable(false);
-        this.nOfRedMove = 0;
+        /*this.nOfRedMove = 0;
         redTotMoveDoneField = new JTextField("Numero di mosse eseguite dal giocatore RED: " + this.nOfRedMove);
         redTotMoveDoneField.setEditable(false);
         this.nOfYellowMove = 0;
         yellowTotMoveDoneField = new JTextField("Numero di mosse eseguite dal giocatore YELLOW: " + this.nOfYellowMove);
         yellowTotMoveDoneField.setEditable(false);
         numberOfMovePanel.add(redTotMoveDoneField);
-        numberOfMovePanel.add(yellowTotMoveDoneField);
+        numberOfMovePanel.add(yellowTotMoveDoneField);*/
         numberOfMovePanel.add(totMoveDoneField);
 
         statPanel.add(numberOfMovePanel);
@@ -151,7 +150,7 @@ public class ViewImpl implements View {
 
     @Override
     public void drawMove(final int col, final int row) {
-        if (this.currentPlayer == PlayerPiece.RED) {
+        if (this.currentPlayer == Player.PLAYER1) {
             slots[row][col].setBackground(Color.RED); // change the background color of the selected label
             updateTextField();
             changeCurrentPlayer();
@@ -190,13 +189,13 @@ public class ViewImpl implements View {
     }
 
     private void updateTextField() {
-        if (this.currentPlayer == PlayerPiece.RED) {
+        /*if (this.currentPlayer == Player.PLAYER1) {
             this.nOfRedMove += 1;
             this.redTotMoveDoneField.setText("Numero di mosse eseguite dal giocatore RED: " + this.nOfRedMove);
         } else {
             this.nOfYellowMove += 1;
             this.yellowTotMoveDoneField.setText("Numero di mosse eseguite dal giocatore YELLOW: " + this.nOfYellowMove);
-        }
+        }*/
         this.nOfTotMove = this.nOfRedMove + this.nOfYellowMove;
         this.totMoveDoneField.setText("Numero di mosse eseguite in totale: " + this.nOfTotMove);
     }
@@ -217,10 +216,10 @@ public class ViewImpl implements View {
     }
 
     private void changeCurrentPlayer() {
-        if (this.currentPlayer == PlayerPiece.RED) {
-            this.currentPlayer = PlayerPiece.YELLOW;
+        if (this.currentPlayer == Player.PLAYER1) {
+            this.currentPlayer = Player.PLAYER2;
         } else {
-            this.currentPlayer = PlayerPiece.RED;
+            this.currentPlayer = Player.PLAYER1;
         }
     }
 }
