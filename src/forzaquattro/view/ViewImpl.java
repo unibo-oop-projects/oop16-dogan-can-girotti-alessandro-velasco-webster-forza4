@@ -42,14 +42,14 @@ public class ViewImpl implements View {
     private static final int F4VIVC = 8;
     private Player currentPlayer; //the red player always start the match
     private int nOfTotMove; //number of Totmove 
-    private int nOfRedMove; //number of redMove
-    private int nOfYellowMove; // number of YellowMove
+    //private int nOfRedMove; //number of redMove
+    //private int nOfYellowMove; // number of YellowMove
 
     private MenuManager menu;
     private JFrame frame;
     private JLabel[][] slots;
     private JTextField playerTurnField;
-    private JTextField whosNextField;
+    private JLabel whosNextField;
     private JTextField totMoveDoneField;
     //private JTextField redTotMoveDoneField;
     //private JTextField yellowTotMoveDoneField;
@@ -89,8 +89,9 @@ public class ViewImpl implements View {
         statPanel.add(playerTurnField); //add the textfield to the panel
 
         this.currentPlayer = Player.PLAYER1; //the red player always start the game
-        whosNextField = new JTextField("" + this.currentPlayer);
-        whosNextField.setEditable(false);
+        whosNextField = new JLabel("" + this.currentPlayer);
+        //whosNextField.setEditable(false);
+        whosNextField.setOpaque(true);
         whosNextField.setBackground(Color.RED); //the red player always start the game
         statPanel.add(whosNextField);
 
@@ -196,7 +197,7 @@ public class ViewImpl implements View {
             this.nOfYellowMove += 1;
             this.yellowTotMoveDoneField.setText("Numero di mosse eseguite dal giocatore YELLOW: " + this.nOfYellowMove);
         }*/
-        this.nOfTotMove = this.nOfRedMove + this.nOfYellowMove;
+        //this.nOfTotMove = this.nOfRedMove + this.nOfYellowMove;
         this.totMoveDoneField.setText("Numero di mosse eseguite in totale: " + this.nOfTotMove);
     }
 
