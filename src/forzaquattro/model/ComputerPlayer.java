@@ -1,9 +1,7 @@
 package forzaquattro.model;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
-
 import forzaquattro.utils.MoveException;
 import forzaquattro.utils.Utility;
 
@@ -15,8 +13,6 @@ public class ComputerPlayer implements Player {
     private Move move;
     private PlayerPiece piece;
     private PlayerPiece opPiece;
-    private BoardState pWState;
-    private BoardState oWState;
     private int aiLevel;
     private Board board;
 
@@ -28,8 +24,6 @@ public class ComputerPlayer implements Player {
     public ComputerPlayer(final PlayerPiece p, final int compLevel) {
         this.piece = p;
         this.aiLevel = compLevel;
-        this.pWState = p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
-        this.oWState = p == PlayerPiece.RED ? BoardState.YELLOWWON : BoardState.REDWON;
         this.opPiece = Utility.getOpponentPiece(p);
     }
 
@@ -83,7 +77,7 @@ public class ComputerPlayer implements Player {
     }
 
     private int[] maximize(final Board node, final int depth, final int alpha, final int beta) {
-        int score = this.getBoardScore(node, this.piece, true);
+        int score = this.score(node);
         int a = alpha;
         int[] max = { -1, alpha };
 
@@ -114,7 +108,7 @@ public class ComputerPlayer implements Player {
     }
 
     private int[] minimize(final Board node, final int depth, final int alpha, final int beta) {
-        int score = this.getBoardScore(node, this.opPiece, false);
+        int score = this.score(node);
         int[] min = { -1, beta };
         int b = beta;
         if (depth == 0 || finished(node)) {
@@ -141,71 +135,114 @@ public class ComputerPlayer implements Player {
         return min;
     }
 
-    private int getBoardScore(final Board node, final PlayerPiece pp, final Boolean max) {
-        int p = Utility.getColorPieceEquivalentInInt(pp);
-        int score = 0;
-        BoardState state = node.boardState();
-        if (state != BoardState.STILL_PLAYING) {
-            if (max && state == this.pWState) {
-                score = Integer.MAX_VALUE;
-            } else if (!max && state == this.oWState) {
-                score = Integer.MIN_VALUE;
-            } else {
-                score = 0;
+    private int scorePosition(final Board node, final int row, final int col, final int deltaR, final int deltaC) {
+        int playerPoints = 0;
+        int opponentPoints = 0;
+        int r = row;
+        int c = col;
+        int p = Utility.getColorPieceEquivalentInInt(this.piece);
+        int o = p == 1 ? -1 : 1;
+        List<Integer> playerWinningPieces = new ArrayList<Integer>();
+        List<Integer> opponentWinningPieces = new ArrayList<Integer>();
+        int maxPoints = node.numWinPieces();
+
+        for (int i = 0; i < maxPoints; i++) {
+            int v = node.boardCellValue(r, c);
+            if (v == p) {
+                playerPoints++;
+                playerWinningPieces.add(v);
+            } else if (v == o) {
+                opponentPoints++;
+                opponentWinningPieces.add(v);
             }
-        } else {
-            score = getScore(node, p) * p;
+            r += deltaR;
+            c += deltaC;
         }
-        return score;
+        if (playerPoints == maxPoints) {
+          return Integer.MAX_VALUE;
+        } else if (opponentPoints == maxPoints) {
+            return Integer.MIN_VALUE;
+        }
+        return playerPoints;
     }
 
-    private int getScore(final Board node, final int p) {
-        int score = 0;
-        for (int i = 0; i < node.rowSize(); i++) {
-            for (int j = 0; j < node.colSize(); j++) {
-                if (node.boardCellValue(i, j) == p) {
-                    score = verticalScore(node, j, i, p) + horizontalScore(node, j, i, p)
-                            + diagonalScore(node, j, i, p);
+    private int score(final Board node) {
+        int verticalpoints = 0;
+        int horizontalpoints = 0;
+        int diagonalpoints1 = 0;
+        int diagonalpoints2 = 0;
+        int maxRow = node.rowSize();
+        int maxCol = node.colSize();
+        int mPieces = node.numWinPieces() - 1;
+        // Possible situations
+        //  0  1  2  3  4  5  6
+        // [x][ ][ ][ ][ ][ ][ ] 0
+        // [x][x][ ][ ][ ][ ][ ] 1
+        // [x][x][x][ ][ ][ ][ ] 2
+        // [x][x][x][ ][ ][ ][ ] 3
+        // [ ][x][x][ ][ ][ ][ ] 4
+        // [ ][ ][x][ ][ ][ ][ ] 5
+        for (int row = 0; row < (maxRow - mPieces); row++) {
+            for (int column = 0; column < maxCol; column++) {
+                int score = this.scorePosition(node, row, column, 1, 0);
+                if (Math.abs(score) == Integer.MAX_VALUE) {
+                    return score;
                 }
+                verticalpoints += score;
             }
         }
-        return score;
-    }
-    private int verticalScore(final Board node, final int c, final int r, final int p) {
-        int score = 0;
-        int j = (node.rowSize() - 1 - r);
-        int n = node.numWinPieces();
-        if (j >= n) {
-            List<Integer> items = IntStream.range(r, r + n)
-                           .map(i -> node.boardCellValue(i, c))
-                           .boxed().collect(Collectors.toList());
-            if (!items.stream().anyMatch(a -> a != p && a != 0)) {
-                score = (int) Math.pow(10, IntStream.range(0, n).map(i -> items.get(i)).sum());
+        // Possible situations
+        //  0  1  2  3  4  5  6
+        // [x][x][x][x][ ][ ][ ] 0
+        // [ ][x][x][x][x][ ][ ] 1
+        // [ ][ ][x][x][x][x][ ] 2
+        // [ ][ ][ ][x][x][x][x] 3
+        // [ ][ ][ ][ ][ ][ ][ ] 4
+        // [ ][ ][ ][ ][ ][ ][ ] 5
+        for (int row = 0; row < maxRow; row++) {
+            for (int column = 0; column < (maxCol - mPieces); column++) {
+                int score = this.scorePosition(node, row, column, 1, 1);
+                if (Math.abs(score) == Integer.MAX_VALUE) {
+                    return score;
+                }
+                horizontalpoints += score;
             }
         }
-        return score;
-    }
-
-    private int horizontalScore(final Board node, final int c, final int r, final int p) {
-        int score = 0;
-        int j = (node.colSize() - 1 - c);
-        int n = node.numWinPieces();
-        if (j >= n) {
-            List<Integer> items = IntStream.range(c, c + n)
-                           .map(i -> node.boardCellValue(r, i))
-                           .boxed().collect(Collectors.toList());
-            if (!items.stream().anyMatch(a -> a != p && a != 0)) {
-                score = (int) Math.pow(10, IntStream.range(0, n).map(i -> items.get(i)).sum());
+        //  0  1  2  3  4  5  6
+        // [x][ ][ ][ ][ ][ ][ ] 0
+        // [ ][x][ ][ ][ ][ ][ ] 1
+        // [ ][ ][x][ ][ ][ ][ ] 2
+        // [ ][ ][ ][x][ ][ ][ ] 3
+        // [ ][ ][ ][ ][ ][ ][ ] 4
+        // [ ][ ][ ][ ][ ][ ][ ] 5
+        for (int row = 0; row < maxRow; row++) {
+            for (int column = 0; column <= (maxCol - mPieces + 1); column++) {
+                int score = this.scorePosition(node, row, column, -1, 1);
+                if (Math.abs(score) == Integer.MAX_VALUE) {
+                    return score;
+                }
+                diagonalpoints1 += score;
             }
         }
-        return score;
+        // Possible situation
+        //  0  1  2  3  4  5  6
+        // [ ][ ][ ][x][ ][ ][ ] 0
+        // [ ][ ][x][ ][ ][ ][ ] 1
+        // [ ][x][ ][ ][ ][ ][ ] 2
+        // [x][ ][ ][ ][ ][ ][ ] 3
+        // [ ][ ][ ][ ][ ][ ][ ] 4
+        // [ ][ ][ ][ ][ ][ ][ ] 5
+        for (int row = 0; row < (maxRow - mPieces); row++) {
+            for (int column = 0; column < (maxCol - mPieces); column++) {
+                int score = this.scorePosition(node, row, column, 1, 1);
+                if (Math.abs(score) == Integer.MAX_VALUE) {
+                    return score;
+                }
+                diagonalpoints1 += score;
+            }
+        }
+        return horizontalpoints + verticalpoints + diagonalpoints1 + diagonalpoints2;
     }
-
-    private int diagonalScore(final Board node, final int c, final int r, final int p) {
-        int score = 0;
-        return Math.abs(score);
-    }
-
     @Override
     public Move makeMove(final int col, final Game current) throws MoveException {
         // not implemented. this method is for human player
