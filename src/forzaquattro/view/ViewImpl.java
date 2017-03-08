@@ -223,7 +223,7 @@ public class ViewImpl implements View {
 
     @Override
     public void showWrongMoveMessage() {
-        JOptionPane.showMessageDialog(this.frame, "La colonna selezionata è piena. Selezionare un'altra colonna.", "Warning Message", JOptionPane.WARNING_MESSAGE);
+        JOptionPane.showMessageDialog(this.frame, "Mossa non valida. La colonna selezionata potrebbe essere gia' piena.", "Warning Message", JOptionPane.WARNING_MESSAGE);
     }
 
     private void changeCurrentPlayer() {
