@@ -208,7 +208,7 @@ public class BoardImpl implements Board {
         int c = col;
         int count;
         // from left to right;
-        if (j >= 4) {
+        if (j >= this.winningPoints) {
             count = IntStream.range(col, col + this.winningPoints)
                             .map(i -> this.board.get(row).get(i))
                             .sum();

@@ -19,7 +19,6 @@ import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
 import forzaquattro.controller.Controller;
-import forzaquattro.model.PlayerPiece;
 
 /**
  * Implements the View interface.
@@ -41,19 +40,20 @@ public class ViewImpl implements View {
     private static final int F5COL = 9;
     private static final int F4VIVR = 8;
     private static final int F4VIVC = 8;
-    private PlayerPiece currentPlayer; //the red player always start the match
-    private int nOfTotMove; //number of Totmove 
-    private int nOfRedMove; //number of redMove
-    private int nOfYellowMove; // number of YellowMove
+    private Player currentPlayer; //the red player always start the match
+    private Player possibleWinner;
+    private int nOfTotMove; //number of totMove 
+    private int lastRedMove = 0; //last redMove
+    private int lastYellowMove = 0; // last yellowMove
 
     private MenuManager menu;
     private JFrame frame;
     private JLabel[][] slots;
     private JTextField playerTurnField;
-    private JTextField whosNextField;
+    private JLabel whosNextField;
     private JTextField totMoveDoneField;
-    private JTextField redTotMoveDoneField;
-    private JTextField yellowTotMoveDoneField;
+    private JTextField redMoveDoneField;
+    private JTextField yellowMoveDoneField;
 
     /**
      * This is only to get the controller reference.
@@ -89,9 +89,10 @@ public class ViewImpl implements View {
         playerTurnField.setEditable(false);
         statPanel.add(playerTurnField); //add the textfield to the panel
 
-        this.currentPlayer = PlayerPiece.RED; //the red player always start the game
-        whosNextField = new JTextField("" + this.currentPlayer);
-        whosNextField.setEditable(false);
+        this.currentPlayer = Player.PLAYER1; //the red player always start the game
+        whosNextField = new JLabel("" + this.currentPlayer);
+        //whosNextField.setEditable(false);
+        whosNextField.setOpaque(true);
         whosNextField.setBackground(Color.RED); //the red player always start the game
         statPanel.add(whosNextField);
 
@@ -100,14 +101,12 @@ public class ViewImpl implements View {
         this.nOfTotMove = 0;
         totMoveDoneField = new JTextField("Numero di mosse eseguite in totale: " + this.nOfTotMove);
         totMoveDoneField.setEditable(false);
-        this.nOfRedMove = 0;
-        redTotMoveDoneField = new JTextField("Numero di mosse eseguite dal giocatore RED: " + this.nOfRedMove);
-        redTotMoveDoneField.setEditable(false);
-        this.nOfYellowMove = 0;
-        yellowTotMoveDoneField = new JTextField("Numero di mosse eseguite dal giocatore YELLOW: " + this.nOfYellowMove);
-        yellowTotMoveDoneField.setEditable(false);
-        numberOfMovePanel.add(redTotMoveDoneField);
-        numberOfMovePanel.add(yellowTotMoveDoneField);
+        redMoveDoneField = new JTextField("Il giocatore 1 deve ancora fare la prima mossa.");
+        redMoveDoneField.setEditable(false);
+        yellowMoveDoneField = new JTextField("Il giocatore 2 deve ancora fare la prima mossa.");
+        yellowMoveDoneField.setEditable(false);
+        numberOfMovePanel.add(redMoveDoneField);
+        numberOfMovePanel.add(yellowMoveDoneField);
         numberOfMovePanel.add(totMoveDoneField);
 
         statPanel.add(numberOfMovePanel);
@@ -151,15 +150,17 @@ public class ViewImpl implements View {
 
     @Override
     public void drawMove(final int col, final int row) {
-        if (this.currentPlayer == PlayerPiece.RED) {
+        if (this.currentPlayer == Player.PLAYER1) {
             slots[row][col].setBackground(Color.RED); // change the background color of the selected label
-            updateTextField();
+            updateTextField(col);
+            this.possibleWinner = this.currentPlayer;
             changeCurrentPlayer();
             this.whosNextField.setText("" + this.currentPlayer);
             this.whosNextField.setBackground(Color.YELLOW);
         } else {
             slots[row][col].setBackground(Color.YELLOW); // change the background color of the selected label
-            updateTextField();
+            updateTextField(col);
+            this.possibleWinner = this.currentPlayer;
             changeCurrentPlayer();
             this.whosNextField.setText("" + this.currentPlayer);
             this.whosNextField.setBackground(Color.RED);
@@ -167,10 +168,19 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void matchFinished() {
+    public void matchFinished(final boolean isDraw) {
         final JOptionPane option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
-        changeCurrentPlayer(); //the previous player has won
-        final JDialog dialog = option.createDialog(this.frame, "Game Over - Il vincitore e' il giocatore: " + this.currentPlayer);
+        final JDialog dialog;
+        if (!isDraw) {
+            dialog = option.createDialog(this.frame, "Game Over - Il vincitore e' il giocatore: " + this.possibleWinner);
+            this.playerTurnField.setText("Il vincitore e' il giocatore: ");
+            this.whosNextField.setText("" + this.possibleWinner);
+            checkWhoWon(this.possibleWinner);
+        } else {
+            dialog = option.createDialog(this.frame, "Game Over - La partita e' finita in parita'");
+            this.playerTurnField.setText("La partita è finita in parita'");
+            this.whosNextField.setText("");
+        }
         dialog.pack(); // set the dialog panel to the minimum size
         dialog.setVisible(true);
         try {
@@ -185,19 +195,19 @@ public class ViewImpl implements View {
         } catch (NullPointerException e) { // if the dialog panel is closed
             e.getMessage();
             System.out.println("" + e);
-            matchFinished(); 
+            matchFinished(isDraw); 
         }
     }
 
-    private void updateTextField() {
-        if (this.currentPlayer == PlayerPiece.RED) {
-            this.nOfRedMove += 1;
-            this.redTotMoveDoneField.setText("Numero di mosse eseguite dal giocatore RED: " + this.nOfRedMove);
+    private void updateTextField(final int col) {
+        if (this.currentPlayer == Player.PLAYER1) {
+            this.lastRedMove = col + 1;
+            this.redMoveDoneField.setText("L'ultima mossa fatta dal giocatore 1 e' sulla colonna: " + this.lastRedMove);
         } else {
-            this.nOfYellowMove += 1;
-            this.yellowTotMoveDoneField.setText("Numero di mosse eseguite dal giocatore YELLOW: " + this.nOfYellowMove);
+            this.lastYellowMove = col + 1;
+            this.yellowMoveDoneField.setText("L'ultima mossa fatta dal giocatore 2 e' sulla colonna: " + this.lastYellowMove);
         }
-        this.nOfTotMove = this.nOfRedMove + this.nOfYellowMove;
+        this.nOfTotMove += 1;
         this.totMoveDoneField.setText("Numero di mosse eseguite in totale: " + this.nOfTotMove);
     }
 
@@ -213,14 +223,22 @@ public class ViewImpl implements View {
 
     @Override
     public void showWrongMoveMessage() {
-        JOptionPane.showMessageDialog(this.frame, "La colonna selezionata è piena. Selezionare un'altra colonna.", "Warning Message", JOptionPane.WARNING_MESSAGE);
+        JOptionPane.showMessageDialog(this.frame, "Mossa non valida. La colonna selezionata potrebbe essere gia' piena.", "Warning Message", JOptionPane.WARNING_MESSAGE);
     }
 
     private void changeCurrentPlayer() {
-        if (this.currentPlayer == PlayerPiece.RED) {
-            this.currentPlayer = PlayerPiece.YELLOW;
+        if (this.currentPlayer == Player.PLAYER1) {
+            this.currentPlayer = Player.PLAYER2;
         } else {
-            this.currentPlayer = PlayerPiece.RED;
+            this.currentPlayer = Player.PLAYER1;
+        }
+    }
+
+    private void checkWhoWon(final Player player) {
+        if (player == Player.PLAYER1) {
+            this.whosNextField.setBackground(Color.RED);
+        } else {
+            this.whosNextField.setBackground(Color.YELLOW);
         }
     }
 }

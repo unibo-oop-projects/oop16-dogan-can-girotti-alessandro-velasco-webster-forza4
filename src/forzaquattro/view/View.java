@@ -27,8 +27,10 @@ public interface View {
 
     /**
      * Method called by the controller when the match is finished.
+     * @param isDraw
+     *             a boolean used to communicate to the view if the game is draw
      */
-    void matchFinished();
+    void matchFinished(boolean isDraw);
 
     /**
      * Method called by the controller to get the option menu.

@@ -22,10 +22,6 @@ import forzaquattro.view.View;
  */
 public class ControllerImpl implements Controller {
 
-    private static final int FORZA4ROWS = 6;
-    private static final int FORZA4COLS = 7;
-    private static final int FORZA5ROWS = 7;
-    private static final int FORZA5COLS = 9;
     private Game model;
     private Collection<View> views = Collections.synchronizedCollection(new LinkedList<>());
     private PlayerPiece currentPlayer = PlayerPiece.RED;    // Player1 starts the game and is always red
@@ -48,18 +44,8 @@ public class ControllerImpl implements Controller {
         this.currentGameType = gt;
         this.currentGameVariant = gv;
 
-        for (GameVariant g: GameVariant.values()) {
-
-            if (gv.equals(g)) {
-                this.model = new Game(gt, gv);
-
-                if (gv.equals(GameVariant.C5)) {
-                    this.views.forEach(e -> e.drawTable(FORZA5COLS, FORZA5ROWS));
-                } else {
-                    this.views.forEach(e -> e.drawTable(FORZA4COLS, FORZA4ROWS));
-                }
-            }
-        }
+        this.model = new Game(gt, gv);
+        this.views.forEach(v -> v.drawTable(this.model.boardColumnSize(), this.model.boardRowSize()));
     }
 
     @Override
@@ -92,16 +78,18 @@ public class ControllerImpl implements Controller {
                 switch (b) {
                     case REDWON:
                             this.sm.getStats().addWon(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
+                            this.views.forEach(e -> e.matchFinished(false));
                             break;
                     case YELLOWWON:
                             this.sm.getStats().addLost(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
+                            this.views.forEach(e -> e.matchFinished(false));
                             break;
                     default:
                             this.sm.getStats().addDraw(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
+                            this.views.forEach(e -> e.matchFinished(true));
                 }
                 this.currentPlayer = PlayerPiece.RED; // reset first player to RED
                 this.sm.writeStats(this.sm.getStats());
-                this.views.forEach(e -> e.matchFinished());
             }
 
         } catch (MoveException me) {
