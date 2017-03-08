@@ -13,10 +13,19 @@ public class TestAi {
     @org.junit.Test
     public void test() {
         Game game = new Game(GameType.PvsC, GameVariant.C4);
-        Player c1 = PlayerFactory.createPlayer(PlayerType.COMPUTER, PlayerPiece.RED, Optional.empty(), Optional.empty());
-        Player c2 = PlayerFactory.createPlayer(PlayerType.COMPUTER, PlayerPiece.YELLOW, Optional.empty(), Optional.empty());
+        Player p1 = PlayerFactory.createPlayer(PlayerType.HUMAN, PlayerPiece.RED, Optional.empty(), Optional.empty());
+        Player c1 = PlayerFactory.createPlayer(PlayerType.COMPUTER, PlayerPiece.YELLOW, Optional.empty(), Optional.empty());
         Move m = null;
         try {
+            game.addpiece(0, p1.getPlayerColorPiece());
+            game.addpiece(3, c1.getPlayerColorPiece());
+            game.addpiece(0, p1.getPlayerColorPiece());
+            game.addpiece(4, c1.getPlayerColorPiece());
+            game.addpiece(1, p1.getPlayerColorPiece());
+            game.addpiece(5, c1.getPlayerColorPiece());
+            game.addpiece(0, p1.getPlayerColorPiece());
+            m = c1.makeMove(game);
+            game.addpiece(0, p1.getPlayerColorPiece());
             m = c1.makeMove(game);
         } catch (MoveException e) {
             // TODO Auto-generated catch block
