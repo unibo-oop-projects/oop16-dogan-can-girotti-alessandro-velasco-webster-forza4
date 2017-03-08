@@ -14,24 +14,23 @@ public class ComputerPlayer implements Player {
 
     private Move move;
     private PlayerPiece piece;
+    private PlayerPiece opPiece;
     private BoardState pWState;
     private BoardState oWState;
     private int aiLevel;
     private Board board;
-    private Boolean win;
-    private Boolean opWin;
-    private Boolean validMove;
 
     /**
      * 
-     * @param piece - Computer Piece.
+     * @param p - Computer Piece.
      * @param compLevel - define how strong the computer level is.
      */
-    public ComputerPlayer(final PlayerPiece piece, final int compLevel) {
-        this.piece = piece;
+    public ComputerPlayer(final PlayerPiece p, final int compLevel) {
+        this.piece = p;
         this.aiLevel = compLevel;
-        this.pWState = piece == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
-        this.oWState = piece == PlayerPiece.RED ? BoardState.YELLOWWON : BoardState.REDWON;
+        this.pWState = p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON;
+        this.oWState = p == PlayerPiece.RED ? BoardState.YELLOWWON : BoardState.REDWON;
+        this.opPiece = Utility.getOpponentPiece(p);
     }
 
     @Override
@@ -68,68 +67,94 @@ public class ComputerPlayer implements Player {
         return current.addpiece(this.move.getColIndex(), this.piece);
     }
 
+    private Boolean finished(final Board node) {
+        if (node.boardState() != BoardState.STILL_PLAYING) {
+            return true;
+        }
+        return false;
+    }
+
     /**
      * this method will generate computer possible move
      */
     private void generateMove() {
-        this.alphabeta(this.board, this.aiLevel, Integer.MIN_VALUE, Integer.MAX_VALUE, true);
+        int[] best = this.maximize(this.board, this.aiLevel, Integer.MIN_VALUE + 100, Integer.MAX_VALUE - 100);
+        this.move = new Move(0, best[0]);
     }
-    private Boolean validateMove(final Board node, final int col, final PlayerPiece p) {
-        try {
-            this.move = node.droppiece(col, p);
-        } catch (MoveException e) {
-            return false;
+
+    private int[] maximize(final Board node, final int depth, final int alpha, final int beta) {
+        int score = this.getBoardScore(node, this.piece, true);
+        int a = alpha;
+        int[] max = { -1, alpha };
+
+        if (depth == 0 || finished(node)) {
+            return new int [] {-1, score };
         }
-        return true;
+
+        for (int column = 0; column < node.colSize(); column++) {
+            Board newBoard = (Board) node.clone();
+            try {
+                newBoard.droppiece(column, this.piece);
+
+                int[] next = minimize(newBoard, depth - 1, a, beta);
+                if (max[0] == -1 || next[1] > max[1]) {
+                    max[0] = column;
+                    max[1] = next[1];
+                    a = next[1];
+                }
+                if (a >= beta) {
+                    return max;
+                }
+            } catch (MoveException e) {
+                e.printStackTrace();
+            }
+
+        }
+        return max;
     }
 
-    private int alphabeta(final Board node, final int depth, final int alpha, final int beta, final Boolean maxPlayer) {
-        int best = 0;
-        Move bestMove;
-        if (depth == 0 || node.boardState() != BoardState.STILL_PLAYING) {
-            return getBoardScore(node);
-        } else if (maxPlayer) {
-            best = alpha;
+    private int[] minimize(final Board node, final int depth, final int alpha, final int beta) {
+        int score = this.getBoardScore(node, this.opPiece, false);
+        int[] min = { -1, beta };
+        int b = beta;
+        if (depth == 0 || finished(node)) {
+            return new int [] {-1, score };
+        }
 
-            for (int i = 0; i < node.colSize(); i++) {
-                if (validateMove(node, i, this.piece)) {
-                    bestMove = this.move; // save move;
-                    int score = alphabeta(node, depth - 1, best, beta, false);
-                    best = Math.max(best, score);
-                    if (beta <= best) {
-                        this.move = bestMove;
-                        break;
-                    }
+        for (int column = 0; column < node.colSize(); column++) {
+            Board newBoard = (Board) node.clone();
+            try {
+                newBoard.droppiece(column, this.opPiece);
+                int[] next = maximize(newBoard, depth - 1, alpha, b);
+                if (min[0] == -1 || next[1] < min[1]) {
+                    min[0] = column;
+                    min[1] = next[1];
+                    b = next[1];
                 }
-            }
-        } else {
-            best = beta;
-
-            for (int i = 0; i < node.colSize(); i++) {
-                if (validateMove(node, i, Utility.getOpponentPiece(this.piece))) {
-                    int score = alphabeta(node, depth - 1, best, beta, true);
-                    best = Math.max(best, score);
-                    if (best <= alpha) {
-                        break;
-                    }
+                if (alpha >= b) {
+                    return min;
                 }
+            } catch (MoveException e) {
+                e.printStackTrace();
             }
         }
-        return best;
+        return min;
     }
 
-    private int getBoardScore(final Board node) {
-        int p = Utility.getColorPieceEquivalentInInt(this.piece);
-        int o = p == 1 ? -1 : 1;
+    private int getBoardScore(final Board node, final PlayerPiece pp, final Boolean max) {
+        int p = Utility.getColorPieceEquivalentInInt(pp);
         int score = 0;
         BoardState state = node.boardState();
-        if (state == this.pWState) {
-            score = Integer.MAX_VALUE;
-        } else if (state == this.pWState) {
-            score = Integer.MIN_VALUE;
+        if (state != BoardState.STILL_PLAYING) {
+            if (max && state == this.pWState) {
+                score = Integer.MAX_VALUE;
+            } else if (!max && state == this.oWState) {
+                score = Integer.MIN_VALUE;
+            } else {
+                score = 0;
+            }
         } else {
-            score += getScore(node, p);
-            score -= getScore(node, o);
+            score = getScore(node, p) * p;
         }
         return score;
     }
