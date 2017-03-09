@@ -385,39 +385,38 @@ public class BoardImpl implements Board {
     }
 
     @Override
-    public Object clone() {
+    public Board clone() {
         final BoardImpl clone;
         try {
             clone = (BoardImpl) super.clone();
+            // copy of current board array
+            clone.board = new ArrayList<List<Integer>>(this.maxRow);
+            clone.board.addAll(this.board);
+
+            clone.maxRow = this.maxRow;
+            clone.maxCol = this.maxCol;
+            if (this.lastMove != null) {
+                clone.lastMove = new Move(this.lastMove.getRowIndex(), this.lastMove.getColIndex());
+            }
+            
+            // copy moves done till now.
+            clone.movesHistory = new ArrayList<Move>(this.movesHistory.size());
+            clone.movesHistory.addAll(this.movesHistory);
+            clone.pp = this.pp;
+            // copy winning combination collections
+            clone.winPos = new ArrayList<Move>(this.winPos.size());
+            clone.winPos.addAll(this.winPos);
+
+            clone.variant = this.variant;
+            clone.firstMove = this.firstMove;
+            clone.extraMoveOpponent = this.extraMoveOpponent;
+            clone.lastWinner = this.lastWinner;
+            clone.winningPoints = this.winningPoints;
+            return clone;
         }
         catch (CloneNotSupportedException ex) {
             throw new RuntimeException("superclass messed up");
         }
-        
-        // copy of current board array
-        clone.board = new ArrayList<List<Integer>>(this.maxRow);
-        clone.board.addAll(this.board);
-
-        clone.maxRow = this.maxRow;
-        clone.maxCol = this.maxCol;
-        if (this.lastMove != null) {
-            clone.lastMove = new Move(this.lastMove.getRowIndex(), this.lastMove.getColIndex());
-        }
-        
-        // copy moves done till now.
-        clone.movesHistory = new ArrayList<Move>(this.movesHistory.size());
-        clone.movesHistory.addAll(this.movesHistory);
-        clone.pp = this.pp;
-        // copy winning combination collections
-        clone.winPos = new ArrayList<Move>(this.winPos.size());
-        clone.winPos.addAll(this.winPos);
-
-        clone.variant = this.variant;
-        clone.firstMove = this.firstMove;
-        clone.extraMoveOpponent = this.extraMoveOpponent;
-        clone.lastWinner = this.lastWinner;
-        clone.winningPoints = this.winningPoints;
-        return clone;
     }
     
     @Override

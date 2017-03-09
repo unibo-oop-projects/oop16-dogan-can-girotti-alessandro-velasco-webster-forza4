@@ -47,7 +47,6 @@ public class ComputerPlayer implements Player {
 
     @Override
     public String playerName() {
-        // TODO Auto-generated method stub
         return " Computer (AI) ";
     }
 

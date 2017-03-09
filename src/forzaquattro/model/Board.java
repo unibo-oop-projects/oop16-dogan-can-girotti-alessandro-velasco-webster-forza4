@@ -91,7 +91,7 @@ public interface Board extends Cloneable {
      * make a copy of current board object.
      * @return - A new Board.
      */
-    Object clone();
+    Board clone();
 
     /**
      * 
