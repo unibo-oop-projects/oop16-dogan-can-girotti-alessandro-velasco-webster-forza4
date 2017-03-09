@@ -108,9 +108,7 @@ public interface Board extends Cloneable {
     int boardCellValue(int r, int c);
 
     /**
-     * Given row and column index reset it's content to original value.
-     * @param r - row index.
-     * @param c - column index.
+     * .
      */
-    void undomove(int r, int c);
+    void undoLastMove();
 }

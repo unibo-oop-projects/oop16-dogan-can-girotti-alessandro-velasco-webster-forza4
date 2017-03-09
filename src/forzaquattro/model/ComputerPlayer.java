@@ -72,30 +72,29 @@ public class ComputerPlayer implements Player {
      * this method will generate computer possible move
      */
     private void generateMove() {
-        int[] best = this.maximize(this.board, this.aiLevel, Integer.MIN_VALUE + 100, Integer.MAX_VALUE - 100);
+        int[] best = this.maximize(this.aiLevel, Integer.MIN_VALUE + 100, Integer.MAX_VALUE - 100);
         this.move = new Move(0, best[0]);
     }
 
-    private int[] maximize(final Board node, final int depth, final int alpha, final int beta) {
-        int score = this.score(node);
+    private int[] maximize(final int depth, final int alpha, final int beta) {
+        int score = this.score(this.board);
         int a = alpha;
         int[] max = { -1, alpha };
 
-        if (depth == 0 || finished(node)) {
+        if (depth == 0 || finished(this.board)) {
             return new int [] {-1, score };
         }
 
-        for (int column = 0; column < node.colSize(); column++) {
-            Board newBoard = (Board) node.clone();
+        for (int column = 0; column < this.board.colSize(); column++) {
             try {
-                newBoard.droppiece(column, this.piece);
-
-                int[] next = minimize(newBoard, depth - 1, a, beta);
+                this.board.droppiece(column, this.piece);
+                int[] next = minimize(depth - 1, a, beta);
                 if (max[0] == -1 || next[1] > max[1]) {
                     max[0] = column;
                     max[1] = next[1];
                     a = next[1];
                 }
+                this.board.undoLastMove();
                 if (a >= beta) {
                     return max;
                 }
@@ -107,24 +106,24 @@ public class ComputerPlayer implements Player {
         return max;
     }
 
-    private int[] minimize(final Board node, final int depth, final int alpha, final int beta) {
-        int score = this.score(node);
+    private int[] minimize(final int depth, final int alpha, final int beta) {
+        int score = this.score(this.board);
         int[] min = { -1, beta };
         int b = beta;
-        if (depth == 0 || finished(node)) {
+        if (depth == 0 || finished(this.board)) {
             return new int [] {-1, score };
         }
 
-        for (int column = 0; column < node.colSize(); column++) {
-            Board newBoard = (Board) node.clone();
+        for (int column = 0; column < this.board.colSize(); column++) {
             try {
-                newBoard.droppiece(column, this.opPiece);
-                int[] next = maximize(newBoard, depth - 1, alpha, b);
+                this.board.droppiece(column, this.opPiece);
+                int[] next = maximize(depth - 1, alpha, b);
                 if (min[0] == -1 || next[1] < min[1]) {
                     min[0] = column;
                     min[1] = next[1];
                     b = next[1];
                 }
+                this.board.undoLastMove();
                 if (alpha >= b) {
                     return min;
                 }
@@ -191,6 +190,7 @@ public class ComputerPlayer implements Player {
                 verticalpoints += score;
             }
         }
+
         // Possible situations
         //  0  1  2  3  4  5  6
         // [x][x][x][x][ ][ ][ ] 0
@@ -201,7 +201,7 @@ public class ComputerPlayer implements Player {
         // [ ][ ][ ][ ][ ][ ][ ] 5
         for (int row = 0; row < maxRow; row++) {
             for (int column = 0; column < (maxCol - mPieces); column++) {
-                int score = this.scorePosition(node, row, column, 1, 1);
+                int score = this.scorePosition(node, row, column, 0, 1);
                 if (Math.abs(score) == Integer.MAX_VALUE) {
                     return score;
                 }
@@ -215,15 +215,16 @@ public class ComputerPlayer implements Player {
         // [ ][ ][ ][x][ ][ ][ ] 3
         // [ ][ ][ ][ ][ ][ ][ ] 4
         // [ ][ ][ ][ ][ ][ ][ ] 5
-        for (int row = 0; row < maxRow; row++) {
-            for (int column = 0; column <= (maxCol - mPieces + 1); column++) {
-                int score = this.scorePosition(node, row, column, -1, 1);
+        for (int row = 0; row < (maxRow - mPieces); row++) {
+            for (int column = 0; column < (maxCol - mPieces); column++) {
+                int score = this.scorePosition(node, row, column, 1, 1);
                 if (Math.abs(score) == Integer.MAX_VALUE) {
                     return score;
                 }
                 diagonalpoints1 += score;
             }
         }
+
         // Possible situation
         //  0  1  2  3  4  5  6
         // [ ][ ][ ][x][ ][ ][ ] 0
@@ -232,13 +233,13 @@ public class ComputerPlayer implements Player {
         // [x][ ][ ][ ][ ][ ][ ] 3
         // [ ][ ][ ][ ][ ][ ][ ] 4
         // [ ][ ][ ][ ][ ][ ][ ] 5
-        for (int row = 0; row < (maxRow - mPieces); row++) {
-            for (int column = 0; column < (maxCol - mPieces); column++) {
-                int score = this.scorePosition(node, row, column, 1, 1);
+        for (int row = mPieces; row < maxRow; row++) {
+            for (int column = 0; column <= (maxCol - (mPieces + 1)); column++) {
+                int score = this.scorePosition(node, row, column, -1, 1);
                 if (Math.abs(score) == Integer.MAX_VALUE) {
                     return score;
                 }
-                diagonalpoints1 += score;
+                diagonalpoints2 += score;
             }
         }
         return horizontalpoints + verticalpoints + diagonalpoints1 + diagonalpoints2;

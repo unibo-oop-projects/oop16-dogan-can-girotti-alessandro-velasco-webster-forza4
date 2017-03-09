@@ -429,9 +429,16 @@ public class BoardImpl implements Board {
     public int boardCellValue(final int r, final int c) {
         return this.board.get(r).get(c);
     }
-    
+
     @Override
-    public void undomove(int r, int c) {
-        this.board.get(r).set(c, 0);
+    public void undoLastMove() {
+        this.board.get(this.lastMove.getRowIndex()).set(this.lastMove.getColIndex(), 0);
+        this.movesHistory.remove(this.lastMove);
+        this.lastMove = null;
+        this.pp = Utility.getOpponentPiece(this.pp);
+        if (this.movesHistory.size() > 0) {
+            int li = this.movesHistory.size() - 1;
+            this.lastMove = this.movesHistory.remove(li);
+        }
     }
 }
