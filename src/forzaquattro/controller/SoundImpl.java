@@ -18,19 +18,19 @@ public class SoundImpl implements Sound {
 
     private static final String DIR = "sounds/";
     private static final List<String> SONGNAMES = Arrays.asList("move1.wav", "move2.wav", "finish.wav");
-    private final Map<Song, String> audioNames = new HashMap<>();
     private final Map<Song, AudioClip> songs = new HashMap<>();
 
     /**
-     * Initializes variables.
+     * Initializes the songs map.
      */
     public SoundImpl() {
 
-        this.audioNames.put(Song.MOVE1, SONGNAMES.get(0));
-        this.audioNames.put(Song.MOVE2, SONGNAMES.get(1));
-        this.audioNames.put(Song.FINISH, SONGNAMES.get(2));
+        Map<Song, String> audioNames = new HashMap<>();
+        audioNames.put(Song.MOVE1, SONGNAMES.get(0));
+        audioNames.put(Song.MOVE2, SONGNAMES.get(1));
+        audioNames.put(Song.FINISH, SONGNAMES.get(2));
 
-        for (Entry<Song, String> s: this.audioNames.entrySet()) {
+        for (Entry<Song, String> s: audioNames.entrySet()) {
             URL u = this.getClass().getClassLoader().getResource(DIR + s.getValue());
             this.songs.put(s.getKey(), Applet.newAudioClip(u));
         }
@@ -38,6 +38,11 @@ public class SoundImpl implements Sound {
 
     @Override
     public void play(final Song s) {
+        stopSongs();
         this.songs.get(s).play();
+    }
+
+    private void stopSongs() {
+        this.songs.values().forEach(e -> e.stop());
     }
 }
