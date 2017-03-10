@@ -11,17 +11,6 @@ public class Game {
     private GameType type;
 
     /**
-     *  Create a new game player vs player.
-     * @param col - max board column.
-     * @param row - max board row.
-     * @param gametype - gametype.
-     * @deprecated - .
-     */
-    public Game(final int col, final int row, final GameType gametype) {
-        this.board = new BoardImpl(row, col);
-        this.type = gametype;
-    }
-    /**
      * Game Constructor for connect 4 variant.
      * @param gametype - define if Human vs Human or Human vs Computer.
      * @param gvariant - set different rule than standard base on game variant.
@@ -51,14 +40,6 @@ public class Game {
      */
     public BoardState getCurrentGameState() {
         return this.board.boardState();
-    }
-
-    /**
-     * {@inheritDoc}
-     * @deprecated - use addpiece
-     */
-    public int setMove(final int col, final PlayerPiece piece) throws MoveException {
-        return this.board.addmove(col, piece);
     }
 
     /**

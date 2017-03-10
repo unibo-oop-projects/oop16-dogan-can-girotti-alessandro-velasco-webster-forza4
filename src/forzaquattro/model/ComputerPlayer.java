@@ -50,16 +50,6 @@ public class ComputerPlayer implements Player {
         return " Computer (AI) ";
     }
 
-    @Override
-    public Move makeMove(final Game current) throws MoveException {
-        if (current == null) {
-            throw new IllegalArgumentException("currentGame " + null);
-        }
-        this.board = (Board) current.getCurrentBoard().clone();
-        generateMove();
-        return current.addpiece(this.move.getColIndex(), this.piece);
-    }
-
     private Boolean finished(final Board node) {
         if (node.boardState() != BoardState.STILL_PLAYING) {
             return true;
@@ -67,38 +57,71 @@ public class ComputerPlayer implements Player {
         return false;
     }
 
-    /**
-     * this method will generate computer possible move
-     */
-    private void generateMove() {
-        int[] best = this.maximize(this.aiLevel, Integer.MIN_VALUE + 100, Integer.MAX_VALUE - 100);
-        this.move = new Move(0, best[0]);
+    @Override
+    public Move generatemove(final Game current) {
+        //int[] best = this.maximize(0, Integer.MIN_VALUE+1, Integer.MIN_VALUE-1);
+        int bestScore = Integer.MIN_VALUE;
+        int bestColumn = 0;
+        int bestRow = 0;
+        int bestDepth = this.aiLevel;
+
+        this.board = (Board) current.getCurrentBoard().clone(); // copy board
+
+        for (int column = 0; column < this.board.colSize(); column++) {
+            try {
+                Move m = this.board.droppiece(column, this.piece);
+                int[] moveval = this.minimize(1, Integer.MIN_VALUE, Integer.MIN_VALUE);
+                if (moveval[1] >= bestScore) {
+                    bestScore = moveval[1];
+                    bestColumn = column;
+                    bestRow = m.getRowIndex();
+                    bestDepth = moveval[2];
+                    if (moveval[2] == 1 || moveval[2] < bestDepth) {
+                        break;
+                    }
+                }
+                this.board.undoLastMove();
+            } catch (MoveException e) {
+                // TODO Auto-generated catch block
+            }
+        }
+        return new Move(bestRow, bestColumn, Utility.getColorPieceEquivalentInInt(this.piece));
     }
 
     private int[] maximize(final int depth, final int alpha, final int beta) {
         int score = this.score(this.board);
         int a = alpha;
-        int[] max = { -1, alpha };
+        int[] max = { -1, alpha, this.aiLevel };
 
-        if (depth == 0 || finished(this.board)) {
-            return new int [] {-1, score };
+        if (depth == this.aiLevel || finished(this.board)) {
+            this.board.drawBoard();
+            System.out.println("this board score: " + score);
+            System.out.println("depth: " + depth);
+            System.out.println("state: " + finished(this.board));
+            return new int [] {-1, score, depth };
         }
 
         for (int column = 0; column < this.board.colSize(); column++) {
             try {
-                this.board.droppiece(column, this.piece);
-                int[] next = minimize(depth - 1, a, beta);
+                Move m = this.board.droppiece(column, this.piece);
+                int[] next = minimize(depth + 1, a, beta);
                 if (max[0] == -1 || next[1] > max[1]) {
-                    max[0] = column;
+                    System.out.println("prev depth: " + max[2]);
+                    System.out.println("depth: " + next[2]);
+                    System.out.println("prev score: " + max[1]);
+                    max[0] = m.getColIndex();
                     max[1] = next[1];
+                    max[2] = next[2];
                     a = next[1];
+                    System.out.println("PLAYER Move: " + max[0] +  " SCORE :" + next[1]);
                 }
                 this.board.undoLastMove();
-                if (a >= beta) {
+                if (a > beta) {
+                    System.out.println(column);
                     return max;
                 }
             } catch (MoveException e) {
-                e.printStackTrace();
+                // do nothing
             }
 
         }
@@ -107,16 +130,21 @@ public class ComputerPlayer implements Player {
 
     private int[] minimize(final int depth, final int alpha, final int beta) {
         int score = this.score(this.board);
-        int[] min = { -1, beta };
+        int[] min = { -1, beta, this.aiLevel };
         int b = beta;
-        if (depth == 0 || finished(this.board)) {
-            return new int [] {-1, score };
+        if (depth == this.aiLevel || finished(this.board)) {
+            this.board.drawBoard();
+            System.out.println("this board score [minimize]: " + score);
+            System.out.println("depth: " + depth);
+            System.out.println("state: " + finished(this.board));
+            return new int [] {-1, score, depth };
         }
 
         for (int column = 0; column < this.board.colSize(); column++) {
             try {
-                this.board.droppiece(column, this.opPiece);
-                int[] next = maximize(depth - 1, alpha, b);
+                Move m = this.board.droppiece(column, this.opPiece);
+                System.out.println("OPP: " + m.getRowIndex() + " " + m.getColIndex());
+                int[] next = maximize(depth + 1, alpha, b);
                 if (min[0] == -1 || next[1] < min[1]) {
                     min[0] = column;
                     min[1] = next[1];
@@ -127,7 +155,7 @@ public class ComputerPlayer implements Player {
                     return min;
                 }
             } catch (MoveException e) {
-                e.printStackTrace();
+                // do nothing
             }
         }
         return min;
@@ -242,11 +270,6 @@ public class ComputerPlayer implements Player {
             }
         }
         return horizontalpoints + verticalpoints + diagonalpoints1 + diagonalpoints2;
-    }
-    @Override
-    public Move makeMove(final int col, final Game current) throws MoveException {
-        // not implemented. this method is for human player
-        return null;
     }
 
 }
