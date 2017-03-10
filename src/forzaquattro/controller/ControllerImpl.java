@@ -6,9 +6,11 @@ import java.util.LinkedList;
 
 import forzaquattro.controller.Sound.Song;
 import forzaquattro.model.BoardState;
+import forzaquattro.model.ComputerPlayer;
 import forzaquattro.model.Game;
 import forzaquattro.model.GameType;
 import forzaquattro.model.GameVariant;
+import forzaquattro.model.Move;
 import forzaquattro.model.PlayerPiece;
 import forzaquattro.utils.MoveException;
 import forzaquattro.utils.Utility;
@@ -25,19 +27,22 @@ import forzaquattro.view.View;
 public class ControllerImpl implements Controller {
 
     private Game model;
-    private Collection<View> views = Collections.synchronizedCollection(new LinkedList<>());
-    private PlayerPiece currentPlayer = PlayerPiece.RED;    // Player1 starts the game and is always red
+    private Collection<View> views;
+    private PlayerPiece currentPlayer;
     private Difficult currentDifficult;
     private GameType currentGameType;
     private GameVariant currentGameVariant;
     private StatsManager sm;
     private MenuManager mm;
     private final Sound sound;
+    private ComputerPlayer computerPlayer;
 
     /**
      * The constructor of the Controller.
      */
     public ControllerImpl() {
+        this.views = Collections.synchronizedCollection(new LinkedList<>());
+        this.currentPlayer = PlayerPiece.RED; // Player1 starts the game and is always red
         this.sm = new StatsManager();
         this.sound = new SoundImpl();
     }
@@ -50,6 +55,10 @@ public class ControllerImpl implements Controller {
 
         this.model = new Game(gt, gv);
         this.views.forEach(v -> v.drawTable(this.model.boardColumnSize(), this.model.boardRowSize()));
+
+        if (gt.equals(GameType.PvsC)) {
+            this.computerPlayer = new ComputerPlayer(PlayerPiece.YELLOW, d.equals(Difficult.EASY) ? 1 : d.equals(Difficult.MEDIUM) ? 2 : 3);
+        }
     }
 
     @Override
@@ -96,6 +105,10 @@ public class ControllerImpl implements Controller {
                 }
                 this.currentPlayer = PlayerPiece.RED; // reset first player to RED
                 this.sm.writeStats(this.sm.getStats());
+            }
+            if (this.currentGameType.equals(GameType.PvsC) && this.currentPlayer.equals(PlayerPiece.YELLOW)) {  // tocca al computerplayer
+                Move m = this.computerPlayer.generatemove(this.model);
+                this.newMove(m.getColIndex());
             }
 
         } catch (MoveException me) {
