@@ -3,6 +3,8 @@ package forzaquattro.controller;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
+
+import forzaquattro.controller.Sound.Song;
 import forzaquattro.model.BoardState;
 import forzaquattro.model.Game;
 import forzaquattro.model.GameType;
@@ -30,12 +32,14 @@ public class ControllerImpl implements Controller {
     private GameVariant currentGameVariant;
     private StatsManager sm;
     private MenuManager mm;
+    private final Sound sound;
 
     /**
      * The constructor of the Controller.
      */
     public ControllerImpl() {
         this.sm = new StatsManager();
+        this.sound = new SoundImpl();
     }
 
     @Override
@@ -71,10 +75,12 @@ public class ControllerImpl implements Controller {
 
             this.views.forEach(e -> e.drawMove(col, row));
             this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
+            this.sound.play(this.currentPlayer.equals(PlayerPiece.RED) ? Song.MOVE1 : Song.MOVE2);
 
             if (!this.getMatchResult().equals(BoardState.STILL_PLAYING)) { // match is over
                 BoardState b = this.getMatchResult();
                 System.out.println("Game finished. Result: " + b); // log
+                this.sound.play(Song.FINISH);
                 switch (b) {
                     case REDWON:
                             this.sm.getStats().addWon(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
