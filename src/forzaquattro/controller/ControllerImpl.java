@@ -57,7 +57,7 @@ public class ControllerImpl implements Controller {
         this.views.forEach(v -> v.drawTable(this.model.boardColumnSize(), this.model.boardRowSize()));
 
         if (gt.equals(GameType.PvsC)) {
-            this.computerPlayer = new ComputerPlayer(PlayerPiece.YELLOW, d.equals(Difficult.EASY) ? 1 : d.equals(Difficult.MEDIUM) ? 2 : 3);
+            this.computerPlayer = new ComputerPlayer(PlayerPiece.YELLOW, d.equals(Difficult.EASY) ? 4 : d.equals(Difficult.MEDIUM) ? 5 : 6);
         }
     }
 
@@ -107,8 +107,15 @@ public class ControllerImpl implements Controller {
                 this.sm.writeStats(this.sm.getStats());
             }
             if (this.currentGameType.equals(GameType.PvsC) && this.currentPlayer.equals(PlayerPiece.YELLOW)) {  // tocca al computerplayer
-                Move m = this.computerPlayer.generatemove(this.model);
-                this.newMove(m.getColIndex());
+
+                Thread t = new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Move m = ControllerImpl.this.computerPlayer.generatemove(ControllerImpl.this.model);
+                        ControllerImpl.this.newMove(m.getColIndex());
+                    }
+                });
+                t.start();
             }
 
         } catch (MoveException me) {
