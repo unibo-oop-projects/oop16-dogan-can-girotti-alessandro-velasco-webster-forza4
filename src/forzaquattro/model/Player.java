@@ -3,8 +3,6 @@
  */
 package forzaquattro.model;
 
-import forzaquattro.utils.MoveException;
-
 /**
  *
  */
@@ -23,11 +21,11 @@ public interface Player {
      * @return player name.
      */
     String playerName();
-    
+
     /**
-     * Not implmented for human player.
-     * @param current
+     * Not implemented for human player.
+     * @param current - current game state.
      * @return - best possible move.
      */
-    Move generatemove(final Game current);
+    Move generatemove(Game current);
 }

@@ -1,5 +1,4 @@
 package forzaquattro.model;
-import forzaquattro.utils.MoveException;
 
 /**
  * this Model is the implementation on Player Interface and
