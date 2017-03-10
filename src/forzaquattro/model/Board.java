@@ -6,15 +6,6 @@ import forzaquattro.utils.MoveException;;
  */
 public interface Board extends Cloneable {
 
-    /**
-     * Place player piece to given column.
-     * @param col - column where to draw player piece [0 ; colSize() - 1]assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.
-     * @param piece - player piece to draw.
-     * @return - true if operation succeed otherwise false when the row is full.
-     * @throws MoveException - .
-     * @deprecated - keep to avoid compilation error (use droppiece).
-     */
-    int addmove(int col, PlayerPiece piece) throws MoveException;
     /** 
      * Place player piece to given column.
      * @param col - column where to draw player piece [0 ; colSize() - 1]assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.

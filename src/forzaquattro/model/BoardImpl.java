@@ -16,10 +16,8 @@ public class BoardImpl implements Board {
     private List<List<Integer>> board;
     private int maxRow;
     private int maxCol;
-    private Move lastMove;
 
     private List<Move> movesHistory;
-    private PlayerPiece pp;
     private List<Move> winPos;
 
     private GameVariant variant;
@@ -35,21 +33,6 @@ public class BoardImpl implements Board {
     public BoardImpl(final GameVariant game) {
         this.variant = game;
         this.setBoardSize();
-    }
-
-    /**
-     * BoardImpl constructor.
-     * @param row - board max row(height).
-     * @param col - board max column(width).
-     * @deprecated - to be removed.
-     */
-    public BoardImpl(final int row, final int col) {
-        this.maxRow = row;
-        this.maxCol = col;
-        this.movesHistory = new ArrayList<Move>();
-        this.lastMove = null;
-        this.winPos = new ArrayList<Move>(4);
-        createBoard();
     }
 
     /**
@@ -87,34 +70,7 @@ public class BoardImpl implements Board {
             this.board.add(subList);
         }
         this.movesHistory = new ArrayList<Move>();
-        this.lastMove = null;
-        this.winPos = new ArrayList<Move>(this.winningPoints);
-        this.pp = null;
-    }
-
-    @Override
-    public int addmove(final int col, final PlayerPiece piece) throws MoveException {
-        if (pp == piece) {
-            throw new MoveException("Un giocatore non puo' giocare 2 volte di seguito!");
-        }
-        if (col < 0 || col >= this.maxCol) {
-            throw new MoveException("Colonna non valida! Impostare colonna con valore tra 0 e " + (this.maxCol - 1));
-        }
-
-        for (int i = 0; i < this.maxRow; i++) {
-            List<Integer> subList = this.board.get(i);
-            if (subList.get(col) == 0) {
-                subList.set(col, Utility.getColorPieceEquivalentInInt(piece));
-                //this.lastMove = col;
-                pp = piece;
-                // save first move if variant is viviani.
-                if (this.firstMove == null && this.variant == GameVariant.Viviani) {
-                    this.firstMove = piece;
-                }
-                return i;
-            }
-        }
-        throw new MoveException("Colonna piena!");
+        this.winPos = new ArrayList<Move>();
     }
 
     @Override
@@ -181,7 +137,10 @@ public class BoardImpl implements Board {
 
     @Override
     public Move getLastMove() {
-        return this.lastMove;
+        if (this.movesHistory.size() > 0) {
+            return this.movesHistory.get(0);
+        }
+        return null;
     }
 
     @Override
@@ -206,6 +165,7 @@ public class BoardImpl implements Board {
         BoardState state = BoardState.STILL_PLAYING;
         int j = (this.maxCol - col);
         int c = col;
+        int v = this.boardCellValue(row, col);
         int count;
         // from left to right;
         if (j >= this.winningPoints) {
@@ -215,7 +175,7 @@ public class BoardImpl implements Board {
             if (Math.abs(count) == this.winningPoints) {
                 // save winning positions.
                 for (int ii = 0; ii < this.winningPoints; ii++) {
-                    this.winPos.add(new Move(row, c));
+                    this.winPos.add(new Move(row, c, v));
                     c++;
                 }
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
@@ -236,6 +196,7 @@ public class BoardImpl implements Board {
         int j = (this.maxRow - row);
         int count;
         int r = row;
+        int v = this.boardCellValue(row, col);
         if (j >= this.winningPoints) {
             count = IntStream.range(row, row + this.winningPoints)
                            .map(i -> this.board.get(i).get(col))
@@ -243,7 +204,7 @@ public class BoardImpl implements Board {
             if (Math.abs(count) == this.winningPoints) {
                 // save winning positions.
                 for (int ii = 0; ii < this.winningPoints; ii++) {
-                    this.winPos.add(new Move(r, col));
+                    this.winPos.add(new Move(r, col, v));
                     r++;
                 }
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
@@ -264,11 +225,12 @@ public class BoardImpl implements Board {
         int count = 0;
         int r = (this.maxRow - row);
         int c = (this.maxCol - col);
+        int v = this.boardCellValue(row, col);
         // diagonal forward
         if (r >= this.winningPoints && c >= this.winningPoints) {
             c = col;
             for (r = row; r < this.winningPoints; r++) {
-                this.winPos.add(new Move(r, c));
+                this.winPos.add(new Move(r, c, v));
                 count += this.board.get(r).get(c);
                 c++;
             }
@@ -280,7 +242,7 @@ public class BoardImpl implements Board {
                     state = this.vivianiCheck(state);
                 }
             } else {
-                this.winPos = new ArrayList<Move>(this.winningPoints);
+                this.winPos.clear();
             }
         }
         
@@ -288,7 +250,7 @@ public class BoardImpl implements Board {
             c = col;
             count = 0;
             for (r = row; r < this.winningPoints; r++) {
-                this.winPos.add(new Move(r, c));
+                this.winPos.add(new Move(r, c, v));
                 count += this.board.get(r).get(c);
                 c--;
             }
@@ -299,7 +261,7 @@ public class BoardImpl implements Board {
                     state = this.vivianiCheck(state);
                 }
             } else {
-                this.winPos = new ArrayList<Move>(this.winningPoints);
+                this.winPos.clear();
             }
         }
         return state;
@@ -329,28 +291,29 @@ public class BoardImpl implements Board {
     public void drawBoard() {
         String p;
         Boolean pr = false;
-        System.out.println("-------------");
+        for (int k = 0; k < this.maxCol; k++) {
+            System.out.print("[" + k + "]");
+        }
+        System.out.println();
         for (int i = this.maxRow - 1; i >= 0; i--) {
-            System.out.print("|");
             for (int j = 0; j < this.maxCol; j++) {
                 p = Utility.intPlayerPieceToString(this.board.get(i).get(j));
                 if (this.winPos.size() > 0) {
                     for (int k = 0, l = this.winPos.size(); k < l; k++) {
                         Move pos = this.winPos.get(k);
                         if (pos.getColIndex() == j && pos.getRowIndex() == i) {
-                            System.out.print("W");
+                            System.out.print("[W]");
                             pr = true;
                         }
                     }
                 }
                 if (!pr) {
-                    System.out.print(p);
+                    System.out.print("[" + p + "]");
                 }
                 pr = false;
             }
-            System.out.println("|");
+            System.out.println("[" + i + "]");
         }
-        System.out.println("-------------");
     }
 
     @Override
@@ -360,7 +323,7 @@ public class BoardImpl implements Board {
 
     @Override
     public Move droppiece(int col, PlayerPiece piece) throws MoveException {
-        if (pp == piece) {
+        if (this.lastPiece() == piece) {
             throw new MoveException("Un giocatore non puo' giocare 2 volte di seguito!");
         }
         if (col < 0 || col >= this.maxCol) {
@@ -370,15 +333,16 @@ public class BoardImpl implements Board {
         for (int i = 0; i < this.maxRow; i++) {
             List<Integer> subList = this.board.get(i);
             if (subList.get(col) == 0) {
-                subList.set(col, Utility.getColorPieceEquivalentInInt(piece));
-                pp = piece;
+                int p = Utility.getColorPieceEquivalentInInt(piece);
+                Move m = new Move(i, col, p);
+                subList.set(col, p);
                 // save first move if variant is viviani.
                 if (this.firstMove == null && this.variant == GameVariant.Viviani) {
                     this.firstMove = piece;
                 }
-                this.lastMove = new Move(i, col);
-                this.movesHistory.add(this.lastMove);
-                return new Move(i, col);
+                
+                this.movesHistory.add(0, m);
+                return m;
             }
         }
         throw new MoveException("Colonna piena!");
@@ -386,37 +350,22 @@ public class BoardImpl implements Board {
 
     @Override
     public Board clone() {
-        final BoardImpl clone;
-        try {
-            clone = (BoardImpl) super.clone();
-            // copy of current board array
-            clone.board = new ArrayList<List<Integer>>(this.maxRow);
-            clone.board.addAll(this.board);
-
-            clone.maxRow = this.maxRow;
-            clone.maxCol = this.maxCol;
-            if (this.lastMove != null) {
-                clone.lastMove = new Move(this.lastMove.getRowIndex(), this.lastMove.getColIndex());
+        BoardImpl clone = new BoardImpl(this.variant);
+        
+        clone.firstMove = this.firstMove;
+        // copy board
+        for (int i = 0; i < clone.maxRow; i++) {
+            for (int j = 0; j < clone.maxCol; j++) {
+                clone.board.get(i).set(j, this.boardCellValue(i, j));
             }
-            
-            // copy moves done till now.
-            clone.movesHistory = new ArrayList<Move>(this.movesHistory.size());
-            clone.movesHistory.addAll(this.movesHistory);
-            clone.pp = this.pp;
-            // copy winning combination collections
-            clone.winPos = new ArrayList<Move>(this.winPos.size());
-            clone.winPos.addAll(this.winPos);
-
-            clone.variant = this.variant;
-            clone.firstMove = this.firstMove;
-            clone.extraMoveOpponent = this.extraMoveOpponent;
-            clone.lastWinner = this.lastWinner;
-            clone.winningPoints = this.winningPoints;
-            return clone;
         }
-        catch (CloneNotSupportedException ex) {
-            throw new RuntimeException("superclass messed up");
-        }
+        this.movesHistory.stream().forEach(o -> 
+                clone.movesHistory.add(new Move(o.getRowIndex(), o.getColIndex(), o.getValue())));
+        this.winPos.stream().forEach(o -> 
+                clone.winPos.add(new Move(o.getRowIndex(), o.getColIndex(), o.getValue())));
+        clone.extraMoveOpponent = this.extraMoveOpponent;
+       
+        return clone;
     }
     
     @Override
@@ -431,13 +380,17 @@ public class BoardImpl implements Board {
 
     @Override
     public void undoLastMove() {
-        this.board.get(this.lastMove.getRowIndex()).set(this.lastMove.getColIndex(), 0);
-        this.movesHistory.remove(this.lastMove);
-        this.lastMove = null;
-        this.pp = Utility.getOpponentPiece(this.pp);
-        if (this.movesHistory.size() > 0) {
-            int li = this.movesHistory.size() - 1;
-            this.lastMove = this.movesHistory.remove(li);
+        Move m = this.getLastMove();
+        if (m != null) {
+            this.board.get(m.getRowIndex()).set(m.getColIndex(), 0);
+            this.movesHistory.remove(0);
         }
+    }
+    
+    private PlayerPiece lastPiece() {
+        if (this.movesHistory.size() > 0) {
+            return Utility.convertCountToPlayerPiece(this.movesHistory.get(0).getValue());
+        }
+        return null;
     }
 }

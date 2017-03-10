@@ -21,15 +21,6 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public Move makeMove(final int col, final Game currentGame) throws MoveException {
-        // TODO Auto-generated method stub
-        if (currentGame == null) {
-            throw new IllegalArgumentException("currentGame " + null);
-        }
-        return currentGame.addpiece(col, this.piece);
-    }
-
-    @Override
     public PlayerType getType() {
         // TODO Auto-generated method stub
         return PlayerType.HUMAN;
@@ -56,8 +47,8 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public Move makeMove(final Game current) throws MoveException {
-        // not implemented. this method is used by ComputerPlayer.
+    public Move generatemove(final Game current) {
+        // TODO Auto-generated method stub
         return null;
     }
 

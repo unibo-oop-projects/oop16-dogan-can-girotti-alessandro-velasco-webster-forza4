@@ -327,7 +327,7 @@ public class Test {
         Board b = new BoardImpl(GameVariant.Viviani);
         Board bcopy = (Board) b.clone();
         Board bcopy1;
-        Move m = new Move(0, 0);
+        Move m = new Move(0, 0, 1);
         assertEquals(null, b.getLastMove());
         try {
             bcopy.droppiece(0, PlayerPiece.RED);
