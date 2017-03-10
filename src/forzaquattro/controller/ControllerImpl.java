@@ -2,7 +2,9 @@ package forzaquattro.controller;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.Map;
 
 import forzaquattro.controller.Sound.Song;
 import forzaquattro.model.BoardState;
@@ -26,6 +28,7 @@ import forzaquattro.view.View;
  */
 public class ControllerImpl implements Controller {
 
+    private final Map<Difficult, Integer> difficultMap;
     private Game model;
     private Collection<View> views;
     private PlayerPiece currentPlayer;
@@ -45,6 +48,12 @@ public class ControllerImpl implements Controller {
         this.currentPlayer = PlayerPiece.RED; // Player1 starts the game and is always red
         this.sm = new StatsManager();
         this.sound = new SoundImpl();
+        this.difficultMap = new HashMap<>();
+        this.difficultMap.put(Difficult.EASY, 4);
+        //CHECKSTYLE:OFF: checkstyle:magicnumber
+        this.difficultMap.put(Difficult.MEDIUM, 5);
+        this.difficultMap.put(Difficult.HARD, 6);
+        
     }
 
     @Override
@@ -57,7 +66,7 @@ public class ControllerImpl implements Controller {
         this.views.forEach(v -> v.drawTable(this.model.boardColumnSize(), this.model.boardRowSize()));
 
         if (gt.equals(GameType.PvsC)) {
-            this.computerPlayer = new ComputerPlayer(PlayerPiece.YELLOW, d.equals(Difficult.EASY) ? 4 : d.equals(Difficult.MEDIUM) ? 5 : 6);
+            this.computerPlayer = new ComputerPlayer(PlayerPiece.YELLOW, this.difficultMap.get(d));
         }
     }
 
