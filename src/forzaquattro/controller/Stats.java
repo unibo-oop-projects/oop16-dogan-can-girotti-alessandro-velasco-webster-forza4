@@ -168,7 +168,7 @@ public class Stats implements Serializable {
         if (this.getWons(v, gt, d) == 0) {
             return 0;
         }
-        return this.getWons(v, gt, d) * 100 / this.getTotalMatches(v, gt, d);
+        return this.getWons(v, gt, d) * 100.0 / this.getTotalMatches(v, gt, d);
     }
     @Override
     public String toString() {
