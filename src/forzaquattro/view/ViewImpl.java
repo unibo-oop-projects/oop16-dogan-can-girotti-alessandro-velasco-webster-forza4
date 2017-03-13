@@ -22,7 +22,6 @@ import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
 import forzaquattro.controller.Controller;
-import forzaquattro.model.Move;
 import forzaquattro.utils.Pair;
 
 /**

@@ -58,9 +58,12 @@ public interface View {
      * Method used to tell the View that is the computer turn.
      */
     void computerTurn();
-    
+
     /**
      * Method used to show the winning sequence.
+     * 
+     * @param winningSequence
+     *                         a List with the coordinates of the winning sequence
      */
     void showWinningPieces(List<Pair<Integer, Integer>> winningSequence);
 }
