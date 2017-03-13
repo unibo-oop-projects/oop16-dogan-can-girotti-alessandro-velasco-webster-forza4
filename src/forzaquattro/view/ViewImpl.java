@@ -81,7 +81,7 @@ public class ViewImpl implements View {
         } catch (NullPointerException e) {
             e.getMessage();
         }
-        GridLayout grid = new GridLayout(row + 1, col);
+        GridLayout grid = new GridLayout(row, col);
         final JPanel panel = new JPanel();
         panel.setLayout(grid);
 
@@ -139,15 +139,13 @@ public class ViewImpl implements View {
                 slots[r][c].setBorder(new LineBorder(Color.black));
                 slots[r][c].setOpaque(true);
                 slots[r][c].setBackground(Color.WHITE);
-                int choosenCol = c;
-                //int choosenRow = r;
-                slots[r][c].addMouseListener(new MouseAdapter() {
+                final int choosenCol = c; //the choosenColumn
+                slots[r][c].addMouseListener(new MouseAdapter() { // JLabel mouse listener
                     public void mouseClicked(final MouseEvent e) {
-                        System.out.print("colonna: " + choosenCol);
+                        System.out.print("\n Colonna scelta: " + choosenCol);
                         controller.newMove(choosenCol); // communicate the newMove to the controller
                         }
                 });
-
                 panel.add(slots[r][c]);
             }
         }
