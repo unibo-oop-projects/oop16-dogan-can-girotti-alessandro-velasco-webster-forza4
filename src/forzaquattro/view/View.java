@@ -1,5 +1,8 @@
 package forzaquattro.view;
 
+import java.util.List;
+
+import forzaquattro.utils.Pair;
 
 /**
  * 
@@ -55,4 +58,9 @@ public interface View {
      * Method used to tell the View that is the computer turn.
      */
     void computerTurn();
+    
+    /**
+     * Method used to show the winning sequence.
+     */
+    void showWinningPieces(List<Pair<Integer, Integer>> winningSequence);
 }

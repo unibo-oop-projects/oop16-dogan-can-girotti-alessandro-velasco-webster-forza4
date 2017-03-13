@@ -8,6 +8,7 @@ import java.awt.Toolkit;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.net.URL;
+import java.util.List;
 
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
@@ -21,6 +22,8 @@ import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
 import forzaquattro.controller.Controller;
+import forzaquattro.model.Move;
+import forzaquattro.utils.Pair;
 
 /**
  * Implements the View interface.
@@ -267,5 +270,14 @@ public class ViewImpl implements View {
     @Override
     public void computerTurn() {
         this.playerTurn = false;
+    }
+
+    @Override
+    public void showWinningPieces(final List<Pair<Integer, Integer>> winningSequence) {
+            for (Pair<Integer, Integer> p: winningSequence) {
+                int row = p.getX();
+                int col = p.getY();
+                slots[row][col].setIcon(winner);
+        }
     }
 }
