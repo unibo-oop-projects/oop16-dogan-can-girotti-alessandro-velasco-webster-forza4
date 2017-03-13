@@ -1,5 +1,7 @@
 package forzaquattro.model;
 
+import java.util.List;
+
 import forzaquattro.utils.MoveException;
 
 /**
@@ -63,5 +65,12 @@ public class Game {
      */
     public int boardColumnSize() {
         return this.board.colSize();
+    }
+
+    /**
+     * @return - List of winning moves.
+     */
+    public List<Move> winningPiecesPositions() {
+        return this.board.winningPositions();
     }
 }

@@ -47,7 +47,12 @@ public interface View {
     void setMenu(MenuManager menu);
 
     /**
-     * Method called by the controller when the user choose an already full column.
+     * Method called by the controller when the user choose a not available column.
      */
     void showWrongMoveMessage();
+
+    /**
+     * Method used to tell the View that is the computer turn.
+     */
+    void computerTurn();
 }

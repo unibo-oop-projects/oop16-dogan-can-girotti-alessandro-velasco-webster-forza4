@@ -5,10 +5,12 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.net.URL;
+
 import javax.swing.BoxLayout;
-import javax.swing.JButton;
+import javax.swing.ImageIcon;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -45,6 +47,7 @@ public class ViewImpl implements View {
     private int nOfTotMove; //number of totMove 
     private int lastRedMove = 0; //last redMove
     private int lastYellowMove = 0; // last yellowMove
+    private boolean playerTurn = true;
 
     private MenuManager menu;
     private JFrame frame;
@@ -54,6 +57,14 @@ public class ViewImpl implements View {
     private JTextField totMoveDoneField;
     private JTextField redMoveDoneField;
     private JTextField yellowMoveDoneField;
+
+    //The image URL and declarations
+    private final URL winnerURL = ViewImpl.class.getResource("/images/winner.png");
+    private final URL redURL = ViewImpl.class.getResource("/images/red.png");
+    private final URL yellowURL = ViewImpl.class.getResource("/images/yellow.png");
+    private final ImageIcon winner = new ImageIcon(winnerURL);
+    private final ImageIcon red = new ImageIcon(redURL);
+    private final ImageIcon yellow = new ImageIcon(yellowURL);
 
     /**
      * This is only to get the controller reference.
@@ -78,7 +89,7 @@ public class ViewImpl implements View {
         } catch (NullPointerException e) {
             e.getMessage();
         }
-        GridLayout grid = new GridLayout(row + 1, col);
+        GridLayout grid = new GridLayout(row, col);
         final JPanel panel = new JPanel();
         panel.setLayout(grid);
 
@@ -112,7 +123,7 @@ public class ViewImpl implements View {
         statPanel.add(numberOfMovePanel);
 
         slots = new JLabel[row][col];
-        final JButton[] buttons = new JButton[col];
+        /*final JButton[] buttons = new JButton[col];
         // cycle used to create the buttons
         for (int i = 0; i < col; i++) {
             buttons[i] = new JButton("" + (i + 1));
@@ -127,7 +138,7 @@ public class ViewImpl implements View {
             });
 
             panel.add(buttons[i]);
-        }
+        }*/
         // cycle used to fill the grid with JLabel
         for (int r = row - 1; r >= 0; r--) {
             for (int c = 0; c < col; c++) {
@@ -136,6 +147,15 @@ public class ViewImpl implements View {
                 slots[r][c].setBorder(new LineBorder(Color.black));
                 slots[r][c].setOpaque(true);
                 slots[r][c].setBackground(Color.WHITE);
+                final int choosenCol = c; //the choosenColumn
+                slots[r][c].addMouseListener(new MouseAdapter() { // JLabel mouse listener
+                    public void mouseClicked(final MouseEvent e) {
+                        if (playerTurn) {
+                            System.out.print("\n Colonna scelta: " + choosenCol);
+                            controller.newMove(choosenCol); // communicate the newMove to the controller
+                        }
+                    }
+                });
                 panel.add(slots[r][c]);
             }
         }
@@ -151,19 +171,21 @@ public class ViewImpl implements View {
     @Override
     public void drawMove(final int col, final int row) {
         if (this.currentPlayer == Player.PLAYER1) {
-            slots[row][col].setBackground(Color.RED); // change the background color of the selected label
+            slots[row][col].setIcon(red);
             updateTextField(col);
             this.possibleWinner = this.currentPlayer;
             changeCurrentPlayer();
             this.whosNextField.setText("" + this.currentPlayer);
             this.whosNextField.setBackground(Color.YELLOW);
+            this.playerTurn = true; //TODO
         } else {
-            slots[row][col].setBackground(Color.YELLOW); // change the background color of the selected label
+            slots[row][col].setIcon(yellow);
             updateTextField(col);
             this.possibleWinner = this.currentPlayer;
             changeCurrentPlayer();
             this.whosNextField.setText("" + this.currentPlayer);
             this.whosNextField.setBackground(Color.RED);
+            this.playerTurn = true; //TODO
         }
     }
 
@@ -240,5 +262,10 @@ public class ViewImpl implements View {
         } else {
             this.whosNextField.setBackground(Color.YELLOW);
         }
+    }
+
+    @Override
+    public void computerTurn() {
+        this.playerTurn = false;
     }
 }
