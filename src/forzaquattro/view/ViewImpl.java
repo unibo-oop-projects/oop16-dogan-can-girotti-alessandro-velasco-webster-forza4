@@ -47,6 +47,7 @@ public class ViewImpl implements View {
     private int nOfTotMove; //number of totMove 
     private int lastRedMove = 0; //last redMove
     private int lastYellowMove = 0; // last yellowMove
+    private boolean playerTurn = true;
 
     private MenuManager menu;
     private JFrame frame;
@@ -149,9 +150,11 @@ public class ViewImpl implements View {
                 final int choosenCol = c; //the choosenColumn
                 slots[r][c].addMouseListener(new MouseAdapter() { // JLabel mouse listener
                     public void mouseClicked(final MouseEvent e) {
-                        System.out.print("\n Colonna scelta: " + choosenCol);
-                        controller.newMove(choosenCol); // communicate the newMove to the controller
+                        if (playerTurn) {
+                            System.out.print("\n Colonna scelta: " + choosenCol);
+                            controller.newMove(choosenCol); // communicate the newMove to the controller
                         }
+                    }
                 });
                 panel.add(slots[r][c]);
             }
@@ -168,21 +171,21 @@ public class ViewImpl implements View {
     @Override
     public void drawMove(final int col, final int row) {
         if (this.currentPlayer == Player.PLAYER1) {
-            //slots[row][col].setBackground(Color.RED); // change the background color of the selected label
             slots[row][col].setIcon(red);
             updateTextField(col);
             this.possibleWinner = this.currentPlayer;
             changeCurrentPlayer();
             this.whosNextField.setText("" + this.currentPlayer);
             this.whosNextField.setBackground(Color.YELLOW);
+            this.playerTurn = true; //TODO
         } else {
-            //slots[row][col].setBackground(Color.YELLOW); // change the background color of the selected label
             slots[row][col].setIcon(yellow);
             updateTextField(col);
             this.possibleWinner = this.currentPlayer;
             changeCurrentPlayer();
             this.whosNextField.setText("" + this.currentPlayer);
             this.whosNextField.setBackground(Color.RED);
+            this.playerTurn = true; //TODO
         }
     }
 
@@ -259,5 +262,10 @@ public class ViewImpl implements View {
         } else {
             this.whosNextField.setBackground(Color.YELLOW);
         }
+    }
+
+    @Override
+    public void computerTurn() {
+        this.playerTurn = false;
     }
 }
