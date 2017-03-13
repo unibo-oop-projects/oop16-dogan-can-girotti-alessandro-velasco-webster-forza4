@@ -5,13 +5,12 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.net.URL;
 
 import javax.swing.BoxLayout;
-import javax.swing.JButton;
+import javax.swing.ImageIcon;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -57,6 +56,14 @@ public class ViewImpl implements View {
     private JTextField totMoveDoneField;
     private JTextField redMoveDoneField;
     private JTextField yellowMoveDoneField;
+
+    //The image URL and declarations
+    private final URL winnerURL = ViewImpl.class.getResource("/images/winner.png");
+    private final URL redURL = ViewImpl.class.getResource("/images/red.png");
+    private final URL yellowURL = ViewImpl.class.getResource("/images/yellow.png");
+    private final ImageIcon winner = new ImageIcon(winnerURL);
+    private final ImageIcon red = new ImageIcon(redURL);
+    private final ImageIcon yellow = new ImageIcon(yellowURL);
 
     /**
      * This is only to get the controller reference.
@@ -161,14 +168,16 @@ public class ViewImpl implements View {
     @Override
     public void drawMove(final int col, final int row) {
         if (this.currentPlayer == Player.PLAYER1) {
-            slots[row][col].setBackground(Color.RED); // change the background color of the selected label
+            //slots[row][col].setBackground(Color.RED); // change the background color of the selected label
+            slots[row][col].setIcon(red);
             updateTextField(col);
             this.possibleWinner = this.currentPlayer;
             changeCurrentPlayer();
             this.whosNextField.setText("" + this.currentPlayer);
             this.whosNextField.setBackground(Color.YELLOW);
         } else {
-            slots[row][col].setBackground(Color.YELLOW); // change the background color of the selected label
+            //slots[row][col].setBackground(Color.YELLOW); // change the background color of the selected label
+            slots[row][col].setIcon(yellow);
             updateTextField(col);
             this.possibleWinner = this.currentPlayer;
             changeCurrentPlayer();
