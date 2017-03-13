@@ -116,7 +116,7 @@ public class ControllerImpl implements Controller {
                 this.sm.writeStats(this.sm.getStats());
             }
             if (this.currentGameType.equals(GameType.PvsC) && this.currentPlayer.equals(PlayerPiece.YELLOW)) {  // tocca al computerplayer
-
+                this.views.forEach(e -> e.computerTurn());
                 Thread t = new Thread(new Runnable() {
                     @Override
                     public void run() {
