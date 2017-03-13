@@ -7,6 +7,9 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JDialog;
@@ -112,7 +115,7 @@ public class ViewImpl implements View {
         statPanel.add(numberOfMovePanel);
 
         slots = new JLabel[row][col];
-        final JButton[] buttons = new JButton[col];
+        /*final JButton[] buttons = new JButton[col];
         // cycle used to create the buttons
         for (int i = 0; i < col; i++) {
             buttons[i] = new JButton("" + (i + 1));
@@ -127,7 +130,7 @@ public class ViewImpl implements View {
             });
 
             panel.add(buttons[i]);
-        }
+        }*/
         // cycle used to fill the grid with JLabel
         for (int r = row - 1; r >= 0; r--) {
             for (int c = 0; c < col; c++) {
@@ -136,6 +139,15 @@ public class ViewImpl implements View {
                 slots[r][c].setBorder(new LineBorder(Color.black));
                 slots[r][c].setOpaque(true);
                 slots[r][c].setBackground(Color.WHITE);
+                int choosenCol = c;
+                //int choosenRow = r;
+                slots[r][c].addMouseListener(new MouseAdapter() {
+                    public void mouseClicked(final MouseEvent e) {
+                        System.out.print("colonna: " + choosenCol);
+                        controller.newMove(choosenCol); // communicate the newMove to the controller
+                        }
+                });
+
                 panel.add(slots[r][c]);
             }
         }
