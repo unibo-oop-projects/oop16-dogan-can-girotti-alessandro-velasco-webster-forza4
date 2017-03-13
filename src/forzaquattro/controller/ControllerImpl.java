@@ -1,9 +1,11 @@
 package forzaquattro.controller;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 
 import forzaquattro.controller.Sound.Song;
@@ -15,6 +17,7 @@ import forzaquattro.model.GameVariant;
 import forzaquattro.model.Move;
 import forzaquattro.model.PlayerPiece;
 import forzaquattro.utils.MoveException;
+import forzaquattro.utils.Pair;
 import forzaquattro.utils.Utility;
 import forzaquattro.view.MenuManager;
 import forzaquattro.view.View;
@@ -102,10 +105,12 @@ public class ControllerImpl implements Controller {
                 switch (b) {
                     case REDWON:
                             this.sm.getStats().addWon(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
+                            this.showWinPositions();
                             this.views.forEach(e -> e.matchFinished(false));
                             break;
                     case YELLOWWON:
                             this.sm.getStats().addLost(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
+                            this.showWinPositions();
                             this.views.forEach(e -> e.matchFinished(false));
                             break;
                     default:
@@ -130,6 +135,14 @@ public class ControllerImpl implements Controller {
         } catch (MoveException me) {
             this.views.forEach(e -> e.showWrongMoveMessage());
         }
+    }
+
+    private void showWinPositions() {
+        List<Pair<Integer, Integer>> tmp = new ArrayList<>();
+        for(Move m: this.model.winningPiecesPositions()) {
+            tmp.add(new Pair<>(m.getRowIndex(), m.getColIndex()));
+        }
+        this.views.forEach(e -> e.showWinningPieces(tmp));
     }
 
     @Override
