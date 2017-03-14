@@ -16,14 +16,15 @@ public interface Board extends Cloneable {
     Move droppiece(int col, PlayerPiece piece) throws MoveException;
 
     /**
-     * 
+     * if checkOnlyThis is not 0 check only if boardCellValue is equal.
+     * @param checkOnlyThis - board[row][column] value.
      * @return - <code>STILL_PLAYING</code> if the current board is still playable.
      *           <code>REDWON</code> if the player playing with red piece won the game.
      *           <code>YELLOWWON</code> if the player playing with yellow piece won the game.
      *           <code>DRAW</code> if the current board is full and has no winner or
      *           given the current state, all remaining moves will only lead to draw.
      */
-    BoardState boardState();
+    BoardState boardState(int checkOnlyThis);
     /**
      * 
      * @return - max column (width) of the gameboard.

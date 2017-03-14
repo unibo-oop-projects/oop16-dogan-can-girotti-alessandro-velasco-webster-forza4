@@ -1,10 +1,20 @@
-package forzaquattro.model;
+package forzaquattro.test;
 
 //CHECKSTYLE:OFF
 import static org.junit.Assert.*;
+
+import forzaquattro.model.BoardState;
+import forzaquattro.model.ComputerPlayer;
+import forzaquattro.model.Game;
+import forzaquattro.model.GameType;
+import forzaquattro.model.GameVariant;
+import forzaquattro.model.HumanPlayer;
+import forzaquattro.model.Move;
+import forzaquattro.model.Player;
+import forzaquattro.model.PlayerPiece;
 import forzaquattro.utils.MoveException;
 
-public class TestAi {
+public class AIImplementation {
     
     @org.junit.Test
     public void testwin() {

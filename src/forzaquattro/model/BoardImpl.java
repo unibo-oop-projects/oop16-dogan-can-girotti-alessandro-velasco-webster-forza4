@@ -18,8 +18,6 @@ public class BoardImpl implements Board {
     private int maxCol;
     private List<Move> winPos;
     private GameVariant variant;
-    private PlayerPiece firstMove;
-    private int extraMoveOpponent = 0;
     private int winningPoints;
     private MoveCareTaker savedStates;
 
@@ -41,7 +39,6 @@ public class BoardImpl implements Board {
         if (this.variant == GameVariant.Viviani) {
             this.maxCol = 8;
             this.maxRow = 8;
-            this.extraMoveOpponent = 1;
         } else if (this.variant == GameVariant.C4 || this.variant == GameVariant.Attenta) {
             this.maxCol = 7;
             this.maxRow = 6;
@@ -70,34 +67,7 @@ public class BoardImpl implements Board {
     }
 
     @Override
-    public BoardState boardState() {
-        BoardState state;
-        if (variant == GameVariant.Viviani && this.extraMoveOpponent == 0) {
-            int firstMoveValue = Utility.getColorPieceEquivalentInInt(this.firstMove);
-            int oppValue = Utility.getColorPieceEquivalentInInt(Utility.getOpponentPiece(this.firstMove));
-            BoardState stateRed = checkWinner(firstMoveValue);
-            BoardState stateYellow = checkWinner(oppValue);
-            if (stateRed == BoardState.REDWON && stateYellow == BoardState.YELLOWWON) {
-                state = BoardState.DRAW;
-            } else {
-                state = stateRed;
-            }
-        } else {
-            state = checkWinner(0);
-            if (variant == GameVariant.Viviani && state != BoardState.STILL_PLAYING) {
-                this.extraMoveOpponent = 0;
-                state = BoardState.STILL_PLAYING;
-            }
-        }
-        return state;
-    }
-    
-    /**
-     * if checkOnlyThis is not 0 check only if boardCellValue is equal.
-     * @param checkOnlyThis - board[row][column] value.
-     * @return - board state.
-     */
-    private BoardState checkWinner(final int checkOnlyThis) {
+    public BoardState boardState(final int checkOnlyThis) {
         for (int i = 0; i < this.maxRow; i++) {
             for (int j = 0; j < this.maxCol; j++) {
                 if (checkOnlyThis == 0 || checkOnlyThis == this.boardCellValue(i, j)) {
@@ -121,7 +91,7 @@ public class BoardImpl implements Board {
         }
         return BoardState.STILL_PLAYING; 
     }
-
+    
     @Override
     public int colSize() {
         return this.maxCol;
@@ -326,10 +296,6 @@ public class BoardImpl implements Board {
                 int p = Utility.getColorPieceEquivalentInInt(piece);
                 Move m = new Move(i, col, p);
                 subList.set(col, p);
-                // save first move if variant is viviani.
-                if (this.firstMove == null && this.variant == GameVariant.Viviani) {
-                    this.firstMove = piece;
-                }
                 this.saveMove(m);                
                 return m;
             }
@@ -340,8 +306,6 @@ public class BoardImpl implements Board {
     @Override
     public Board clone() {
         BoardImpl clone = new BoardImpl(this.variant);
-        
-        clone.firstMove = this.firstMove;
         // copy board
         for (int i = 0; i < clone.maxRow; i++) {
             for (int j = 0; j < clone.maxCol; j++) {
@@ -354,9 +318,7 @@ public class BoardImpl implements Board {
         }
         // copy winning moves if exists.
         this.winPos.stream().forEach(o -> 
-                clone.winPos.add(new Move(o.getRowIndex(), o.getColIndex(), o.getValue())));
-        clone.extraMoveOpponent = this.extraMoveOpponent;
-       
+                clone.winPos.add(new Move(o.getRowIndex(), o.getColIndex(), o.getValue())));       
         return clone;
     }
     

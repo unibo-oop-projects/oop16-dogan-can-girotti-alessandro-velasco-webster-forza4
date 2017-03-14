@@ -23,7 +23,9 @@ public enum GameVariant {
      */
     Viviani,
     /**
-     * .
+     * Set game with standard rule. (H(6) x W(7)) board size.
+     * resource:
+     * http://www.genovagioca.it/Giochi/Recensioni/Forza4Varianti.aspx.
      */
     Attenta
 }

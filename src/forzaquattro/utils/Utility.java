@@ -1,5 +1,6 @@
 package forzaquattro.utils;
 
+import forzaquattro.model.BoardState;
 import forzaquattro.model.PlayerPiece;
 
 /**
@@ -44,5 +45,13 @@ public final class Utility {
      */
     public static PlayerPiece convertCountToPlayerPiece(final int c) {
         return (c > 0 ? PlayerPiece.RED : c < 0 ? PlayerPiece.YELLOW : null);
+    }
+    /**
+     * 
+     * @param piece - current player piece.
+     * @return - equivalent BoardState for player piece.
+     */
+    public static BoardState playerBoardState(final PlayerPiece piece) {
+        return (piece == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
     }
 }
