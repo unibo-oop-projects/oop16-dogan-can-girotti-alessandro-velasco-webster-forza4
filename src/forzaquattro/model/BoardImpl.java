@@ -67,22 +67,20 @@ public class BoardImpl implements Board {
     }
 
     @Override
-    public BoardState boardState(final int checkOnlyThis) {
+    public BoardState boardState() {
         for (int i = 0; i < this.maxRow; i++) {
             for (int j = 0; j < this.maxCol; j++) {
-                if (checkOnlyThis == 0 || checkOnlyThis == this.boardCellValue(i, j)) {
-                    BoardState state = this.checkHorizontal(i, j);
-                    if (state != BoardState.STILL_PLAYING) {
-                        return state;
-                    }
-                    state = this.checkVertical(i, j);
-                    if (state != BoardState.STILL_PLAYING) {
-                        return state;
-                    }
-                    state = this.checkDiagonal(i, j);
-                    if (state != BoardState.STILL_PLAYING) {
-                        return state;
-                    }
+                BoardState state = this.checkHorizontal(i, j);
+                if (state != BoardState.STILL_PLAYING) {
+                    return state;
+                }
+                state = this.checkVertical(i, j);
+                if (state != BoardState.STILL_PLAYING) {
+                    return state;
+                }
+                state = this.checkDiagonal(i, j);
+                if (state != BoardState.STILL_PLAYING) {
+                    return state;
                 }
             }
         }

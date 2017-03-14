@@ -53,7 +53,7 @@ public class BoardObject {
             e.printStackTrace();
         }
         // horizontal check state test
-        assertEquals(BoardState.REDWON, b.boardState(0));
+        assertEquals(BoardState.REDWON, b.boardState());
         b.drawBoard();
         b.reset();
     }
@@ -93,7 +93,7 @@ public class BoardObject {
         }
 
         // horizontal check state test
-        assertEquals(BoardState.YELLOWWON, b.boardState(0));
+        assertEquals(BoardState.YELLOWWON, b.boardState());
         b.drawBoard();
         b.reset();
     }
@@ -125,7 +125,7 @@ public class BoardObject {
         } catch (MoveException e) {
             e.printStackTrace();
         }
-        assertEquals(BoardState.YELLOWWON, b.boardState(0));
+        assertEquals(BoardState.YELLOWWON, b.boardState());
         b.drawBoard();
     }
     
@@ -158,7 +158,7 @@ public class BoardObject {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        assertEquals(BoardState.REDWON, b.boardState(0));
+        assertEquals(BoardState.REDWON, b.boardState());
         b.drawBoard();
     }
     
@@ -201,7 +201,7 @@ public class BoardObject {
             System.out.println(e.getMessage());
         }
         b.drawBoard();
-        assertEquals(BoardState.YELLOWWON, b.boardState(0));
+        assertEquals(BoardState.YELLOWWON, b.boardState());
         
     }
     
@@ -245,7 +245,7 @@ public class BoardObject {
             e.printStackTrace();
         }
         b.drawBoard();
-        assertEquals(BoardState.REDWON, b.boardState(0));
+        assertEquals(BoardState.REDWON, b.boardState());
     }
     
     
@@ -357,7 +357,7 @@ public class BoardObject {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        assertEquals(BoardState.YELLOWWON, b.boardState(0));
+        assertEquals(BoardState.YELLOWWON, b.boardState());
         b.drawBoard();
     }
     
