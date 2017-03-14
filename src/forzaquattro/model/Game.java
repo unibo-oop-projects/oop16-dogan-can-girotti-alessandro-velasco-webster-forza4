@@ -54,6 +54,7 @@ public class Game {
     /**
      * board row size.
      * @return - number.
+     * @deprecated
      */
     public int boardRowSize() {
         return this.board.rowSize();
@@ -62,6 +63,7 @@ public class Game {
     /**
      * board column size.
      * @return - number.
+     * @deprecated
      */
     public int boardColumnSize() {
         return this.board.colSize();
@@ -72,5 +74,12 @@ public class Game {
      */
     public List<Move> winningPiecesPositions() {
         return this.board.winningPositions();
+    }
+
+    /**
+     * @return - new int [] { boardRowSize, boardColumnSize }.
+     */
+    public int[] boardSize() {
+        return this.board.size();
     }
 }

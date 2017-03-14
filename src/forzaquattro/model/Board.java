@@ -99,7 +99,12 @@ public interface Board extends Cloneable {
     int boardCellValue(int r, int c);
 
     /**
-     * .
+     * delete last move.
      */
     void undoLastMove();
+
+    /**
+     * @return - new int [] { rowsize, columnsize }.
+     */
+    int[] size();
 }

@@ -16,15 +16,12 @@ public class BoardImpl implements Board {
     private List<List<Integer>> board;
     private int maxRow;
     private int maxCol;
-
-    private List<Move> movesHistory;
     private List<Move> winPos;
-
     private GameVariant variant;
     private PlayerPiece firstMove;
     private int extraMoveOpponent = 0;
-    private BoardState lastWinner;
     private int winningPoints;
+    private MoveCareTaker savedStates;
 
     /**
      * BoardImpl constructor. 
@@ -53,7 +50,6 @@ public class BoardImpl implements Board {
             this.maxCol = 9;
             this.winningPoints = 5;
         }
-        this.lastWinner = null;
         this.createBoard();
     }
 
@@ -69,48 +65,54 @@ public class BoardImpl implements Board {
             }
             this.board.add(subList);
         }
-        this.movesHistory = new ArrayList<Move>();
+        savedStates = new MoveCareTaker();
         this.winPos = new ArrayList<Move>();
     }
 
     @Override
     public BoardState boardState() {
-        BoardState state = checkWinner();
-        if (variant == GameVariant.Viviani) {
-            if (this.extraMoveOpponent == 0) {
-                if (state != BoardState.STILL_PLAYING && state != this.lastWinner &&
-                                state != BoardState.DRAW) {
-                    state = BoardState.DRAW;
-                } else {
-                    state = this.lastWinner;
-                }
+        BoardState state;
+        if (variant == GameVariant.Viviani && this.extraMoveOpponent == 0) {
+            int firstMoveValue = Utility.getColorPieceEquivalentInInt(this.firstMove);
+            int oppValue = Utility.getColorPieceEquivalentInInt(Utility.getOpponentPiece(this.firstMove));
+            BoardState stateRed = checkWinner(firstMoveValue);
+            BoardState stateYellow = checkWinner(oppValue);
+            if (stateRed == BoardState.REDWON && stateYellow == BoardState.YELLOWWON) {
+                state = BoardState.DRAW;
             } else {
+                state = stateRed;
+            }
+        } else {
+            state = checkWinner(0);
+            if (variant == GameVariant.Viviani && state != BoardState.STILL_PLAYING) {
                 this.extraMoveOpponent = 0;
-                if ((this.firstMove == PlayerPiece.RED && state == BoardState.REDWON) ||
-                                (this.firstMove == PlayerPiece.YELLOW &&
-                                state == BoardState.YELLOWWON)) {
-                    this.lastWinner = state;
-                    state = BoardState.STILL_PLAYING;
-                }
+                state = BoardState.STILL_PLAYING;
             }
         }
         return state;
     }
     
-    private BoardState checkWinner() {
+    /**
+     * if checkOnlyThis is not 0 check only if boardCellValue is equal.
+     * @param checkOnlyThis - board[row][column] value.
+     * @return - board state.
+     */
+    private BoardState checkWinner(final int checkOnlyThis) {
         for (int i = 0; i < this.maxRow; i++) {
             for (int j = 0; j < this.maxCol; j++) {
-                BoardState state = this.checkHorizontal(i, j);
-                if (state != BoardState.STILL_PLAYING) {
-                    return state;
-                }
-                state = this.checkVertical(i, j);
-                if (state != BoardState.STILL_PLAYING) {
-                    return state;
-                }
-                state = this.checkDiagonal(i, j);
-                if (state != BoardState.STILL_PLAYING) {
-                    return state;
+                if (checkOnlyThis == 0 || checkOnlyThis == this.boardCellValue(i, j)) {
+                    BoardState state = this.checkHorizontal(i, j);
+                    if (state != BoardState.STILL_PLAYING) {
+                        return state;
+                    }
+                    state = this.checkVertical(i, j);
+                    if (state != BoardState.STILL_PLAYING) {
+                        return state;
+                    }
+                    state = this.checkDiagonal(i, j);
+                    if (state != BoardState.STILL_PLAYING) {
+                        return state;
+                    }
                 }
             }
         }
@@ -137,20 +139,27 @@ public class BoardImpl implements Board {
 
     @Override
     public Move getLastMove() {
-        if (this.movesHistory.size() > 0) {
-            return this.movesHistory.get(0);
-        }
+        MoveMemento state = this.savedStates.getLastState();
+        if (state != null) {
+            return state.getMove();
+        }        
         return null;
     }
 
     @Override
     public int moveCount() {
-        return this.movesHistory.size();
+        return this.savedStates.savedStatesCount();
     }
 
     @Override
     public List<Move> getMovesMade() {
-        return this.movesHistory;
+        int i = 0;
+        int count = this.savedStates.savedStatesCount();
+        List<Move> moves = new ArrayList<Move>();
+        while (i < count) {
+            moves.add(this.savedStates.get(i).getMove());
+        }
+        return moves;
     }
 
     @Override
@@ -180,9 +189,6 @@ public class BoardImpl implements Board {
                 }
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
                 state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
-                if (this.variant == GameVariant.Viviani) {
-                    state = this.vivianiCheck(state);
-                }
             }
         }
         return state;
@@ -209,9 +215,6 @@ public class BoardImpl implements Board {
                 }
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
                 state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
-                if (this.variant == GameVariant.Viviani) {
-                    state = this.vivianiCheck(state);
-                }
             }
         }
         return state;
@@ -238,9 +241,6 @@ public class BoardImpl implements Board {
             if (Math.abs(count) == this.winningPoints) {
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
                 state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
-                if (this.variant == GameVariant.Viviani) {
-                    state = this.vivianiCheck(state);
-                }
             } else {
                 this.winPos.clear();
             }
@@ -257,21 +257,11 @@ public class BoardImpl implements Board {
             if (Math.abs(count) == this.winningPoints) {
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);
                 state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
-                if (this.variant == GameVariant.Viviani) {
-                    state = this.vivianiCheck(state);
-                }
             } else {
                 this.winPos.clear();
             }
         }
         return state;
-    }
-
-    private BoardState vivianiCheck(final BoardState p) {
-        if (this.lastWinner != null && p == this.lastWinner) {
-            return BoardState.STILL_PLAYING;
-        }
-        return p;
     }
     
     @Override
@@ -340,8 +330,7 @@ public class BoardImpl implements Board {
                 if (this.firstMove == null && this.variant == GameVariant.Viviani) {
                     this.firstMove = piece;
                 }
-                
-                this.movesHistory.add(0, m);
+                this.saveMove(m);                
                 return m;
             }
         }
@@ -359,8 +348,11 @@ public class BoardImpl implements Board {
                 clone.board.get(i).set(j, this.boardCellValue(i, j));
             }
         }
-        this.movesHistory.stream().forEach(o -> 
-                clone.movesHistory.add(new Move(o.getRowIndex(), o.getColIndex(), o.getValue())));
+        // copy saved states.
+        for (int k = 0, l = this.savedStates.savedStatesCount(); k < l; k++) {
+            clone.savedStates.add(this.savedStates.get(k));
+        }
+        // copy winning moves if exists.
         this.winPos.stream().forEach(o -> 
                 clone.winPos.add(new Move(o.getRowIndex(), o.getColIndex(), o.getValue())));
         clone.extraMoveOpponent = this.extraMoveOpponent;
@@ -380,17 +372,31 @@ public class BoardImpl implements Board {
 
     @Override
     public void undoLastMove() {
-        Move m = this.getLastMove();
+        MoveMemento m = this.savedStates.getLastState();
         if (m != null) {
-            this.board.get(m.getRowIndex()).set(m.getColIndex(), 0);
-            this.movesHistory.remove(0);
+            Move move = m.getMove();
+            this.board.get(move.getRowIndex()).set(move.getColIndex(), 0);
+            this.savedStates.delete(m);
         }
     }
     
     private PlayerPiece lastPiece() {
-        if (this.movesHistory.size() > 0) {
-            return Utility.convertCountToPlayerPiece(this.movesHistory.get(0).getValue());
+        Move move = this.getLastMove();
+        if (move != null) { 
+            return Utility.convertCountToPlayerPiece(move.getValue());
         }
         return null;
+    }
+
+    /**
+     * save MoveMemento state.
+     */
+    private void saveMove(final Move m) {
+        this.savedStates.add(new MoveMemento(m));
+    }
+
+    @Override
+    public int[] size() {
+        return new int [] {this.maxRow, this.maxCol};
     }
 }

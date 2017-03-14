@@ -384,4 +384,23 @@ public class Test {
         assertEquals(BoardState.YELLOWWON, b.boardState());
         b.drawBoard();
     }
+    
+    @org.junit.Test
+    public void otherTests() {
+        Board b = new BoardImpl(GameVariant.C5);
+        assertEquals(7, b.size()[0]);
+        assertEquals(9, b.size()[1]);
+        
+        b = new BoardImpl(GameVariant.C4);
+        assertEquals(6, b.size()[0]);
+        assertEquals(7, b.size()[1]);
+        
+        b = new BoardImpl(GameVariant.Viviani);
+        assertEquals(8, b.size()[0]);
+        assertEquals(8, b.size()[1]);
+        
+        b = new BoardImpl(GameVariant.Attenta);
+        assertEquals(6, b.size()[0]);
+        assertEquals(7, b.size()[1]);
+    }
 }

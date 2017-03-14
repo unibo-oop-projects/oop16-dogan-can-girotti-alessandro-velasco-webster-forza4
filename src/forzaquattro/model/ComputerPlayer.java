@@ -59,7 +59,6 @@ public class ComputerPlayer implements Player {
 
     @Override
     public Move generatemove(final Game current) {
-        //int[] best = this.maximize(0, Integer.MIN_VALUE+1, Integer.MIN_VALUE-1);
         int bestScore = Integer.MIN_VALUE;
         int bestColumn = 0;
         int bestRow = 0;
@@ -67,7 +66,7 @@ public class ComputerPlayer implements Player {
 
         this.board = (Board) current.getCurrentBoard().clone(); // copy board
 
-        for (int column = 0; column < this.board.colSize(); column++) {
+        for (int column = 0, colSize = this.board.size()[1]; column < colSize; column++) {
             try {
                 Move m = this.board.droppiece(column, this.piece);
                 int[] moveval = this.minimize(1, Integer.MIN_VALUE, Integer.MIN_VALUE);
@@ -82,7 +81,7 @@ public class ComputerPlayer implements Player {
                 }
                 this.board.undoLastMove();
             } catch (MoveException e) {
-                // TODO Auto-generated catch block
+                // ignore and continue
             }
         }
         return new Move(bestRow, bestColumn, Utility.getColorPieceEquivalentInInt(this.piece));
@@ -94,14 +93,16 @@ public class ComputerPlayer implements Player {
         int[] max = { -1, alpha, this.aiLevel };
 
         if (depth == this.aiLevel || finished(this.board)) {
+            /* for debug purpose only
             this.board.drawBoard();
             System.out.println("this board score: " + score);
             System.out.println("depth: " + depth);
             System.out.println("state: " + finished(this.board));
+            */
             return new int [] {-1, score, depth };
         }
 
-        for (int column = 0; column < this.board.colSize(); column++) {
+        for (int column = 0, colSize = this.board.size()[1]; column < colSize; column++) {
             try {
                 Move m = this.board.droppiece(column, this.piece);
                 int[] next = minimize(depth + 1, a, beta);
@@ -133,14 +134,16 @@ public class ComputerPlayer implements Player {
         int[] min = { -1, beta, this.aiLevel };
         int b = beta;
         if (depth == this.aiLevel || finished(this.board)) {
+            /* debug purpose only
             this.board.drawBoard();
             System.out.println("this board score [minimize]: " + score);
             System.out.println("depth: " + depth);
             System.out.println("state: " + finished(this.board));
+            */
             return new int [] {-1, score, depth };
         }
 
-        for (int column = 0; column < this.board.colSize(); column++) {
+        for (int column = 0, colSize = this.board.size()[1]; column < colSize; column++) {
             try {
                 Move m = this.board.droppiece(column, this.opPiece);
                 System.out.println("OPP: " + m.getRowIndex() + " " + m.getColIndex());
@@ -197,8 +200,9 @@ public class ComputerPlayer implements Player {
         int horizontalpoints = 0;
         int diagonalpoints1 = 0;
         int diagonalpoints2 = 0;
-        int maxRow = node.rowSize();
-        int maxCol = node.colSize();
+        int[] boardsize = node.size();
+        int maxRow = boardsize[0];
+        int maxCol = boardsize[1];
         int mPieces = node.numWinPieces() - 1;
         // Possible situations
         //  0  1  2  3  4  5  6
