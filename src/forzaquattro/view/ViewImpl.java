@@ -125,23 +125,6 @@ public class ViewImpl implements View {
         statPanel.add(numberOfMovePanel);
 
         slots = new JLabel[row][col];
-        /*final JButton[] buttons = new JButton[col];
-        // cycle used to create the buttons
-        for (int i = 0; i < col; i++) {
-            buttons[i] = new JButton("" + (i + 1));
-            buttons[i].setActionCommand("" + i);
-
-            //Buttons ActionListener
-            buttons[i].addActionListener(new ActionListener() {
-                public void actionPerformed(final ActionEvent e) {
-                    int choosenCol = Integer.parseInt(e.getActionCommand());
-                    controller.newMove(choosenCol); // communicate the move to the controller
-                }
-            });
-
-            panel.add(buttons[i]);
-        }*/
-        // cycle used to fill the grid with JLabel
         for (int r = row - 1; r >= 0; r--) {
             for (int c = 0; c < col; c++) {
                 slots[r][c] = new JLabel();
@@ -150,11 +133,12 @@ public class ViewImpl implements View {
                 slots[r][c].setOpaque(true);
                 slots[r][c].setBackground(Color.WHITE);
                 final int choosenCol = c; //the choosenColumn
+                final int choosenRow = r; //the choosenRow
                 slots[r][c].addMouseListener(new MouseAdapter() { // JLabel mouse listener
                     public void mouseClicked(final MouseEvent e) {
                         if (playerTurn) {
                             System.out.print("\n Colonna scelta: " + choosenCol);
-                            controller.newMove(choosenCol); // communicate the newMove to the controller
+                            controller.newMove(choosenRow, choosenCol); // communicate the newMove to the controller
                         }
                     }
                 });
@@ -179,7 +163,7 @@ public class ViewImpl implements View {
             changeCurrentPlayer();
             this.whosNextField.setText("" + this.currentPlayer);
             this.whosNextField.setBackground(Color.YELLOW);
-            this.playerTurn = true; //TODO
+            this.playerTurn = true;
         } else {
             slots[row][col].setIcon(yellow);
             updateTextField(col);
@@ -187,7 +171,7 @@ public class ViewImpl implements View {
             changeCurrentPlayer();
             this.whosNextField.setText("" + this.currentPlayer);
             this.whosNextField.setBackground(Color.RED);
-            this.playerTurn = true; //TODO
+            this.playerTurn = true;
         }
     }
 
