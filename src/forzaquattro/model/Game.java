@@ -63,6 +63,23 @@ public class Game {
         */
         return move;
     }
+    
+    /**
+     * {@inheritDoc}
+     */
+    public Move addpiece(final int row, final int col, final PlayerPiece piece) throws MoveException {
+        Move move = this.board.droppiece(col, piece);
+        /*
+        if (this.variant == GameVariant.Attenta) {
+            Move newmove = attentaVariantCheck();
+            if (newmove != null) {
+                this.board.undoLastMove();
+                return this.board.droppiece(newmove.getColIndex(), piece);
+            }
+        }
+        */
+        return move;
+    }
 
     /**
      * board row size.
