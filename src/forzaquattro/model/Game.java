@@ -43,7 +43,7 @@ public class Game {
      * {@inheritDoc}
      */
     public BoardState getCurrentGameState() {
-        BoardState state = board.boardState();;
+        BoardState state = board.boardState();
         return state;
     }
 
@@ -63,7 +63,7 @@ public class Game {
         */
         return move;
     }
-    
+
     /**
      * {@inheritDoc}
      */

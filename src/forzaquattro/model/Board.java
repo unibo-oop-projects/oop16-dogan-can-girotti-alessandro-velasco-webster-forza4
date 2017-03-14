@@ -16,7 +16,6 @@ public interface Board extends Cloneable {
     Move droppiece(int col, PlayerPiece piece) throws MoveException;
 
     /**
-     * @param checkOnlyThis - board[row][column] value.
      * @return - <code>STILL_PLAYING</code> if the current board is still playable.
      *           <code>REDWON</code> if the player playing with red piece won the game.
      *           <code>YELLOWWON</code> if the player playing with yellow piece won the game.
