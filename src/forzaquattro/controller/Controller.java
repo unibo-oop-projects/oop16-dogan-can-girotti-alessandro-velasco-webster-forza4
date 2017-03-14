@@ -40,10 +40,10 @@ public interface Controller {
      * Called by the view.
      * Communicates a new move to the model.
      * 
-     * @param col
-     *          the column of the move
+     * @param row the row clicked
+     * @param col the column clicked
      */
-    void newMove(int col);
+    void newMove(int row, int col);
 
 
     /**

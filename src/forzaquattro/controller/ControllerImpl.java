@@ -66,7 +66,7 @@ public class ControllerImpl implements Controller {
         this.currentGameVariant = gv;
 
         this.model = new Game(gt, gv);
-        this.views.forEach(v -> v.drawTable(this.model.boardColumnSize(), this.model.boardRowSize()));
+        this.views.forEach(v -> v.drawTable(this.model.getCurrentBoard().colSize(), this.model.getCurrentBoard().rowSize()));
 
         if (gt.equals(GameType.PvsC)) {
             this.computerPlayer = new ComputerPlayer(PlayerPiece.YELLOW, this.difficultMap.get(d));
@@ -90,11 +90,11 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public void newMove(final int col) {
+    public void newMove(final int row, final int col) {
         try {
-            int row = this.model.addpiece(col, this.getCurrentPlayer()).getRowIndex(); // exception may be thrown here
+            int newRow = this.model.addpiece(col, this.getCurrentPlayer()).getRowIndex(); // exception may be thrown here
 
-            this.views.forEach(e -> e.drawMove(col, row));
+            this.views.forEach(e -> e.drawMove(col, newRow));
             this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
             this.sound.play(this.currentPlayer.equals(PlayerPiece.RED) ? Song.MOVE1 : Song.MOVE2);
 
@@ -126,7 +126,7 @@ public class ControllerImpl implements Controller {
                     @Override
                     public void run() {
                         Move m = ControllerImpl.this.computerPlayer.generatemove(ControllerImpl.this.model);
-                        ControllerImpl.this.newMove(m.getColIndex());
+                        ControllerImpl.this.newMove(m.getRowIndex(), m.getColIndex());
                     }
                 });
                 t.start();
