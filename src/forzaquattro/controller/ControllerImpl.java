@@ -8,6 +8,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
+import javax.swing.SwingUtilities;
+
 import forzaquattro.controller.Sound.Song;
 import forzaquattro.model.BoardState;
 import forzaquattro.model.ComputerPlayer;
@@ -102,6 +104,11 @@ public class ControllerImpl implements Controller {
                 BoardState b = this.getMatchResult();
                 System.out.println("Game finished. Result: " + b); // log
                 this.sound.play(Song.FINISH);
+                this.currentPlayer = PlayerPiece.RED; // reset first player to RED
+
+                SwingUtilities.invokeLater(() -> {
+                    this.sm.writeStats(this.sm.getStats());
+                });
                 switch (b) {
                     case REDWON:
                             this.sm.getStats().addWon(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
@@ -117,8 +124,6 @@ public class ControllerImpl implements Controller {
                             this.sm.getStats().addDraw(this.currentGameVariant, this.currentGameType,  this.currentDifficult);
                             this.views.forEach(e -> e.matchFinished(true));
                 }
-                this.currentPlayer = PlayerPiece.RED; // reset first player to RED
-                this.sm.writeStats(this.sm.getStats());
             }
             if (this.currentGameType.equals(GameType.PvsC) && this.currentPlayer.equals(PlayerPiece.YELLOW)) {  // tocca al computerplayer
                 this.views.forEach(e -> e.computerTurn());
