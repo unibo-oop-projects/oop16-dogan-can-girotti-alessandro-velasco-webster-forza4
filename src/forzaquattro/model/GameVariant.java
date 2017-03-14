@@ -23,5 +23,5 @@ public enum GameVariant {
      * resource:
      * http://www.genovagioca.it/Giochi/Recensioni/Forza4Varianti.aspx.
      */
-    Attenta
+    GoMoku
 }

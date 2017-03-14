@@ -39,7 +39,7 @@ public class BoardImpl implements Board {
         if (this.variant == GameVariant.Viviani) {
             this.maxCol = 8;
             this.maxRow = 8;
-        } else if (this.variant == GameVariant.C4 || this.variant == GameVariant.Attenta) {
+        } else if (this.variant == GameVariant.C4 || this.variant == GameVariant.GoMoku) {
             this.maxCol = 7;
             this.maxRow = 6;
         } else if (this.variant == GameVariant.C5) {

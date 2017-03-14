@@ -375,7 +375,7 @@ public class BoardObject {
         assertEquals(8, b.size()[0]);
         assertEquals(8, b.size()[1]);
         
-        b = new BoardImpl(GameVariant.Attenta);
+        b = new BoardImpl(GameVariant.GoMoku);
         assertEquals(6, b.size()[0]);
         assertEquals(7, b.size()[1]);
     }

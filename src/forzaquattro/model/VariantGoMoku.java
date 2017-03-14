@@ -6,11 +6,11 @@ import forzaquattro.utils.Utility;
 /**
  * Connect 4 variant (Attenta) implementation.
  */
-public class VariantAttenta {
+public class VariantGoMoku {
 
     private Board board;
 
-    public VariantAttenta(final Board original) {
+    public VariantGoMoku(final Board original) {
         this.board = original.clone();
     }
     /**

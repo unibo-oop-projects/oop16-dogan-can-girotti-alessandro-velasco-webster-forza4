@@ -71,7 +71,7 @@ public class NewGameMenu implements Menu {
         forza4VivianiButton.setName(GameVariant.Viviani.toString());
 
         final JRadioButton forza4AttentaButton = new JRadioButton("Attenta");
-        forza4AttentaButton.setName(GameVariant.Attenta.toString());
+        forza4AttentaButton.setName(GameVariant.GoMoku.toString());
 
         final JRadioButton playerVsComputer = new JRadioButton("Player vs Computer");
         playerVsComputer.setName(GameType.PvsC.toString());
@@ -152,7 +152,7 @@ public class NewGameMenu implements Menu {
         forza4Button.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.C4);
         forza5Button.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.C5);
         forza4VivianiButton.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.Viviani);
-        forza4AttentaButton.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.Attenta);
+        forza4AttentaButton.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.GoMoku);
 
         playerVsPlayer.addActionListener(e -> { 
             NewGameMenu.this.selectedGameType = GameType.PvsP;
