@@ -14,7 +14,7 @@ import forzaquattro.model.GameVariant;
  *
  */
 public class Stats implements Serializable {
-    private static final long serialVersionUID = 4407387783050149929L;
+    private static final long serialVersionUID = 4407387783050159929L;
     private static final int WON_INDEX = 0;
     private static final int LOST_INDEX = 1;
     private static final int DRAW_INDEX = 2;
