@@ -196,16 +196,19 @@ public class BoardImpl implements Board {
     private BoardState checkDiagonal(final int row, final int col) {
         BoardState state = BoardState.STILL_PLAYING;
         int count = 0;
+        int i = 0; // loop counter
         int r = (this.maxRow - row);
         int c = (this.maxCol - col);
         int v = this.boardCellValue(row, col);
         // diagonal forward
         if (r >= this.winningPoints && c >= this.winningPoints) {
             c = col;
-            for (r = row; r < this.winningPoints; r++) {
+            r = row;
+            for (i = 0; i < this.winningPoints; i++) {
                 this.winPos.add(new Move(r, c, v));
                 count += this.board.get(r).get(c);
                 c++;
+                r++;
             }
 
             if (Math.abs(count) == this.winningPoints) {
@@ -218,11 +221,13 @@ public class BoardImpl implements Board {
         
         if (r >= this.winningPoints && col >= (this.winningPoints -1) && state == BoardState.STILL_PLAYING) {
             c = col;
+            r = row;
             count = 0;
-            for (r = row; r < this.winningPoints; r++) {
+            for (i = 0; r < this.winningPoints; i++) {
                 this.winPos.add(new Move(r, c, v));
                 count += this.board.get(r).get(c);
                 c--;
+                r++;
             }
             if (Math.abs(count) == this.winningPoints) {
                 PlayerPiece p = Utility.convertCountToPlayerPiece(count);

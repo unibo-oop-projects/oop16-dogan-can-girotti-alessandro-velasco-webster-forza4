@@ -22,7 +22,7 @@ public class BoardObject {
      */
     //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
-    public void horizontalTest() {
+    public void horizontalcheck() {
         Board b = new BoardImpl(GameVariant.C4);
         Move mov;
         /* 
@@ -63,7 +63,7 @@ public class BoardObject {
      */
     //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
-    public void verticalTest() {
+    public void verticalcheck() {
         Board b = new BoardImpl(GameVariant.C4);
         assertEquals(true, b.isEmpty());
         /*
@@ -100,7 +100,7 @@ public class BoardObject {
 
     //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
-    public void diagonalTestBackward () {
+    public void diagonalcheckBackward () {
         Board b = new BoardImpl(GameVariant.C4);
         /*
          * - - - - - - - 
@@ -131,7 +131,7 @@ public class BoardObject {
     
     //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
-    public void diagonalTestForward () {
+    public void diagonalcheckForward () {
         Board b = new BoardImpl(GameVariant.C4);
         /*
          * - - - - - - - 
@@ -160,6 +160,49 @@ public class BoardObject {
         }
         assertEquals(BoardState.REDWON, b.boardState(0));
         b.drawBoard();
+    }
+    
+    //CHECKSTYLE:OFF: checkstyle:magicnumber
+    @org.junit.Test
+    public void diagonalcheck2Forward () {
+        Board b = new BoardImpl(GameVariant.C4);
+        /*
+         * - - - - - - - 
+         * - - - R - Y - 
+         * - - - Y Y Y - 
+         * - - - Y Y R - 
+         * - - Y Y R R R 
+         * Y R R R Y R R 
+         */
+        System.out.println("diagonalcheck2Forward");
+        try {
+            b.droppiece(3, PlayerPiece.RED);    // 1
+            b.droppiece(3, PlayerPiece.YELLOW); // 2
+            b.droppiece(5, PlayerPiece.RED);    // 3
+            b.droppiece(4, PlayerPiece.YELLOW); // 4
+            b.droppiece(4, PlayerPiece.RED);    // 5
+            b.droppiece(3, PlayerPiece.YELLOW); // 6
+            b.droppiece(5, PlayerPiece.RED);    // 7
+            b.droppiece(3, PlayerPiece.YELLOW); // 8
+            b.droppiece(3, PlayerPiece.RED);    // 9
+            b.droppiece(4, PlayerPiece.YELLOW); // 10
+            b.droppiece(5, PlayerPiece.RED);    // 11
+            b.droppiece(5, PlayerPiece.YELLOW); // 12
+            b.droppiece(1, PlayerPiece.RED);    // 13
+            b.droppiece(4, PlayerPiece.YELLOW); // 14
+            b.droppiece(2, PlayerPiece.RED);    // 15
+            b.droppiece(0, PlayerPiece.YELLOW); // 16
+            b.droppiece(6, PlayerPiece.RED);    // 17
+            b.droppiece(2, PlayerPiece.YELLOW); // 18
+            b.droppiece(6, PlayerPiece.RED);    // 19
+            b.droppiece(5, PlayerPiece.YELLOW); // 20
+            
+        } catch (MoveException e) {
+            System.out.println(e.getMessage());
+        }
+        b.drawBoard();
+        assertEquals(BoardState.YELLOWWON, b.boardState(0));
+        
     }
     
     @org.junit.Test
