@@ -94,9 +94,10 @@ public class ControllerImpl implements Controller {
     @Override
     public void newMove(final int row, final int col) {
         try {
-            int newRow = this.model.addpiece(col, this.getCurrentPlayer()).getRowIndex(); // exception may be thrown here
-
-            this.views.forEach(e -> e.drawMove(col, newRow));
+            Move newMove = this.model.addpiece(col, this.getCurrentPlayer()); // exception may be thrown here
+            int newRow = newMove.getRowIndex();
+            int newCol = newMove.getColIndex();
+            this.views.forEach(e -> e.drawMove(newCol, newRow));
             this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
             this.sound.play(this.currentPlayer.equals(PlayerPiece.RED) ? Song.MOVE1 : Song.MOVE2);
 
