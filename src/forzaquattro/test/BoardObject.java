@@ -125,8 +125,9 @@ public class BoardObject {
         } catch (MoveException e) {
             e.printStackTrace();
         }
-        assertEquals(BoardState.YELLOWWON, b.boardState());
         b.drawBoard();
+        assertEquals(BoardState.YELLOWWON, b.boardState());
+        
     }
     
     //CHECKSTYLE:OFF: checkstyle:magicnumber
@@ -280,8 +281,8 @@ public class BoardObject {
         assertEquals(true, b.isEmpty());
         
         try {
-            for (int i = 0; i < b.rowSize(); i++) {
-                for (int j = 0; j < b.colSize(); j++) {
+            for (int i = 0; i < b.size()[0]; i++) {
+                for (int j = 0; j < b.size()[1]; j++) {
                     b.droppiece(j, p);
                     p = Utility.getOpponentPiece(p);
                 }
@@ -289,7 +290,7 @@ public class BoardObject {
             assertEquals(true, b.isFull());
             b.droppiece(0, p);
         } catch (MoveException e) {
-            assertEquals("Colonna piena!", e.getMessage());
+            assertEquals("Riga/Colonna piena!", e.getMessage());
         }
 
         b.drawBoard();
@@ -375,8 +376,8 @@ public class BoardObject {
         assertEquals(8, b.size()[0]);
         assertEquals(8, b.size()[1]);
         
-        b = new BoardImpl(GameVariant.GoMoku);
-        assertEquals(6, b.size()[0]);
-        assertEquals(7, b.size()[1]);
+        b = new BoardImpl(GameVariant.Attenta);
+        assertEquals(9, b.size()[0]);
+        assertEquals(9, b.size()[1]);
     }
 }

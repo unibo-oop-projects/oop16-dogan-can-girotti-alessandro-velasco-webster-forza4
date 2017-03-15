@@ -39,13 +39,13 @@ public class BoardImpl implements Board {
         if (this.variant == GameVariant.Viviani) {
             this.maxCol = 8;
             this.maxRow = 8;
-        } else if (this.variant == GameVariant.C4 || this.variant == GameVariant.GoMoku) {
-            this.maxCol = 7;
-            this.maxRow = 6;
         } else if (this.variant == GameVariant.C5) {
             this.maxRow = 7;
             this.maxCol = 9;
             this.winningPoints = 5;
+        } else {
+            this.maxCol = 7;
+            this.maxRow = 6;
         }
         this.createBoard();
     }
@@ -88,16 +88,6 @@ public class BoardImpl implements Board {
             return BoardState.DRAW;
         }
         return BoardState.STILL_PLAYING; 
-    }
-    
-    @Override
-    public int colSize() {
-        return this.maxCol;
-    }
-
-    @Override
-    public int rowSize() {
-        return this.maxRow;
     }
 
     @Override
@@ -192,14 +182,15 @@ public class BoardImpl implements Board {
      * @return
      */
     private BoardState checkDiagonal(final int row, final int col) {
+        this.winPos.clear();
         BoardState state = BoardState.STILL_PLAYING;
         int count = 0;
         int i = 0; // loop counter
-        int r = (this.maxRow - row);
-        int c = (this.maxCol - col);
+        int r = (this.maxRow - this.winningPoints );
+        int c = (this.maxCol - this.winningPoints );
         int v = this.boardCellValue(row, col);
         // diagonal forward
-        if (r >= this.winningPoints && c >= this.winningPoints) {
+        if (row <= r && col <= c) {
             c = col;
             r = row;
             for (i = 0; i < this.winningPoints; i++) {
@@ -216,12 +207,14 @@ public class BoardImpl implements Board {
                 this.winPos.clear();
             }
         }
-        
-        if (r >= this.winningPoints && col >= (this.winningPoints -1) && state == BoardState.STILL_PLAYING) {
+
+        if (col >= (this.winningPoints -1) && (row + this.winningPoints -1) < this.maxRow
+                        && state == BoardState.STILL_PLAYING) {
             c = col;
             r = row;
             count = 0;
-            for (i = 0; r < this.winningPoints; i++) {
+            for (i = 0; i < this.winningPoints; i++) {
+                System.out.println(r + " " + c);
                 this.winPos.add(new Move(r, c, v));
                 count += this.board.get(r).get(c);
                 c--;
@@ -286,11 +279,9 @@ public class BoardImpl implements Board {
 
     @Override
     public Move droppiece(int col, PlayerPiece piece) throws MoveException {
-        if (this.lastPiece() == piece) {
-            throw new MoveException("Un giocatore non puo' giocare 2 volte di seguito!");
-        }
-        if (col < 0 || col >= this.maxCol) {
-            throw new MoveException("Colonna non valida! Impostare colonna con valore tra 0 e " + (this.maxCol - 1));
+        String validate = this.validMove(col, piece);
+        if (validate.length() > 0) {
+            throw new MoveException(validate);
         }
 
         for (int i = 0; i < this.maxRow; i++) {
@@ -303,9 +294,40 @@ public class BoardImpl implements Board {
                 return m;
             }
         }
-        throw new MoveException("Colonna piena!");
+        throw new MoveException("Riga/Colonna piena!");
+    }
+    
+    @Override
+    public Move droppiece(int row, int col, PlayerPiece piece) throws MoveException {
+        String validate = this.validMove(col, piece);
+        if (validate.length() > 0) {
+            throw new MoveException(validate);
+        }
+
+        if (row < 0 || row >= this.maxRow) {
+            throw new MoveException("Riga non valida! Impostare riga con valore tra 0 e " + (this.maxRow - 1));
+        }
+        List<Integer> subList = this.board.get(row);
+        if (subList.get(col) == 0) {
+            int p = Utility.getColorPieceEquivalentInInt(piece);
+            Move m = new Move(row, col, p);
+            subList.set(col, p);
+            this.saveMove(m);                
+            return m;
+        }
+        throw new MoveException("Riga/Colonna piena!");
     }
 
+    private String validMove(final int col, final PlayerPiece piece) {
+        if (this.lastPiece() == piece) {
+            return "Un giocatore non puo' giocare 2 volte di seguito!";
+        }
+        if (col < 0 || col >= this.maxCol) {
+            return "Colonna non valida! Impostare colonna con valore tra 0 e " + (this.maxCol - 1);
+        }
+        return "";
+    }
+    
     @Override
     public Board clone() {
         BoardImpl clone = new BoardImpl(this.variant);
@@ -363,5 +385,38 @@ public class BoardImpl implements Board {
     @Override
     public int[] size() {
         return new int [] {this.maxRow, this.maxCol};
+    }
+    @Override
+    public List<Move> getPossibleMoves() {
+        if (this.variant != GameVariant.Attenta) {
+            return this.possibleMovesStandardVariant();
+        } else {
+            return this.possibleMovesGoMokuVariant();
+        }
+    }
+    
+    private List<Move> possibleMovesStandardVariant() {
+        List<Move> moves = new ArrayList<Move>();
+        for (int c = 0; c < this.maxCol; c++) {
+            for (int r = 0; r < this.maxRow; r++) {
+                if (this.board.get(r).get(c) == 0){
+                    moves.add(new Move(r, c, 0));
+                    break;
+                }
+            }
+        }
+        return moves;
+    }
+    
+    private List<Move> possibleMovesGoMokuVariant() {
+        List<Move> moves = new ArrayList<Move>(); 
+        for (int r = 0; r < this.maxRow; r++) {
+            for (int c = 0; c < this.maxCol; c++) {
+                if (this.board.get(r).get(c) == 0){
+                    moves.add(new Move(r, c, 0));
+                }
+            }
+        }
+        return moves;
     }
 }

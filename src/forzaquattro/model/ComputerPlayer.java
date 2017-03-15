@@ -63,10 +63,29 @@ public class ComputerPlayer implements Player {
         int bestColumn = 0;
         int bestRow = 0;
         int bestDepth = this.aiLevel;
-
+        List<Move> moves;
         this.board = (Board) current.getCurrentBoard().clone(); // copy board
-
-        for (int column = 0, colSize = this.board.size()[1]; column < colSize; column++) {
+        moves = this.board.getPossibleMoves();
+        for (Move mv : moves) {
+            try {
+                this.board.droppiece(mv.getRowIndex(), mv.getColIndex(), this.piece);
+                int[] moveval = this.minimize(1, Integer.MIN_VALUE, Integer.MIN_VALUE);
+                if (moveval[1] >= bestScore) {
+                    bestScore = moveval[1];
+                    bestColumn = mv.getColIndex();
+                    bestRow = mv.getRowIndex();
+                    bestDepth = moveval[2];
+                    if (moveval[2] == 1 || moveval[2] < bestDepth) {
+                        break;
+                    }
+                }
+                this.board.undoLastMove();
+            } catch (MoveException e) {
+                // ignore and continue
+            }
+        }
+        /*
+        for (int column = 0, colSize = moves.size(); column < colSize; column++) {
             try {
                 Move m = this.board.droppiece(column, this.piece);
                 int[] moveval = this.minimize(1, Integer.MIN_VALUE, Integer.MIN_VALUE);
@@ -84,6 +103,7 @@ public class ComputerPlayer implements Player {
                 // ignore and continue
             }
         }
+        */
         return new Move(bestRow, bestColumn, Utility.getColorPieceEquivalentInInt(this.piece));
     }
 
@@ -91,6 +111,7 @@ public class ComputerPlayer implements Player {
         int score = this.score(this.board);
         int a = alpha;
         int[] max = { -1, alpha, this.aiLevel };
+        List<Move> moves = this.board.getPossibleMoves();
 
         if (depth == this.aiLevel || finished(this.board)) {
             /* for debug purpose only
@@ -102,6 +123,25 @@ public class ComputerPlayer implements Player {
             return new int [] {-1, score, depth };
         }
 
+        for (Move mv : moves) {
+            try {
+                this.board.droppiece(mv.getRowIndex(), mv.getColIndex(), this.piece);
+                int[] next = minimize(depth + 1, a, beta);
+                if (max[0] == -1 || next[1] > max[1]) {
+                    max[0] = mv.getColIndex();
+                    max[1] = next[1];
+                    max[2] = next[2];
+                    a = next[1];
+                }
+                this.board.undoLastMove();
+                if (a > beta) {
+                    return max;
+                }
+            } catch (MoveException e) {
+                // do nothing
+            }
+        }
+        /*
         for (int column = 0, colSize = this.board.size()[1]; column < colSize; column++) {
             try {
                 Move m = this.board.droppiece(column, this.piece);
@@ -126,6 +166,7 @@ public class ComputerPlayer implements Player {
             }
 
         }
+        */
         return max;
     }
 
@@ -133,6 +174,8 @@ public class ComputerPlayer implements Player {
         int score = this.score(this.board);
         int[] min = { -1, beta, this.aiLevel };
         int b = beta;
+        List<Move> moves = this.board.getPossibleMoves();
+
         if (depth == this.aiLevel || finished(this.board)) {
             /* debug purpose only
             this.board.drawBoard();
@@ -143,6 +186,24 @@ public class ComputerPlayer implements Player {
             return new int [] {-1, score, depth };
         }
 
+        for (Move mv : moves) {
+            try {
+                this.board.droppiece(mv.getRowIndex(), mv.getColIndex(), this.opPiece);
+                int[] next = maximize(depth + 1, alpha, b);
+                if (min[0] == -1 || next[1] < min[1]) {
+                    min[0] = mv.getColIndex();
+                    min[1] = next[1];
+                    b = next[1];
+                }
+                this.board.undoLastMove();
+                if (alpha >= b) {
+                    return min;
+                }
+            } catch (MoveException e) {
+                // do nothing
+            }
+        }
+        /*
         for (int column = 0, colSize = this.board.size()[1]; column < colSize; column++) {
             try {
                 Move m = this.board.droppiece(column, this.opPiece);
@@ -161,6 +222,7 @@ public class ComputerPlayer implements Player {
                 // do nothing
             }
         }
+        */
         return min;
     }
 

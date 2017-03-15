@@ -6,17 +6,21 @@ import forzaquattro.utils.Utility;
 /**
  * Connect 4 variant (Attenta) implementation.
  */
-public class VariantGoMoku {
+public class VariantAttenta {
 
     private Board board;
 
-    public VariantGoMoku(final Board original) {
+    /**
+     * 
+     * @param original - .
+     */
+    public VariantAttenta(final Board original) {
         this.board = original.clone();
     }
     /**
      * Simulate next opponet move, if any move done by opponent will bring victory, 
      * player will use that move and undo his move.
-     * @return
+     * @return - move that winning.
      */
     public Move validateLastMove() {
         Move move = board.getLastMove();

@@ -8,12 +8,25 @@ public interface Board extends Cloneable {
 
     /** 
      * Place player piece to given column.
-     * @param col - column where to draw player piece [0 ; colSize() - 1]assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.
+     * @param col - column where to draw player piece [0 ; size()[1] - 1]
+     * assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.
      * @param piece - player piece to draw.
      * @return - Move[ contains row index and column index].
      * @throws MoveException - .
      */
     Move droppiece(int col, PlayerPiece piece) throws MoveException;
+
+    /** 
+     * Place player piece to given column.
+     * @param row - row where to draw player piece [0 ; size()[0] - 1] 
+     * assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.
+     * @param col - column where to draw player piece [0 ; size()[1] - 1]
+     * assertEquals(state, BoardState.REDWON);assertEquals(state, BoardState.REDWON);.
+     * @param piece - player piece to draw.
+     * @return - Move[ contains row index and column index].
+     * @throws MoveException - .
+     */
+    Move droppiece(int row, int col, PlayerPiece piece) throws MoveException;
 
     /**
      * @return - <code>STILL_PLAYING</code> if the current board is still playable.
@@ -23,16 +36,7 @@ public interface Board extends Cloneable {
      *           given the current state, all remaining moves will only lead to draw.
      */
     BoardState boardState();
-    /**
-     * 
-     * @return - max column (width) of the gameboard.
-     */
-    int colSize();
-    /**
-     * 
-     * @return - max row (height) of the gameboard.
-     */
-    int rowSize();
+
     /**
      *
      * Clear all the moves done so far.
@@ -106,4 +110,10 @@ public interface Board extends Cloneable {
      * @return - new int [] { rowsize, columnsize }.
      */
     int[] size();
+
+    /**
+     * .
+     * @return - .
+     */
+    List<Move> getPossibleMoves();
 }

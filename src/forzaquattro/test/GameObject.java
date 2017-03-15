@@ -123,7 +123,7 @@ public class GameObject {
     
     @org.junit.Test
     public void attentavariant() {
-        Game game = new Game(GameType.PvsP, GameVariant.GoMoku);
+        Game game = new Game(GameType.PvsP, GameVariant.Attenta);
         Move move; 
         /*
          * - - - - - - -

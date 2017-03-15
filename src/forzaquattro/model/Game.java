@@ -52,7 +52,6 @@ public class Game {
      */
     public Move addpiece(final int col, final PlayerPiece piece) throws MoveException {
         Move move = this.board.droppiece(col, piece);
-        /*
         if (this.variant == GameVariant.Attenta) {
             Move newmove = attentaVariantCheck();
             if (newmove != null) {
@@ -60,43 +59,7 @@ public class Game {
                 return this.board.droppiece(newmove.getColIndex(), piece);
             }
         }
-        */
         return move;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public Move addpiece(final int row, final int col, final PlayerPiece piece) throws MoveException {
-        Move move = this.board.droppiece(col, piece);
-        /*
-        if (this.variant == GameVariant.Attenta) {
-            Move newmove = attentaVariantCheck();
-            if (newmove != null) {
-                this.board.undoLastMove();
-                return this.board.droppiece(newmove.getColIndex(), piece);
-            }
-        }
-        */
-        return move;
-    }
-
-    /**
-     * board row size.
-     * @return - number.
-     * @deprecated
-     */
-    public int boardRowSize() {
-        return this.board.rowSize();
-    }
-
-    /**
-     * board column size.
-     * @return - number.
-     * @deprecated
-     */
-    public int boardColumnSize() {
-        return this.board.colSize();
     }
 
     /**
@@ -112,11 +75,9 @@ public class Game {
     public int[] boardSize() {
         return this.board.size();
     }
-    
-    /*
+
     private Move attentaVariantCheck() {
         VariantAttenta attenta = new VariantAttenta(this.board);
         return attenta.validateLastMove();
     }
-    */
 }
