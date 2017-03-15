@@ -198,7 +198,7 @@ public class NewGameMenu implements Menu {
     public void show() {
         if (this.newGameFrame.isPresent()) {
             this.newGameFrame.get().setVisible(true);
-            System.out.println("Showing New Game menu..."); // log for testing
+            System.out.println("Showing New Game menu..."); // log
             return;
         }
     }

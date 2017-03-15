@@ -32,8 +32,9 @@ import forzaquattro.view.View;
  * 
  *
  */
-public class ControllerImpl implements Controller {
+public final class ControllerImpl implements Controller {
 
+    private static final ControllerImpl SINGLETON = new ControllerImpl();
     private final Map<Difficult, Integer> difficultMap;
     private Game model;
     private Collection<View> views;
@@ -49,7 +50,7 @@ public class ControllerImpl implements Controller {
     /**
      * The constructor of the Controller.
      */
-    public ControllerImpl() {
+    private ControllerImpl() {
         this.views = Collections.synchronizedCollection(new LinkedList<>());
         this.currentPlayer = PlayerPiece.RED; // Player1 starts the game and is always red
         this.sm = new StatsManager();
@@ -60,6 +61,10 @@ public class ControllerImpl implements Controller {
         this.difficultMap.put(Difficult.MEDIUM, 4);
         this.difficultMap.put(Difficult.HARD, 6);
         
+    }
+    
+    public static ControllerImpl getControllerImpl() {
+        return SINGLETON;
     }
 
     @Override

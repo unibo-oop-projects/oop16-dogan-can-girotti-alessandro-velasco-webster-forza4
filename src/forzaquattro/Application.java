@@ -15,18 +15,17 @@ public final class Application {
     }
 
     /**
-     * 
+     * The static Main method that initializes controller and view and configures them.
      * @param args
      *              unused
      */
     public static void main(final String[] args) {
         System.out.println("Starting Forza4-5 application...");   // log
 
-        Controller c = new ControllerImpl();
+        Controller c = ControllerImpl.getControllerImpl();
         View v = new ViewImpl(c);
         c.registerView(v);
         v.getMenu().showMenu();
-
     }
 
 }
