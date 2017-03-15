@@ -51,7 +51,7 @@ public class ComputerPlayer implements Player {
     }
 
     private Boolean finished(final Board node) {
-        if (node.boardState() != BoardState.STILL_PLAYING) {
+        if (node.boardState(0) != BoardState.STILL_PLAYING) {
             return true;
         }
         return false;

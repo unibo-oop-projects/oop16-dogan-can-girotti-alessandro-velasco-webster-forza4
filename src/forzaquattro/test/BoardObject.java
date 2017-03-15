@@ -53,7 +53,7 @@ public class BoardObject {
             e.printStackTrace();
         }
         // horizontal check state test
-        assertEquals(BoardState.REDWON, b.boardState());
+        assertEquals(BoardState.REDWON, b.boardState(0));
         b.drawBoard();
         b.reset();
     }
@@ -93,7 +93,7 @@ public class BoardObject {
         }
 
         // horizontal check state test
-        assertEquals(BoardState.YELLOWWON, b.boardState());
+        assertEquals(BoardState.YELLOWWON, b.boardState(0));
         b.drawBoard();
         b.reset();
     }
@@ -126,7 +126,7 @@ public class BoardObject {
             e.printStackTrace();
         }
         b.drawBoard();
-        assertEquals(BoardState.YELLOWWON, b.boardState());
+        assertEquals(BoardState.YELLOWWON, b.boardState(0));
         
     }
     
@@ -159,7 +159,7 @@ public class BoardObject {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        assertEquals(BoardState.REDWON, b.boardState());
+        assertEquals(BoardState.REDWON, b.boardState(0));
         b.drawBoard();
     }
     
@@ -202,7 +202,7 @@ public class BoardObject {
             System.out.println(e.getMessage());
         }
         b.drawBoard();
-        assertEquals(BoardState.YELLOWWON, b.boardState());
+        assertEquals(BoardState.YELLOWWON, b.boardState(0));
         
     }
     
@@ -246,7 +246,7 @@ public class BoardObject {
             e.printStackTrace();
         }
         b.drawBoard();
-        assertEquals(BoardState.REDWON, b.boardState());
+        assertEquals(BoardState.REDWON, b.boardState(0));
     }
     
     
@@ -358,7 +358,7 @@ public class BoardObject {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        assertEquals(BoardState.YELLOWWON, b.boardState());
+        assertEquals(BoardState.YELLOWWON, b.boardState(0));
         b.drawBoard();
     }
     
@@ -377,7 +377,7 @@ public class BoardObject {
         assertEquals(8, b.size()[1]);
         
         b = new BoardImpl(GameVariant.Attenta);
-        assertEquals(9, b.size()[0]);
-        assertEquals(9, b.size()[1]);
+        assertEquals(6, b.size()[0]);
+        assertEquals(7, b.size()[1]);
     }
 }

@@ -21,7 +21,7 @@ public class Game {
     public Game(final GameType gametype, final GameVariant gvariant) {
         this.board = new BoardImpl(gvariant);
         this.type = gametype;
-        //this.variant = gvariant;
+        this.variant = gvariant;
     }
 
     /**
@@ -43,7 +43,7 @@ public class Game {
      * {@inheritDoc}
      */
     public BoardState getCurrentGameState() {
-        BoardState state = board.boardState();
+        BoardState state = board.boardState(0);
         return state;
     }
 

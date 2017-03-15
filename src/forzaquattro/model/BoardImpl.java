@@ -67,20 +67,22 @@ public class BoardImpl implements Board {
     }
 
     @Override
-    public BoardState boardState() {
+    public BoardState boardState(int checkThis) {
         for (int i = 0; i < this.maxRow; i++) {
             for (int j = 0; j < this.maxCol; j++) {
-                BoardState state = this.checkHorizontal(i, j);
-                if (state != BoardState.STILL_PLAYING) {
-                    return state;
-                }
-                state = this.checkVertical(i, j);
-                if (state != BoardState.STILL_PLAYING) {
-                    return state;
-                }
-                state = this.checkDiagonal(i, j);
-                if (state != BoardState.STILL_PLAYING) {
-                    return state;
+                if (checkThis == 0 || boardCellValue(i, j) == checkThis) {
+                    BoardState state = this.checkHorizontal(i, j);
+                    if (state != BoardState.STILL_PLAYING) {
+                        return state;
+                    }
+                    state = this.checkVertical(i, j);
+                    if (state != BoardState.STILL_PLAYING) {
+                        return state;
+                    }
+                    state = this.checkDiagonal(i, j);
+                    if (state != BoardState.STILL_PLAYING) {
+                        return state;
+                    }
                 }
             }
         }
@@ -388,11 +390,11 @@ public class BoardImpl implements Board {
     }
     @Override
     public List<Move> getPossibleMoves() {
-        if (this.variant != GameVariant.Attenta) {
+        //if (this.variant != GameVariant.Attenta) {
             return this.possibleMovesStandardVariant();
-        } else {
-            return this.possibleMovesGoMokuVariant();
-        }
+        //} else {
+            //return this.possibleMovesGoMokuVariant();
+        //}
     }
     
     private List<Move> possibleMovesStandardVariant() {
@@ -408,6 +410,7 @@ public class BoardImpl implements Board {
         return moves;
     }
     
+    /* remove for now. will be used if gomoku variant will be added.
     private List<Move> possibleMovesGoMokuVariant() {
         List<Move> moves = new ArrayList<Move>(); 
         for (int r = 0; r < this.maxRow; r++) {
@@ -419,4 +422,5 @@ public class BoardImpl implements Board {
         }
         return moves;
     }
+    */
 }

@@ -29,13 +29,14 @@ public interface Board extends Cloneable {
     Move droppiece(int row, int col, PlayerPiece piece) throws MoveException;
 
     /**
+     * @param checkThis - if not 0 boardState will check only for this {checkThis}.
      * @return - <code>STILL_PLAYING</code> if the current board is still playable.
      *           <code>REDWON</code> if the player playing with red piece won the game.
      *           <code>YELLOWWON</code> if the player playing with yellow piece won the game.
      *           <code>DRAW</code> if the current board is full and has no winner or
      *           given the current state, all remaining moves will only lead to draw.
      */
-    BoardState boardState();
+    BoardState boardState(int checkThis);
 
     /**
      *
