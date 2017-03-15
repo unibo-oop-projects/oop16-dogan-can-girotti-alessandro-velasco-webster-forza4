@@ -4,6 +4,7 @@ package forzaquattro.test;
 import static org.junit.Assert.*;
 
 import forzaquattro.model.Game;
+import forzaquattro.model.GameImpl;
 import forzaquattro.model.GameType;
 import forzaquattro.model.GameVariant;
 import forzaquattro.model.Move;
@@ -14,7 +15,7 @@ public class GameObject {
         
     @org.junit.Test
     public void attentavariant() {
-        Game game = new Game(GameType.PvsP, GameVariant.Attenta);
+        Game game = new GameImpl(GameType.PvsP, GameVariant.Attenta);
         Move move; 
         /*
          * - - - - - - -

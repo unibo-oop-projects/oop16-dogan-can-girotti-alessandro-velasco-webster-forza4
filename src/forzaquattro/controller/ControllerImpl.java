@@ -14,6 +14,7 @@ import forzaquattro.controller.Sound.Song;
 import forzaquattro.model.BoardState;
 import forzaquattro.model.ComputerPlayer;
 import forzaquattro.model.Game;
+import forzaquattro.model.GameImpl;
 import forzaquattro.model.GameType;
 import forzaquattro.model.GameVariant;
 import forzaquattro.model.Move;
@@ -68,7 +69,7 @@ public class ControllerImpl implements Controller {
         this.currentGameType = gt;
         this.currentGameVariant = gv;
 
-        this.model = new Game(gt, gv);
+        this.model = new GameImpl(gt, gv);
         size = this.model.boardSize();
         this.views.forEach(v -> v.drawTable(size[1], size[0]));
 
