@@ -55,9 +55,9 @@ public class ControllerImpl implements Controller {
         this.sm = new StatsManager();
         this.sound = new SoundImpl();
         this.difficultMap = new HashMap<>();
-        this.difficultMap.put(Difficult.EASY, 4);
+        this.difficultMap.put(Difficult.EASY, 2);
         //CHECKSTYLE:OFF: checkstyle:magicnumber
-        this.difficultMap.put(Difficult.MEDIUM, 5);
+        this.difficultMap.put(Difficult.MEDIUM, 4);
         this.difficultMap.put(Difficult.HARD, 6);
         
     }

@@ -8,6 +8,7 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InvalidClassException;
+import java.io.InvalidObjectException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
@@ -37,12 +38,16 @@ public class StatsManager {
 
         } catch (FileNotFoundException e) {
             System.out.println("[StatsManager] Stats file not found. Trying to create a new one...");
-            Stats s = new Stats();
-            this.writeNewStatsFile(s);
-            this.localStats = s;
+            this.localStats = new Stats();
+            this.writeNewStatsFile(this.localStats);
             System.out.println("[StatsManager] Stats file created.");
         } catch (InvalidClassException e) {
             System.out.println("[StatsManager] Old stats file found.");
+            this.deleteOldStatsFile();
+            this.localStats = new Stats();
+            this.writeNewStatsFile(this.localStats);
+        } catch (InvalidObjectException e) {
+            System.out.println("[StatsManager] Invalid stats file found.");
             this.deleteOldStatsFile();
             this.localStats = new Stats();
             this.writeNewStatsFile(this.localStats);
