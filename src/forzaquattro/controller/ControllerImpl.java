@@ -63,12 +63,14 @@ public class ControllerImpl implements Controller {
 
     @Override
     public void setSettings(final GameVariant gv, final GameType gt, final Difficult d) {
+        int size[];
         this.currentDifficult = d;
         this.currentGameType = gt;
         this.currentGameVariant = gv;
 
         this.model = new Game(gt, gv);
-        this.views.forEach(v -> v.drawTable(this.model.getCurrentBoard().colSize(), this.model.getCurrentBoard().rowSize()));
+        size = this.model.boardSize();
+        this.views.forEach(v -> v.drawTable(size[1], size[0]));
 
         if (gt.equals(GameType.PvsC)) {
             this.computerPlayer = new ComputerPlayer(PlayerPiece.YELLOW, this.difficultMap.get(d));

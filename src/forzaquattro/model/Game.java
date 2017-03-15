@@ -11,7 +11,7 @@ public class Game {
 
     private Board board;
     private GameType type;
-    //private GameVariant variant;
+    private GameVariant variant;
 
     /**
      * Game Constructor for connect 4 variant.
