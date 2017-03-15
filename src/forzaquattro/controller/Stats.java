@@ -14,7 +14,7 @@ import forzaquattro.model.GameVariant;
  *
  */
 public class Stats implements Serializable {
-    private static final long serialVersionUID = 4407387783050159929L;
+    private static final long serialVersionUID = 4407387783050169006L;
     private static final int WON_INDEX = 0;
     private static final int LOST_INDEX = 1;
     private static final int DRAW_INDEX = 2;
@@ -148,10 +148,8 @@ public class Stats implements Serializable {
      * 
      * @param d the difficult
      * @return total number of matches played vs Computer
-     * @param v
-     *          The variant 
-     * @param gt
-     *          the game type
+     * @param v The variant 
+     * @param gt the game type
      */
     public int getTotalMatches(final GameVariant v, final GameType gt, final Controller.Difficult d) {
         return this.getWons(v, gt, d) + this.getLosts(v, gt, d) + this.getDraws(v, gt, d);

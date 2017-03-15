@@ -7,6 +7,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InvalidClassException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
@@ -40,11 +41,22 @@ public class StatsManager {
             this.writeNewStatsFile(s);
             this.localStats = s;
             System.out.println("[StatsManager] Stats file created.");
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (InvalidClassException e) {
+            System.out.println("[StatsManager] Old stats file found.");
+            this.deleteOldStatsFile();
+            this.localStats = new Stats();
+            this.writeNewStatsFile(this.localStats);
         } catch (ClassNotFoundException e) {
             e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
+    }
+
+    private void deleteOldStatsFile() {
+        File f = new File(STATS_FILENAME);
+        f.delete();
+        System.out.println("[StatsManager] Old stats file deleted.");
     }
 
     /**
@@ -75,19 +87,12 @@ public class StatsManager {
         try {
             File f = new File(STATS_FILENAME);
             f.createNewFile();
+            System.out.println("[StatsManager] Created new Stats file in " + STATS_FILENAME);
         } catch (IOException e2) {
             e2.printStackTrace();
         }
 
-        try (ObjectOutputStream os = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(STATS_FILENAME)))) {
-            os.writeObject(s);
-
-
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        this.writeStats(s);
     }
 
 }

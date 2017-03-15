@@ -20,7 +20,7 @@ public final class Application {
      *              unused
      */
     public static void main(final String[] args) {
-        System.out.println("Starting Forza4 application...");   // log
+        System.out.println("Starting Forza4-5 application...");   // log
 
         Controller c = new ControllerImpl();
         View v = new ViewImpl(c);

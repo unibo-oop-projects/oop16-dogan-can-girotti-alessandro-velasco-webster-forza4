@@ -70,7 +70,7 @@ public class NewGameMenu implements Menu {
         final JRadioButton forza4VivianiButton = new JRadioButton("Viviani");
         forza4VivianiButton.setName(GameVariant.Viviani.toString());
 
-        final JRadioButton forza4AttentaButton = new JRadioButton("GoMoku");
+        final JRadioButton forza4AttentaButton = new JRadioButton("Attenta");
         forza4AttentaButton.setName(GameVariant.GoMoku.toString());
 
         final JRadioButton playerVsComputer = new JRadioButton("Player vs Computer");
