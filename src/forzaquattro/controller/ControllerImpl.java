@@ -178,14 +178,28 @@ public final class ControllerImpl implements Controller {
         Move m = this.model.getCurrentBoard().getLastMove();
         if (m != null) {
             this.model.getCurrentBoard().undoLastMove();
-            this.views.forEach(e -> e.undoLastMove(m.getRowIndex(), m.getColIndex()));
+            Move tmp = this.model.getCurrentBoard().getLastMove();
+            int lastCol;
+            if (tmp != null) {
+                lastCol = tmp.getColIndex();
+            } else {
+                lastCol = 0;
+            }
+            this.views.forEach(e -> e.undoLastMove(m.getRowIndex(), m.getColIndex(), lastCol));
             this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
             
             if (this.currentGameType.equals(GameType.PvsC)) {
                 Move m2 = this.model.getCurrentBoard().getLastMove();
                 if (m2 != null) {
                     this.model.getCurrentBoard().undoLastMove();
-                    this.views.forEach(e -> e.undoLastMove(m2.getRowIndex(), m2.getColIndex()));
+                    Move tmp2 = this.model.getCurrentBoard().getLastMove();
+                    int lastCol2;
+                    if (tmp2 != null) {
+                        lastCol2 = tmp.getColIndex();
+                    } else {
+                        lastCol2 = 0;
+                    }
+                    this.views.forEach(e -> e.undoLastMove(m2.getRowIndex(), m2.getColIndex(), lastCol2));
                     this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
                 }
             }
