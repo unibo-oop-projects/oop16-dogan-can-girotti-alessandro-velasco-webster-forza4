@@ -8,7 +8,7 @@ import forzaquattro.model.BoardImpl;
 import forzaquattro.model.BoardState;
 import forzaquattro.model.GameVariant;
 import forzaquattro.model.Move;
-import forzaquattro.model.PlayerPiece;
+import forzaquattro.model.PieceColor;
 import forzaquattro.utils.MoveException;
 import forzaquattro.utils.Utility;
 
@@ -35,19 +35,19 @@ public class BoardObject {
          */
         System.out.println("horizontalTest");
         try {
-            mov = b.droppiece(0, PlayerPiece.RED);
-            mov = b.droppiece(0, PlayerPiece.YELLOW);
-            mov = b.droppiece(2, PlayerPiece.RED);
+            mov = b.droppiece(0, PieceColor.RED);
+            mov = b.droppiece(0, PieceColor.YELLOW);
+            mov = b.droppiece(2, PieceColor.RED);
             // piece board indexes.
-            mov = b.droppiece(1, PlayerPiece.YELLOW);
+            mov = b.droppiece(1, PieceColor.YELLOW);
             assertEquals(0, mov.getRowIndex());
             assertEquals(1, mov.getColIndex());
 
-            mov = b.droppiece(3, PlayerPiece.RED);
-            mov = b.droppiece(0, PlayerPiece.YELLOW);
-            mov = b.droppiece(4, PlayerPiece.RED);
-            mov = b.droppiece(1, PlayerPiece.YELLOW);
-            mov = b.droppiece(5, PlayerPiece.RED);
+            mov = b.droppiece(3, PieceColor.RED);
+            mov = b.droppiece(0, PieceColor.YELLOW);
+            mov = b.droppiece(4, PieceColor.RED);
+            mov = b.droppiece(1, PieceColor.YELLOW);
+            mov = b.droppiece(5, PieceColor.RED);
         } catch (MoveException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
@@ -76,18 +76,18 @@ public class BoardObject {
          */
         System.out.println("verticalTest");
         try {
-            b.droppiece(0, PlayerPiece.RED);
-            b.droppiece(0, PlayerPiece.YELLOW);
-            b.droppiece(2, PlayerPiece.RED);
-            b.droppiece(1, PlayerPiece.YELLOW);
-            b.droppiece(3, PlayerPiece.RED);
-            b.droppiece(0, PlayerPiece.YELLOW);
-            b.droppiece(4, PlayerPiece.RED);
-            b.droppiece(1, PlayerPiece.YELLOW);
-            b.droppiece(4, PlayerPiece.RED);
-            b.droppiece(0, PlayerPiece.YELLOW);
-            b.droppiece(4, PlayerPiece.RED);
-            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(0, PieceColor.RED);
+            b.droppiece(0, PieceColor.YELLOW);
+            b.droppiece(2, PieceColor.RED);
+            b.droppiece(1, PieceColor.YELLOW);
+            b.droppiece(3, PieceColor.RED);
+            b.droppiece(0, PieceColor.YELLOW);
+            b.droppiece(4, PieceColor.RED);
+            b.droppiece(1, PieceColor.YELLOW);
+            b.droppiece(4, PieceColor.RED);
+            b.droppiece(0, PieceColor.YELLOW);
+            b.droppiece(4, PieceColor.RED);
+            b.droppiece(0, PieceColor.YELLOW);
         } catch (MoveException e) {
             e.printStackTrace();
         }
@@ -112,16 +112,16 @@ public class BoardObject {
          */
         System.out.println("diagonalTestBackward");
         try {
-            b.droppiece(0, PlayerPiece.RED);
-            b.droppiece(3, PlayerPiece.YELLOW);
-            b.droppiece(2, PlayerPiece.RED);
-            b.droppiece(2, PlayerPiece.YELLOW);
-            b.droppiece(1, PlayerPiece.RED);
-            b.droppiece(1, PlayerPiece.YELLOW);
-            b.droppiece(0, PlayerPiece.RED);
-            b.droppiece(1, PlayerPiece.YELLOW);
-            b.droppiece(0, PlayerPiece.RED);
-            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(0, PieceColor.RED);
+            b.droppiece(3, PieceColor.YELLOW);
+            b.droppiece(2, PieceColor.RED);
+            b.droppiece(2, PieceColor.YELLOW);
+            b.droppiece(1, PieceColor.RED);
+            b.droppiece(1, PieceColor.YELLOW);
+            b.droppiece(0, PieceColor.RED);
+            b.droppiece(1, PieceColor.YELLOW);
+            b.droppiece(0, PieceColor.RED);
+            b.droppiece(0, PieceColor.YELLOW);
         } catch (MoveException e) {
             e.printStackTrace();
         }
@@ -144,17 +144,17 @@ public class BoardObject {
          */
         System.out.println("diagonalTestForward");
         try {
-            b.droppiece(0, PlayerPiece.RED);
-            b.droppiece(1, PlayerPiece.YELLOW);
-            b.droppiece(1, PlayerPiece.RED);
-            b.droppiece(2, PlayerPiece.YELLOW);
-            b.droppiece(1, PlayerPiece.RED);
-            b.droppiece(2, PlayerPiece.YELLOW);
-            b.droppiece(2, PlayerPiece.RED);
-            b.droppiece(3, PlayerPiece.YELLOW);
-            b.droppiece(3, PlayerPiece.RED);
-            b.droppiece(3, PlayerPiece.YELLOW);
-            b.droppiece(3, PlayerPiece.RED);
+            b.droppiece(0, PieceColor.RED);
+            b.droppiece(1, PieceColor.YELLOW);
+            b.droppiece(1, PieceColor.RED);
+            b.droppiece(2, PieceColor.YELLOW);
+            b.droppiece(1, PieceColor.RED);
+            b.droppiece(2, PieceColor.YELLOW);
+            b.droppiece(2, PieceColor.RED);
+            b.droppiece(3, PieceColor.YELLOW);
+            b.droppiece(3, PieceColor.RED);
+            b.droppiece(3, PieceColor.YELLOW);
+            b.droppiece(3, PieceColor.RED);
         } catch (MoveException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
@@ -177,26 +177,26 @@ public class BoardObject {
          */
         System.out.println("diagonalcheck2Forward");
         try {
-            b.droppiece(3, PlayerPiece.RED);    // 1
-            b.droppiece(3, PlayerPiece.YELLOW); // 2
-            b.droppiece(5, PlayerPiece.RED);    // 3
-            b.droppiece(4, PlayerPiece.YELLOW); // 4
-            b.droppiece(4, PlayerPiece.RED);    // 5
-            b.droppiece(3, PlayerPiece.YELLOW); // 6
-            b.droppiece(5, PlayerPiece.RED);    // 7
-            b.droppiece(3, PlayerPiece.YELLOW); // 8
-            b.droppiece(3, PlayerPiece.RED);    // 9
-            b.droppiece(4, PlayerPiece.YELLOW); // 10
-            b.droppiece(5, PlayerPiece.RED);    // 11
-            b.droppiece(5, PlayerPiece.YELLOW); // 12
-            b.droppiece(1, PlayerPiece.RED);    // 13
-            b.droppiece(4, PlayerPiece.YELLOW); // 14
-            b.droppiece(2, PlayerPiece.RED);    // 15
-            b.droppiece(0, PlayerPiece.YELLOW); // 16
-            b.droppiece(6, PlayerPiece.RED);    // 17
-            b.droppiece(2, PlayerPiece.YELLOW); // 18
-            b.droppiece(6, PlayerPiece.RED);    // 19
-            b.droppiece(5, PlayerPiece.YELLOW); // 20
+            b.droppiece(3, PieceColor.RED);    // 1
+            b.droppiece(3, PieceColor.YELLOW); // 2
+            b.droppiece(5, PieceColor.RED);    // 3
+            b.droppiece(4, PieceColor.YELLOW); // 4
+            b.droppiece(4, PieceColor.RED);    // 5
+            b.droppiece(3, PieceColor.YELLOW); // 6
+            b.droppiece(5, PieceColor.RED);    // 7
+            b.droppiece(3, PieceColor.YELLOW); // 8
+            b.droppiece(3, PieceColor.RED);    // 9
+            b.droppiece(4, PieceColor.YELLOW); // 10
+            b.droppiece(5, PieceColor.RED);    // 11
+            b.droppiece(5, PieceColor.YELLOW); // 12
+            b.droppiece(1, PieceColor.RED);    // 13
+            b.droppiece(4, PieceColor.YELLOW); // 14
+            b.droppiece(2, PieceColor.RED);    // 15
+            b.droppiece(0, PieceColor.YELLOW); // 16
+            b.droppiece(6, PieceColor.RED);    // 17
+            b.droppiece(2, PieceColor.YELLOW); // 18
+            b.droppiece(6, PieceColor.RED);    // 19
+            b.droppiece(5, PieceColor.YELLOW); // 20
             
         } catch (MoveException e) {
             System.out.println(e.getMessage());
@@ -221,27 +221,27 @@ public class BoardObject {
          */
         System.out.println("diagonalTestForward");
         try {
-            b.droppiece(4, PlayerPiece.RED);
-            b.droppiece(5, PlayerPiece.YELLOW);
-            b.droppiece(5, PlayerPiece.RED);
-            b.droppiece(6, PlayerPiece.YELLOW);
-            b.droppiece(6, PlayerPiece.RED);
-            b.droppiece(7, PlayerPiece.YELLOW);
-            b.droppiece(7, PlayerPiece.RED);
-            b.droppiece(8, PlayerPiece.YELLOW);
-            b.droppiece(8, PlayerPiece.RED);
-            b.droppiece(4, PlayerPiece.YELLOW);
+            b.droppiece(4, PieceColor.RED);
+            b.droppiece(5, PieceColor.YELLOW);
+            b.droppiece(5, PieceColor.RED);
+            b.droppiece(6, PieceColor.YELLOW);
+            b.droppiece(6, PieceColor.RED);
+            b.droppiece(7, PieceColor.YELLOW);
+            b.droppiece(7, PieceColor.RED);
+            b.droppiece(8, PieceColor.YELLOW);
+            b.droppiece(8, PieceColor.RED);
+            b.droppiece(4, PieceColor.YELLOW);
             
-            b.droppiece(7, PlayerPiece.RED);
-            b.droppiece(4, PlayerPiece.YELLOW);
-            b.droppiece(7, PlayerPiece.RED);
-            b.droppiece(8, PlayerPiece.YELLOW);
+            b.droppiece(7, PieceColor.RED);
+            b.droppiece(4, PieceColor.YELLOW);
+            b.droppiece(7, PieceColor.RED);
+            b.droppiece(8, PieceColor.YELLOW);
             
-            b.droppiece(8, PlayerPiece.RED);
-            b.droppiece(5, PlayerPiece.YELLOW);
-            b.droppiece(8, PlayerPiece.RED);
-            b.droppiece(0, PlayerPiece.YELLOW);
-            b.droppiece(6, PlayerPiece.RED);
+            b.droppiece(8, PieceColor.RED);
+            b.droppiece(5, PieceColor.YELLOW);
+            b.droppiece(8, PieceColor.RED);
+            b.droppiece(0, PieceColor.YELLOW);
+            b.droppiece(6, PieceColor.RED);
         } catch (MoveException e) {
             e.printStackTrace();
         }
@@ -254,7 +254,7 @@ public class BoardObject {
     @org.junit.Test
     public void exceptionTests() {
         Board b = new BoardImpl(GameVariant.C4);
-        PlayerPiece p = PlayerPiece.RED;
+        PieceColor p = PieceColor.RED;
 
         try {
             b.droppiece(-1, p);
@@ -307,7 +307,7 @@ public class BoardObject {
         Move m = new Move(0, 0, 1);
         assertEquals(null, b.getLastMove());
         try {
-            bcopy.droppiece(0, PlayerPiece.RED);
+            bcopy.droppiece(0, PieceColor.RED);
         }  catch (MoveException e) {
             e.printStackTrace();
         }
@@ -338,22 +338,22 @@ public class BoardObject {
          */
         System.out.println("diagonalTestBackward");
         try {
-            b.droppiece(1, PlayerPiece.RED);
-            b.droppiece(4, PlayerPiece.YELLOW);
-            b.droppiece(3, PlayerPiece.RED);
-            b.droppiece(3, PlayerPiece.YELLOW);
-            b.droppiece(2, PlayerPiece.RED);
-            b.droppiece(2, PlayerPiece.YELLOW);
-            b.droppiece(1, PlayerPiece.RED);
-            b.droppiece(2, PlayerPiece.YELLOW);
-            b.droppiece(1, PlayerPiece.RED);
-            b.droppiece(1, PlayerPiece.YELLOW);
-            b.droppiece(0, PlayerPiece.RED);
-            b.droppiece(0, PlayerPiece.YELLOW);
-            b.droppiece(0, PlayerPiece.RED);
-            b.droppiece(0, PlayerPiece.YELLOW);
-            b.droppiece(5, PlayerPiece.RED);
-            b.droppiece(0, PlayerPiece.YELLOW);
+            b.droppiece(1, PieceColor.RED);
+            b.droppiece(4, PieceColor.YELLOW);
+            b.droppiece(3, PieceColor.RED);
+            b.droppiece(3, PieceColor.YELLOW);
+            b.droppiece(2, PieceColor.RED);
+            b.droppiece(2, PieceColor.YELLOW);
+            b.droppiece(1, PieceColor.RED);
+            b.droppiece(2, PieceColor.YELLOW);
+            b.droppiece(1, PieceColor.RED);
+            b.droppiece(1, PieceColor.YELLOW);
+            b.droppiece(0, PieceColor.RED);
+            b.droppiece(0, PieceColor.YELLOW);
+            b.droppiece(0, PieceColor.RED);
+            b.droppiece(0, PieceColor.YELLOW);
+            b.droppiece(5, PieceColor.RED);
+            b.droppiece(0, PieceColor.YELLOW);
         } catch (MoveException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();

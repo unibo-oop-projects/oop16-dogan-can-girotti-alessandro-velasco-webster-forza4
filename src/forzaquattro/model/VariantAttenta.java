@@ -25,8 +25,8 @@ public class VariantAttenta {
     public Move validateLastMove() {
         Move move = board.getLastMove();
         int movevalue = move.getValue() == 1 ? -1 : 1;
-        PlayerPiece nextplayer = Utility.convertCountToPlayerPiece(movevalue);
-        BoardState playerState = (nextplayer == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
+        PieceColor nextplayer = Utility.convertCountToPlayerPiece(movevalue);
+        BoardState playerState = (nextplayer == PieceColor.RED ? BoardState.REDWON : BoardState.YELLOWWON);
         BoardState state;
         Move newmove;
         // simulate opponent next move 

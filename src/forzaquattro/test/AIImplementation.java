@@ -12,7 +12,7 @@ import forzaquattro.model.GameVariant;
 import forzaquattro.model.HumanPlayer;
 import forzaquattro.model.Move;
 import forzaquattro.model.Player;
-import forzaquattro.model.PlayerPiece;
+import forzaquattro.model.PieceColor;
 import forzaquattro.utils.MoveException;
 
 public class AIImplementation {
@@ -20,8 +20,8 @@ public class AIImplementation {
     @org.junit.Test
     public void testwin() {
         Game game = new GameImpl(GameType.PvsC, GameVariant.C4);
-        Player p1 = new HumanPlayer(PlayerPiece.RED, "t");
-        Player c1 = new ComputerPlayer(PlayerPiece.YELLOW, 6);
+        Player p1 = new HumanPlayer(PieceColor.RED, "t");
+        Player c1 = new ComputerPlayer(PieceColor.YELLOW, 6);
         Move m = null;
         try {
             //m = c1.makeMove(game);
@@ -46,8 +46,8 @@ public class AIImplementation {
     @org.junit.Test
     public void teststopopfromwinning() {
         Game game = new GameImpl(GameType.PvsC, GameVariant.C4);
-        Player p1 = new HumanPlayer(PlayerPiece.RED, "t");
-        Player c1 = new ComputerPlayer(PlayerPiece.YELLOW, 6);
+        Player p1 = new HumanPlayer(PieceColor.RED, "t");
+        Player c1 = new ComputerPlayer(PieceColor.YELLOW, 6);
         Move m = null;
         try {
             //m = c1.makeMove(game);

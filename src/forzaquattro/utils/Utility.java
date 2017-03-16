@@ -1,7 +1,7 @@
 package forzaquattro.utils;
 
 import forzaquattro.model.BoardState;
-import forzaquattro.model.PlayerPiece;
+import forzaquattro.model.PieceColor;
 
 /**
  * holds method that can be shared with other methods/class.
@@ -16,8 +16,8 @@ public final class Utility {
      * @param piece - current player piece.
      * @return - opponent piece.
      */
-    public static PlayerPiece getOpponentPiece(final PlayerPiece piece) {
-        return (piece == PlayerPiece.RED ? PlayerPiece.YELLOW : PlayerPiece.RED);
+    public static PieceColor getOpponentPiece(final PieceColor piece) {
+        return (piece == PieceColor.RED ? PieceColor.YELLOW : PieceColor.RED);
     }
 
     /**
@@ -25,8 +25,8 @@ public final class Utility {
      * @param piece - current Piece.
      * @return - <code>Y</code> if playerpiece is equal to Yellow otherwise <code>R</code>.
      */
-    public static int getColorPieceEquivalentInInt(final PlayerPiece piece) {
-        return (piece == PlayerPiece.RED ? 1 : -1);
+    public static int getColorPieceEquivalentInInt(final PieceColor piece) {
+        return (piece == PieceColor.RED ? 1 : -1);
     }
 
     /**
@@ -43,15 +43,15 @@ public final class Utility {
      * @param c - <code>number</code> > 0 := PlayerPiece.RED ortherwise PlayerPiece.YELLOW.
      * @return - PlayerPiece.
      */
-    public static PlayerPiece convertCountToPlayerPiece(final int c) {
-        return (c > 0 ? PlayerPiece.RED : c < 0 ? PlayerPiece.YELLOW : null);
+    public static PieceColor convertCountToPlayerPiece(final int c) {
+        return (c > 0 ? PieceColor.RED : c < 0 ? PieceColor.YELLOW : null);
     }
     /**
      * 
      * @param piece - current player piece.
      * @return - equivalent BoardState for player piece.
      */
-    public static BoardState playerBoardState(final PlayerPiece piece) {
-        return (piece == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
+    public static BoardState playerBoardState(final PieceColor piece) {
+        return (piece == PieceColor.RED ? BoardState.REDWON : BoardState.YELLOWWON);
     }
 }

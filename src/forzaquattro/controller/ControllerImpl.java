@@ -18,7 +18,7 @@ import forzaquattro.model.GameImpl;
 import forzaquattro.model.GameType;
 import forzaquattro.model.GameVariant;
 import forzaquattro.model.Move;
-import forzaquattro.model.PlayerPiece;
+import forzaquattro.model.PieceColor;
 import forzaquattro.utils.MoveException;
 import forzaquattro.utils.Pair;
 import forzaquattro.utils.Utility;
@@ -38,7 +38,7 @@ public final class ControllerImpl implements Controller {
     private final Map<Difficult, Integer> difficultMap;
     private Game model;
     private Collection<View> views;
-    private PlayerPiece currentPlayer;
+    private PieceColor currentPlayer;
     private Difficult currentDifficult;
     private GameType currentGameType;
     private GameVariant currentGameVariant;
@@ -52,7 +52,7 @@ public final class ControllerImpl implements Controller {
      */
     private ControllerImpl() {
         this.views = Collections.synchronizedCollection(new LinkedList<>());
-        this.currentPlayer = PlayerPiece.RED; // Player1 starts the game and is always red
+        this.currentPlayer = PieceColor.RED; // Player1 starts the game and is always red
         this.sm = new StatsManager();
         this.sound = new SoundImpl();
         this.difficultMap = new HashMap<>();
@@ -79,12 +79,12 @@ public final class ControllerImpl implements Controller {
         this.views.forEach(v -> v.drawTable(size[1], size[0]));
 
         if (gt.equals(GameType.PvsC)) {
-            this.computerPlayer = new ComputerPlayer(PlayerPiece.YELLOW, this.difficultMap.get(d));
+            this.computerPlayer = new ComputerPlayer(PieceColor.YELLOW, this.difficultMap.get(d));
         }
     }
 
     @Override
-    public PlayerPiece getCurrentPlayer() {
+    public PieceColor getCurrentPlayer() {
         return this.currentPlayer;
     }
 
@@ -107,13 +107,13 @@ public final class ControllerImpl implements Controller {
             int newCol = newMove.getColIndex();
             this.views.forEach(e -> e.drawMove(newCol, newRow));
             this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
-            this.sound.play(this.currentPlayer.equals(PlayerPiece.RED) ? Song.MOVE1 : Song.MOVE2);
+            this.sound.play(this.currentPlayer.equals(PieceColor.RED) ? Song.MOVE1 : Song.MOVE2);
 
             if (!this.getMatchResult().equals(BoardState.STILL_PLAYING)) { // match is over
                 BoardState b = this.getMatchResult();
                 System.out.println("Game finished. Result: " + b); // log
                 this.sound.play(Song.FINISH);
-                this.currentPlayer = PlayerPiece.RED; // reset first player to RED
+                this.currentPlayer = PieceColor.RED; // reset first player to RED
 
                 SwingUtilities.invokeLater(() -> {
                     this.sm.writeStats(this.sm.getStats());
@@ -134,7 +134,7 @@ public final class ControllerImpl implements Controller {
                             this.views.forEach(e -> e.matchFinished(true));
                 }
             }
-            if (this.currentGameType.equals(GameType.PvsC) && this.currentPlayer.equals(PlayerPiece.YELLOW)) {  // tocca al computerplayer
+            if (this.currentGameType.equals(GameType.PvsC) && this.currentPlayer.equals(PieceColor.YELLOW)) {  // tocca al computerplayer
                 this.views.forEach(e -> e.computerTurn());
                 Thread t = new Thread(new Runnable() {
                     @Override

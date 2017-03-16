@@ -15,7 +15,7 @@ public interface Player {
     /**
      * @return color of player piece.
      */
-    PlayerPiece getPlayerColorPiece();
+    PieceColor getPlayerColorPiece();
 
     /**
      * @return player name.

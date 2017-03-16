@@ -8,7 +8,7 @@ import forzaquattro.model.GameImpl;
 import forzaquattro.model.GameType;
 import forzaquattro.model.GameVariant;
 import forzaquattro.model.Move;
-import forzaquattro.model.PlayerPiece;
+import forzaquattro.model.PieceColor;
 import forzaquattro.utils.MoveException;
 
 public class GameObject {
@@ -26,13 +26,13 @@ public class GameObject {
          * R Y R R R - -
          */
         try {
-            game.addpiece(0, PlayerPiece.RED);
-            game.addpiece(0, PlayerPiece.YELLOW);
-            game.addpiece(2, PlayerPiece.RED);
-            game.addpiece(1, PlayerPiece.YELLOW);
-            game.addpiece(3, PlayerPiece.RED);
-            game.addpiece(0, PlayerPiece.YELLOW);
-            game.addpiece(4, PlayerPiece.RED);
+            game.addpiece(0, PieceColor.RED);
+            game.addpiece(0, PieceColor.YELLOW);
+            game.addpiece(2, PieceColor.RED);
+            game.addpiece(1, PieceColor.YELLOW);
+            game.addpiece(3, PieceColor.RED);
+            game.addpiece(0, PieceColor.YELLOW);
+            game.addpiece(4, PieceColor.RED);
             /*
              * Move theorically will produce this board.
              * 
@@ -44,7 +44,7 @@ public class GameObject {
              * [Y][Y][-][-][-][-][-][1]
              * [R][Y][R][R][R][-][-][0]
              */
-            move = game.addpiece(1, PlayerPiece.YELLOW);
+            move = game.addpiece(1, PieceColor.YELLOW);
 
             /*
              * But Variant Attenta will force player yellow to this move:

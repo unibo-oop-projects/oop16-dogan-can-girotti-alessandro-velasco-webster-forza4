@@ -2,7 +2,7 @@ package forzaquattro.controller;
 
 import forzaquattro.model.GameType;
 import forzaquattro.model.GameVariant;
-import forzaquattro.model.PlayerPiece;
+import forzaquattro.model.PieceColor;
 import forzaquattro.view.MenuManager;
 import forzaquattro.view.View;
 
@@ -28,7 +28,7 @@ public interface Controller {
      * @return
      *          The current player
      */
-    PlayerPiece getCurrentPlayer();
+    PieceColor getCurrentPlayer();
 
     /**
      * getter for menu manager.

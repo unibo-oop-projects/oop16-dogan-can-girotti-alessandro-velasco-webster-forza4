@@ -49,7 +49,7 @@ public class GameImpl implements Game {
     /**
      * {@inheritDoc}
      */
-    public Move addpiece(final int col, final PlayerPiece piece) throws MoveException {
+    public Move addpiece(final int col, final PieceColor piece) throws MoveException {
         Move move = this.board.droppiece(col, piece);
         if (this.variant == GameVariant.Attenta) {
             Move newmove = attentaVariantCheck();

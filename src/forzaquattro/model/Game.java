@@ -32,7 +32,7 @@ public interface Game {
      * @return - current move.
      * @throws MoveException - error thrown for invalid move.
      */
-    Move addpiece(final int col, final PlayerPiece piece) throws MoveException;
+    Move addpiece(final int col, final PieceColor piece) throws MoveException;
 
     /**
      * @return - List of winning moves.

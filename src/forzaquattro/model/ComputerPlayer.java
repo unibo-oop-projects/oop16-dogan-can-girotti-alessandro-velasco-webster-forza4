@@ -10,8 +10,8 @@ import forzaquattro.utils.Utility;
  */
 public class ComputerPlayer implements Player {
 
-    private PlayerPiece piece;
-    private PlayerPiece opPiece;
+    private PieceColor piece;
+    private PieceColor opPiece;
     private int aiLevel;
     private Board board;
 
@@ -20,7 +20,7 @@ public class ComputerPlayer implements Player {
      * @param p - Computer Piece.
      * @param compLevel - define how strong the computer level is.
      */
-    public ComputerPlayer(final PlayerPiece p, final int compLevel) {
+    public ComputerPlayer(final PieceColor p, final int compLevel) {
         this.piece = p;
         this.aiLevel = compLevel;
         this.opPiece = Utility.getOpponentPiece(p);
@@ -32,7 +32,7 @@ public class ComputerPlayer implements Player {
     }
 
     @Override
-    public PlayerPiece getPlayerColorPiece() {
+    public PieceColor getPlayerColorPiece() {
         return this.piece;
     }
 

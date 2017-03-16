@@ -3,7 +3,7 @@ package forzaquattro.model;
 /**
  *
  */
-public enum PlayerPiece {
+public enum PieceColor {
     /**
      * Set piece as color red.
      */

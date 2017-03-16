@@ -6,7 +6,7 @@ package forzaquattro.model;
  */
 public class HumanPlayer implements Player {
 
-    private PlayerPiece piece;
+    private PieceColor piece;
     private String playerName;
 
     /**
@@ -14,7 +14,7 @@ public class HumanPlayer implements Player {
      * @param p - PlayerPiece color.
      * @param name - Human player name
      */
-    public HumanPlayer(final PlayerPiece p, final String name) {
+    public HumanPlayer(final PieceColor p, final String name) {
         this.piece = p;
         this.playerName = name;
     }
@@ -26,7 +26,7 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public PlayerPiece getPlayerColorPiece() {
+    public PieceColor getPlayerColorPiece() {
         // TODO Auto-generated method stub
         return this.piece;
     }

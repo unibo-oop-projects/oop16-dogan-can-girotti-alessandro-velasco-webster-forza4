@@ -147,8 +147,8 @@ public class BoardImpl implements Board {
                     this.winPos.add(new Move(row, c, v));
                     c++;
                 }
-                PlayerPiece p = Utility.convertCountToPlayerPiece(count);
-                state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
+                PieceColor p = Utility.convertCountToPlayerPiece(count);
+                state = (p == PieceColor.RED ? BoardState.REDWON : BoardState.YELLOWWON);
             }
         }
         return state;
@@ -173,8 +173,8 @@ public class BoardImpl implements Board {
                     this.winPos.add(new Move(r, col, v));
                     r++;
                 }
-                PlayerPiece p = Utility.convertCountToPlayerPiece(count);
-                state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
+                PieceColor p = Utility.convertCountToPlayerPiece(count);
+                state = (p == PieceColor.RED ? BoardState.REDWON : BoardState.YELLOWWON);
             }
         }
         return state;
@@ -203,8 +203,8 @@ public class BoardImpl implements Board {
             }
 
             if (Math.abs(count) == this.winningPoints) {
-                PlayerPiece p = Utility.convertCountToPlayerPiece(count);
-                state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
+                PieceColor p = Utility.convertCountToPlayerPiece(count);
+                state = (p == PieceColor.RED ? BoardState.REDWON : BoardState.YELLOWWON);
             } else {
                 this.winPos.clear();
             }
@@ -223,8 +223,8 @@ public class BoardImpl implements Board {
                 r++;
             }
             if (Math.abs(count) == this.winningPoints) {
-                PlayerPiece p = Utility.convertCountToPlayerPiece(count);
-                state = (p == PlayerPiece.RED ? BoardState.REDWON : BoardState.YELLOWWON);
+                PieceColor p = Utility.convertCountToPlayerPiece(count);
+                state = (p == PieceColor.RED ? BoardState.REDWON : BoardState.YELLOWWON);
             } else {
                 this.winPos.clear();
             }
@@ -280,7 +280,7 @@ public class BoardImpl implements Board {
     }
 
     @Override
-    public Move droppiece(int col, PlayerPiece piece) throws MoveException {
+    public Move droppiece(int col, PieceColor piece) throws MoveException {
         String validate = this.validMove(col, piece);
         if (validate.length() > 0) {
             throw new MoveException(validate);
@@ -300,7 +300,7 @@ public class BoardImpl implements Board {
     }
     
     @Override
-    public Move droppiece(int row, int col, PlayerPiece piece) throws MoveException {
+    public Move droppiece(int row, int col, PieceColor piece) throws MoveException {
         String validate = this.validMove(col, piece);
         if (validate.length() > 0) {
             throw new MoveException(validate);
@@ -320,7 +320,7 @@ public class BoardImpl implements Board {
         throw new MoveException("Riga/Colonna piena!");
     }
 
-    private String validMove(final int col, final PlayerPiece piece) {
+    private String validMove(final int col, final PieceColor piece) {
         if (this.lastPiece() == piece) {
             return "Un giocatore non puo' giocare 2 volte di seguito!";
         }
@@ -369,7 +369,7 @@ public class BoardImpl implements Board {
         }
     }
     
-    private PlayerPiece lastPiece() {
+    private PieceColor lastPiece() {
         Move move = this.getLastMove();
         if (move != null) { 
             return Utility.convertCountToPlayerPiece(move.getValue());

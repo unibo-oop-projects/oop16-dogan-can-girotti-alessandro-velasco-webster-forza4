@@ -14,7 +14,7 @@ public interface Board extends Cloneable {
      * @return - Move[ contains row index and column index].
      * @throws MoveException - .
      */
-    Move droppiece(int col, PlayerPiece piece) throws MoveException;
+    Move droppiece(int col, PieceColor piece) throws MoveException;
 
     /** 
      * Place player piece to given column.
@@ -26,7 +26,7 @@ public interface Board extends Cloneable {
      * @return - Move[ contains row index and column index].
      * @throws MoveException - .
      */
-    Move droppiece(int row, int col, PlayerPiece piece) throws MoveException;
+    Move droppiece(int row, int col, PieceColor piece) throws MoveException;
 
     /**
      * @param checkThis - if not 0 boardState will check only for this {checkThis}.
