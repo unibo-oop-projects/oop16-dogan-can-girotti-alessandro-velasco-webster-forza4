@@ -276,6 +276,12 @@ public class ViewImpl implements View {
     @Override
     public void undoLastMove(final int row, final int col) {
         this.slots[row][col].setIcon(null);
-        updateTextField(col);
+        if (this.controller.getCurrentPlayer() == PieceColor.RED) {
+            this.whosNextField.setText("" + PLAYER2);
+            this.whosNextField.setBackground(Color.YELLOW);
+        } else {
+            this.whosNextField.setText("" + PLAYER1);
+            this.whosNextField.setBackground(Color.RED);
+        }
     }
 }
