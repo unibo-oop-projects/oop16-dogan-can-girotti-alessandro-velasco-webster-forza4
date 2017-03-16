@@ -76,7 +76,7 @@ public final class ControllerImpl implements Controller {
 
         this.model = new GameImpl(gt, gv);
         size = this.model.boardSize();
-        this.views.forEach(v -> v.drawTable(size[1], size[0]));
+        this.views.forEach(v -> v.drawTable(size[1], size[0], gv.toString()));
 
         if (gt.equals(GameType.PvsC)) {
             this.computerPlayer = new ComputerPlayer(PieceColor.YELLOW, this.difficultMap.get(d));
