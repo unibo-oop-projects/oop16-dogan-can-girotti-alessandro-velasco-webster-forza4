@@ -131,7 +131,7 @@ public class ViewImpl implements View {
         undoLastMove = new JButton("Undo the last move");
         undoLastMove.addActionListener(new ActionListener() {
             public void actionPerformed(final ActionEvent e) {
-                //controller.notifyUndoMove();
+                controller.notifyUndoMove();
             }
         });
         numberOfMovePanel.add(redMoveDoneField);
@@ -276,6 +276,6 @@ public class ViewImpl implements View {
     @Override
     public void undoLastMove(final int row, final int col) {
         this.slots[row][col].setIcon(null);
-        //changeCurrentPlayer();
+        updateTextField(col);
     }
 }
