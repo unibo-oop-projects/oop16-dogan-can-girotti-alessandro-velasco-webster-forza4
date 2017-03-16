@@ -10,7 +10,6 @@ import forzaquattro.utils.Utility;
  */
 public class ComputerPlayer implements Player {
 
-    private Move move;
     private PlayerPiece piece;
     private PlayerPiece opPiece;
     private int aiLevel;
@@ -42,7 +41,7 @@ public class ComputerPlayer implements Player {
      */
     @Override
     public String toString() {
-        return "Computer [c=" + this.piece + ", nextMoveCol=" + this.move + "]";
+        return "Computer [c=" + this.piece + "]";
     }
 
     @Override
