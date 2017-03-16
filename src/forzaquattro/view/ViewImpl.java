@@ -38,15 +38,6 @@ public class ViewImpl implements View {
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private static final double WIDTH_PERC = 0.5;
     private static final double HEIGHT_PERC = 0.8;
-    private static final String FRAME_NAME_FQ = "Forza 4";
-    private static final String FRAME_NAME_FC = "Forza 5";
-    private static final String FRAME_NAME_VIV = "Forza 4 Viviani";
-    private static final int F4ROW = 6;
-    private static final int F4COL = 7;
-    private static final int F5ROW = 7;
-    private static final int F5COL = 9;
-    private static final int F4VIVR = 8;
-    private static final int F4VIVC = 8;
     private PieceColor possibleWinner;
     private static final String PLAYER1 = "Player1";
     private static final String PLAYER2 = "Player2";
@@ -86,25 +77,13 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void drawTable(final int col, final int row) {
-        try {
-            if (row == F4ROW && col == F4COL) {
-                this.frame = new JFrame(FRAME_NAME_FQ); // forza4
-            } else if (row == F5ROW && col == F5COL) {
-                this.frame = new JFrame(FRAME_NAME_FC); // forza5
-            } else if (row == F4VIVR && col == F4VIVC) {
-                this.frame = new JFrame(FRAME_NAME_VIV); // forza4 viviani
-            }
-        } catch (NullPointerException e) {
-            e.getMessage();
-        }
+    public void drawTable(final int col, final int row, final String name) {
+        this.frame = new JFrame(name);
         GridLayout grid = new GridLayout(row, col);
         final JPanel panel = new JPanel();
         panel.setLayout(grid);
-
         final JPanel statPanel = new JPanel();
         statPanel.setLayout(new BoxLayout(statPanel, BoxLayout.LINE_AXIS));
-
         playerTurnField = new JTextField("Tocca al giocatore: ");
         playerTurnField.setEditable(false);
         statPanel.add(playerTurnField); //add the textfield to the panel
@@ -118,7 +97,6 @@ public class ViewImpl implements View {
             whosNextField.setBackground(Color.YELLOW);
         }
         statPanel.add(whosNextField);
-
         final JPanel numberOfMovePanel = new JPanel();
         numberOfMovePanel.setLayout(new BoxLayout(numberOfMovePanel, BoxLayout.Y_AXIS));
         this.nOfTotMove = 0;
@@ -137,10 +115,8 @@ public class ViewImpl implements View {
         numberOfMovePanel.add(redMoveDoneField);
         numberOfMovePanel.add(yellowMoveDoneField);
         numberOfMovePanel.add(totMoveDoneField);
-
         statPanel.add(numberOfMovePanel);
         statPanel.add(undoLastMove);
-
         slots = new JLabel[row][col];
         for (int r = row - 1; r >= 0; r--) {
             for (int c = 0; c < col; c++) {
@@ -276,6 +252,7 @@ public class ViewImpl implements View {
     @Override
     public void undoLastMove(final int row, final int col, final int lastMove) {
         this.slots[row][col].setIcon(null);
+        System.out.println("\n colonna ricevuta: " + lastMove);
         if (this.controller.getCurrentPlayer() == PieceColor.RED) {
             this.whosNextField.setText("" + PLAYER2);
             this.whosNextField.setBackground(Color.YELLOW);

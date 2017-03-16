@@ -16,8 +16,10 @@ public interface View {
      *              Columns
      * @param row
      *              Rows
+     * @param name
+     *              The name of the game's variant
      */
-    void drawTable(int col, int row);
+    void drawTable(int col, int row, String name);
 
     /**
      * Method called when player moves.
