@@ -23,7 +23,7 @@ public class BoardObject {
     //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void horizontalcheck() {
-        Board b = new BoardImpl(GameVariant.C4);
+        Board b = new BoardImpl(GameVariant.Forza4);
         Move mov;
         /* 
          * - - - - - - - 
@@ -64,7 +64,7 @@ public class BoardObject {
     //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void verticalcheck() {
-        Board b = new BoardImpl(GameVariant.C4);
+        Board b = new BoardImpl(GameVariant.Forza4);
         assertEquals(true, b.isEmpty());
         /*
          * - - - - - - - 
@@ -101,7 +101,7 @@ public class BoardObject {
     //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void diagonalcheckBackward () {
-        Board b = new BoardImpl(GameVariant.C4);
+        Board b = new BoardImpl(GameVariant.Forza4);
         /*
          * - - - - - - - 
          * - - - - - - - 
@@ -133,7 +133,7 @@ public class BoardObject {
     //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void diagonalcheckForward () {
-        Board b = new BoardImpl(GameVariant.C4);
+        Board b = new BoardImpl(GameVariant.Forza4);
         /*
          * - - - - - - - 
          * - - - - - - - 
@@ -166,7 +166,7 @@ public class BoardObject {
     //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void diagonalcheck2Forward () {
-        Board b = new BoardImpl(GameVariant.C4);
+        Board b = new BoardImpl(GameVariant.Forza4);
         /*
          * - - - - - - - 
          * - - - R - Y - 
@@ -208,7 +208,7 @@ public class BoardObject {
     
     @org.junit.Test
     public void diagonalC5TestForward () {
-        Board b = new BoardImpl(GameVariant.C5);
+        Board b = new BoardImpl(GameVariant.Forza5);
         /*
          * - - - - - - - - -
          * - - - - - - - - -
@@ -253,7 +253,7 @@ public class BoardObject {
     //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void exceptionTests() {
-        Board b = new BoardImpl(GameVariant.C4);
+        Board b = new BoardImpl(GameVariant.Forza4);
         PieceColor p = PieceColor.RED;
 
         try {
@@ -325,7 +325,7 @@ public class BoardObject {
     
     @org.junit.Test
     public void c5Test () {
-        Board b = new BoardImpl(GameVariant.C5);
+        Board b = new BoardImpl(GameVariant.Forza5);
         /*
          * - - - - - - - - -
          * - - - - - - - - -
@@ -364,11 +364,11 @@ public class BoardObject {
     
     @org.junit.Test
     public void otherTests() {
-        Board b = new BoardImpl(GameVariant.C5);
+        Board b = new BoardImpl(GameVariant.Forza5);
         assertEquals(7, b.size()[0]);
         assertEquals(9, b.size()[1]);
         
-        b = new BoardImpl(GameVariant.C4);
+        b = new BoardImpl(GameVariant.Forza4);
         assertEquals(6, b.size()[0]);
         assertEquals(7, b.size()[1]);
         

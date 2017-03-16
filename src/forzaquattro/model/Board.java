@@ -43,6 +43,12 @@ public interface Board extends Cloneable {
      * Clear all the moves done so far.
      */
     void reset();
+
+    /**
+     * @param color - color to get.
+     * @return - last column where the color piece is set/drop.
+     */
+    Move getLastMoveByColor(PieceColor color);
     /**
      * 
      * @return - last column where the piece is set/drop.

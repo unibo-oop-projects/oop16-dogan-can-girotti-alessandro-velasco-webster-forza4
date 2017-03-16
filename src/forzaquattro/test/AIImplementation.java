@@ -18,7 +18,7 @@ public class AIImplementation {
     
     @org.junit.Test
     public void testwin() {
-        Game game = new GameImpl(GameType.PvsC, GameVariant.C4);
+        Game game = new GameImpl(GameType.PvsC, GameVariant.Forza4);
         Player c1 = new ComputerPlayer(PieceColor.YELLOW, 6);
         Move m = null;
         try {
@@ -40,7 +40,7 @@ public class AIImplementation {
     }
     @org.junit.Test
     public void teststopopfromwinning() {
-        Game game = new GameImpl(GameType.PvsC, GameVariant.C4);
+        Game game = new GameImpl(GameType.PvsC, GameVariant.Forza4);
         Player c1 = new ComputerPlayer(PieceColor.YELLOW, 6);
         Move m = null;
         try {

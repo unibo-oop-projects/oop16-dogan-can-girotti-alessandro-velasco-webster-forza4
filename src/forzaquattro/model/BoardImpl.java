@@ -39,7 +39,7 @@ public class BoardImpl implements Board {
         if (this.variant == GameVariant.Viviani) {
             this.maxCol = 8;
             this.maxRow = 8;
-        } else if (this.variant == GameVariant.C5) {
+        } else if (this.variant == GameVariant.Forza5) {
             this.maxRow = 7;
             this.maxCol = 9;
             this.winningPoints = 5;
@@ -95,6 +95,23 @@ public class BoardImpl implements Board {
     @Override
     public void reset() {
         this.setBoardSize();
+    }
+    
+    @Override
+    public Move getLastMoveByColor(PieceColor color) {
+        Move move;
+        int colorInNum = Utility.getColorPieceEquivalentInInt(color);
+        int moveCount = this.moveCount();
+        MoveMemento state = this.savedStates.getLastState();
+        if (state != null) {
+            move = state.getMove();
+            if (move.getValue() == colorInNum) {
+                return move;
+            } else if (moveCount >= 2) {
+                return this.savedStates.get(moveCount - 2).getMove();
+            }
+        }
+        return null;
     }
 
     @Override

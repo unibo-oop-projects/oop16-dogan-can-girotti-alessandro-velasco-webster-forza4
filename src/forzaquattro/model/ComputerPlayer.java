@@ -271,7 +271,4 @@ public class ComputerPlayer implements Player {
         return horizontalpoints + verticalpoints + diagonalpoints1 + diagonalpoints2;
     }
 
-    public String Ciao() {
-        return "ç£";
-    }
 }

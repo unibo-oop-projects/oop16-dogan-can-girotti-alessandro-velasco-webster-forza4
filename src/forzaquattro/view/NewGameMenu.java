@@ -62,10 +62,10 @@ public class NewGameMenu implements Menu {
         final JButton backButton = new JButton("Back");
 
         final JRadioButton forza4Button = new JRadioButton("Forza 4");
-        forza4Button.setName(GameVariant.C4.toString());
+        forza4Button.setName(GameVariant.Forza4.toString());
 
         final JRadioButton forza5Button = new JRadioButton("Forza 5");
-        forza5Button.setName(GameVariant.C5.toString());
+        forza5Button.setName(GameVariant.Forza5.toString());
 
         final JRadioButton forza4VivianiButton = new JRadioButton("Viviani");
         forza4VivianiButton.setName(GameVariant.Viviani.toString());
@@ -145,12 +145,12 @@ public class NewGameMenu implements Menu {
         forza4Button.doClick();     // Default config: forza4, Player vs Computer, difficult Hard
         playerVsComputer.doClick();
         hardButton.doClick();
-        this.selectedGameVariant = GameVariant.C4;
+        this.selectedGameVariant = GameVariant.Forza4;
         this.selectedGameType = GameType.PvsC;
         this.selectedDifficult = Controller.Difficult.HARD;
 
-        forza4Button.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.C4);
-        forza5Button.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.C5);
+        forza4Button.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.Forza4);
+        forza5Button.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.Forza5);
         forza4VivianiButton.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.Viviani);
         forza4AttentaButton.addActionListener(e -> NewGameMenu.this.selectedGameVariant = GameVariant.Attenta);
 
