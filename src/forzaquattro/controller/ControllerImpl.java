@@ -179,12 +179,14 @@ public final class ControllerImpl implements Controller {
         if (m != null) {
             this.model.getCurrentBoard().undoLastMove();
             this.views.forEach(e -> e.undoLastMove(m.getRowIndex(), m.getColIndex()));
+            this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
             
             if (this.currentGameType.equals(GameType.PvsC)) {
                 Move m2 = this.model.getCurrentBoard().getLastMove();
                 if (m2 != null) {
                     this.model.getCurrentBoard().undoLastMove();
                     this.views.forEach(e -> e.undoLastMove(m2.getRowIndex(), m2.getColIndex()));
+                    this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
                 }
             }
         }
