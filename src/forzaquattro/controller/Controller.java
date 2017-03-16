@@ -61,6 +61,12 @@ public interface Controller {
     StatsManager getStatsManager();
 
     /**
+     * Called by the view, requests the cancellation of the last move.
+     * if GameType is set to Player vs CPU the last two moves will deleted.
+     */
+    void notifyUndoMove();
+
+    /**
      * Settings for the Difficult.
      *
      */
