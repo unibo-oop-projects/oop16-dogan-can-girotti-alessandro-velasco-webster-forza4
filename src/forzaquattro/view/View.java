@@ -73,6 +73,8 @@ public interface View {
      *              the row
      * @param col
      *              the column
+     * @param lastMove
+     *              the column of the last move
      */
-    void undoLastMove(int row, int col);
+    void undoLastMove(int row, int col, int lastMove);
 }

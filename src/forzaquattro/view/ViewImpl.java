@@ -274,14 +274,18 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void undoLastMove(final int row, final int col) {
+    public void undoLastMove(final int row, final int col, final int lastMove) {
         this.slots[row][col].setIcon(null);
         if (this.controller.getCurrentPlayer() == PieceColor.RED) {
             this.whosNextField.setText("" + PLAYER2);
             this.whosNextField.setBackground(Color.YELLOW);
+            this.yellowMoveDoneField.setText("L'ultima mossa fatta dal giocatore 2 e' sulla colonna: " + lastMove);
         } else {
             this.whosNextField.setText("" + PLAYER1);
             this.whosNextField.setBackground(Color.RED);
+            this.redMoveDoneField.setText("L'ultima mossa fatta dal giocatore 1 e' sulla colonna: " + lastMove);
         }
+        this.nOfTotMove -= 1;
+        this.totMoveDoneField.setText("Numero di mosse eseguite in totale: " + this.nOfTotMove);
     }
 }
