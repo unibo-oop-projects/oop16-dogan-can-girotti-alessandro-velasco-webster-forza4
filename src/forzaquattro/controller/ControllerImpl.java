@@ -184,7 +184,7 @@ public final class ControllerImpl implements Controller {
                 Move m2 = this.model.getCurrentBoard().getLastMove();
                 if (m2 != null) {
                     this.model.getCurrentBoard().undoLastMove();
-                    this.views.forEach(e -> e.undoLastMove(m.getRowIndex(), m.getColIndex()));
+                    this.views.forEach(e -> e.undoLastMove(m2.getRowIndex(), m2.getColIndex()));
                 }
             }
         }
