@@ -66,4 +66,13 @@ public interface View {
      *                         a List with the coordinates of the winning sequence
      */
     void showWinningPieces(List<Pair<Integer, Integer>> winningSequence);
+
+    /**
+     * 
+     * @param row 
+     *              the row
+     * @param col
+     *              the column
+     */
+    void undoLastMove(int row, int col);
 }

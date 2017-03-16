@@ -5,6 +5,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.net.URL;
@@ -12,6 +14,7 @@ import java.util.List;
 
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -22,6 +25,8 @@ import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
 import forzaquattro.controller.Controller;
+import forzaquattro.model.BoardImpl;
+import forzaquattro.model.GameVariant;
 import forzaquattro.utils.Pair;
 
 /**
@@ -59,6 +64,7 @@ public class ViewImpl implements View {
     private JTextField totMoveDoneField;
     private JTextField redMoveDoneField;
     private JTextField yellowMoveDoneField;
+    private JButton undoLastMove;
 
     //The image URL and declarations
     private final URL winnerURL = ViewImpl.class.getResource("/images/winner.png");
@@ -104,7 +110,6 @@ public class ViewImpl implements View {
 
         this.currentPlayer = Player.PLAYER1; //the red player always start the game
         whosNextField = new JLabel("" + this.currentPlayer);
-        //whosNextField.setEditable(false);
         whosNextField.setOpaque(true);
         whosNextField.setBackground(Color.RED); //the red player always start the game
         statPanel.add(whosNextField);
@@ -118,11 +123,18 @@ public class ViewImpl implements View {
         redMoveDoneField.setEditable(false);
         yellowMoveDoneField = new JTextField("Il giocatore 2 deve ancora fare la prima mossa.");
         yellowMoveDoneField.setEditable(false);
+        undoLastMove = new JButton("Undo the last move");
+        undoLastMove.addActionListener(new ActionListener() {
+            public void actionPerformed(final ActionEvent e) {
+                controller.notifyUndoMove();
+            }
+        });
         numberOfMovePanel.add(redMoveDoneField);
         numberOfMovePanel.add(yellowMoveDoneField);
         numberOfMovePanel.add(totMoveDoneField);
 
         statPanel.add(numberOfMovePanel);
+        statPanel.add(undoLastMove);
 
         slots = new JLabel[row][col];
         for (int r = row - 1; r >= 0; r--) {
@@ -262,5 +274,11 @@ public class ViewImpl implements View {
                 int col = p.getY();
                 slots[row][col].setIcon(winner);
         }
+    }
+
+    @Override
+    public void undoLastMove(final int row, final int col) {
+        this.slots[row][col].setIcon(null);
+        changeCurrentPlayer();
     }
 }
