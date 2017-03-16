@@ -9,7 +9,6 @@ import forzaquattro.model.Game;
 import forzaquattro.model.GameImpl;
 import forzaquattro.model.GameType;
 import forzaquattro.model.GameVariant;
-import forzaquattro.model.HumanPlayer;
 import forzaquattro.model.Move;
 import forzaquattro.model.Player;
 import forzaquattro.model.PieceColor;
@@ -20,53 +19,45 @@ public class AIImplementation {
     @org.junit.Test
     public void testwin() {
         Game game = new GameImpl(GameType.PvsC, GameVariant.C4);
-        Player p1 = new HumanPlayer(PieceColor.RED, "t");
         Player c1 = new ComputerPlayer(PieceColor.YELLOW, 6);
         Move m = null;
         try {
-            //m = c1.makeMove(game);
-            game.addpiece(0, p1.getPlayerColorPiece());
+            game.addpiece(0, PieceColor.RED);
             game.addpiece(3, c1.getPlayerColorPiece());
-            game.addpiece(0, p1.getPlayerColorPiece());
+            game.addpiece(0, PieceColor.RED);
             game.addpiece(4, c1.getPlayerColorPiece());
-            game.addpiece(1, p1.getPlayerColorPiece());
+            game.addpiece(1, PieceColor.RED);
             game.addpiece(5, c1.getPlayerColorPiece());
-            game.addpiece(0, p1.getPlayerColorPiece());
+            game.addpiece(0, PieceColor.RED);
             m = c1.generatemove(game);
             System.out.println(m.getColIndex());
             assertEquals(2, m.getColIndex());
             game.addpiece(m.getColIndex(), c1.getPlayerColorPiece());
         } catch (MoveException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        //assertEquals(4, m.getColIndex());
         assertEquals(BoardState.YELLOWWON, game.getCurrentGameState());
     }
     @org.junit.Test
     public void teststopopfromwinning() {
         Game game = new GameImpl(GameType.PvsC, GameVariant.C4);
-        Player p1 = new HumanPlayer(PieceColor.RED, "t");
         Player c1 = new ComputerPlayer(PieceColor.YELLOW, 6);
         Move m = null;
         try {
-            //m = c1.makeMove(game);
-            game.addpiece(0, p1.getPlayerColorPiece());
+            game.addpiece(0, PieceColor.RED);
             game.addpiece(3, c1.getPlayerColorPiece());
-            game.addpiece(0, p1.getPlayerColorPiece());
+            game.addpiece(0, PieceColor.RED);
             game.addpiece(4, c1.getPlayerColorPiece());
-            game.addpiece(1, p1.getPlayerColorPiece());
+            game.addpiece(1, PieceColor.RED);
             game.addpiece(1, c1.getPlayerColorPiece());
-            game.addpiece(0, p1.getPlayerColorPiece());
+            game.addpiece(0, PieceColor.RED);
             m = c1.generatemove(game);
             System.out.println(m.getColIndex());
             assertEquals(0, m.getColIndex());
             game.addpiece(m.getColIndex(), c1.getPlayerColorPiece());
         } catch (MoveException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        //assertEquals(4, m.getColIndex());
         assertEquals(BoardState.STILL_PLAYING, game.getCurrentGameState());
     }
 }

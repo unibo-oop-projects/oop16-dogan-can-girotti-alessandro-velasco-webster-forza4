@@ -216,7 +216,7 @@ public class BoardImpl implements Board {
             r = row;
             count = 0;
             for (i = 0; i < this.winningPoints; i++) {
-                System.out.println(r + " " + c);
+                //System.out.println(r + " " + c);
                 this.winPos.add(new Move(r, c, v));
                 count += this.board.get(r).get(c);
                 c--;
