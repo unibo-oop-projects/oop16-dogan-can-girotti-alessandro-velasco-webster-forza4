@@ -21,13 +21,11 @@ public class HumanPlayer implements Player {
 
     @Override
     public PlayerType getType() {
-        // TODO Auto-generated method stub
         return PlayerType.HUMAN;
     }
 
     @Override
     public PieceColor getPlayerColorPiece() {
-        // TODO Auto-generated method stub
         return this.piece;
     }
 
@@ -41,13 +39,12 @@ public class HumanPlayer implements Player {
 
     @Override
     public String playerName() {
-        // TODO Auto-generated method stub
         return this.playerName;
     }
 
     @Override
     public Move generatemove(final Game current) {
-        // TODO Auto-generated method stub
+        // only for comupter player.
         return null;
     }
 
