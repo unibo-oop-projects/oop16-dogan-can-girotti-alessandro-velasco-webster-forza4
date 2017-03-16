@@ -183,9 +183,10 @@ public final class ControllerImpl implements Controller {
             if (tmp != null) {
                 lastCol = tmp.getColIndex();
             } else {
-                lastCol = 0;
+                lastCol = -1;
             }
-            this.views.forEach(e -> e.undoLastMove(m.getRowIndex(), m.getColIndex(), lastCol));
+            System.out.println("Last: " + (lastCol+1));
+            this.views.forEach(e -> e.undoLastMove(m.getRowIndex(), m.getColIndex(), lastCol+1));
             this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
             
             if (this.currentGameType.equals(GameType.PvsC)) {
@@ -197,9 +198,10 @@ public final class ControllerImpl implements Controller {
                     if (tmp2 != null) {
                         lastCol2 = tmp.getColIndex();
                     } else {
-                        lastCol2 = 0;
+                        lastCol2 = -1;
                     }
-                    this.views.forEach(e -> e.undoLastMove(m2.getRowIndex(), m2.getColIndex(), lastCol2));
+                    System.out.println("Last2: " + (lastCol2+1));
+                    this.views.forEach(e -> e.undoLastMove(m2.getRowIndex(), m2.getColIndex(), lastCol2+1));
                     this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
                 }
             }
