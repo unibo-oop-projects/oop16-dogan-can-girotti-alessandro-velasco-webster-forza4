@@ -177,8 +177,9 @@ public final class ControllerImpl implements Controller {
     public void notifyUndoMove() {
         Move m = this.model.getCurrentBoard().getLastMove();
         if (m != null) {
+            this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
             this.model.getCurrentBoard().undoLastMove();
-            Move tmp = this.model.getCurrentBoard().getLastMove();
+            Move tmp = this.model.getCurrentBoard().getLastMoveByColor(this.currentPlayer);
             int lastCol;
             if (tmp != null) {
                 lastCol = tmp.getColIndex();
@@ -187,13 +188,13 @@ public final class ControllerImpl implements Controller {
             }
             System.out.println("Last: " + (lastCol+1));
             this.views.forEach(e -> e.undoLastMove(m.getRowIndex(), m.getColIndex(), lastCol+1));
-            this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
-            
+
             if (this.currentGameType.equals(GameType.PvsC)) {
                 Move m2 = this.model.getCurrentBoard().getLastMove();
                 if (m2 != null) {
+                    this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
                     this.model.getCurrentBoard().undoLastMove();
-                    Move tmp2 = this.model.getCurrentBoard().getLastMove();
+                    Move tmp2 = this.model.getCurrentBoard().getLastMoveByColor(this.currentPlayer);
                     int lastCol2;
                     if (tmp2 != null) {
                         lastCol2 = tmp.getColIndex();
@@ -202,7 +203,6 @@ public final class ControllerImpl implements Controller {
                     }
                     System.out.println("Last2: " + (lastCol2+1));
                     this.views.forEach(e -> e.undoLastMove(m2.getRowIndex(), m2.getColIndex(), lastCol2+1));
-                    this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
                 }
             }
         }
