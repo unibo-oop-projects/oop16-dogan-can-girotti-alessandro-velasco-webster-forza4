@@ -15,8 +15,8 @@ import java.io.ObjectOutputStream;
 import forzaquattro.model.Stats;
 
 /**
- * 
- *
+ * This class is meant to save Stats object to a file in the home directory of the user.
+ * It can also, of course, read the previous Stats object from the eventually existing file.
  */
 public class StatsManager {
 

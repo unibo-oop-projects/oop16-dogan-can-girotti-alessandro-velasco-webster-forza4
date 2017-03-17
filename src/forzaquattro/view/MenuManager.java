@@ -1,7 +1,7 @@
 package forzaquattro.view;
 
 /**
- * This is the interface for the starting game menu.
+ * This is the interface for the Manager of the game menus.
  *
  */
 public interface MenuManager {
@@ -14,7 +14,7 @@ public interface MenuManager {
 
     /**
      * Shows the new game menu.
-     *      Options: Forza4 / Forza5 , PvsP, PvsC  , Difficult (EASY, MEDIUM, HARD)
+     *      Options: Forza4 / Forza5 / Viviani / Attenta , PvsP, PvsC  , Difficult (EASY, MEDIUM, HARD)
      */
     void showNewGameMenu();
 

@@ -88,7 +88,7 @@ public class StartMenu implements Menu {
     public void show() {
         if (this.frame.isPresent()) {
             this.frame.get().setVisible(true);
-            System.out.println("Showing StartMenu..."); // log for testing
+            System.out.println("Showing StartMenu..."); // log
             return;
         }
     }

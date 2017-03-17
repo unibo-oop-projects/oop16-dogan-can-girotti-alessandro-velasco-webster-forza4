@@ -3,8 +3,9 @@ package forzaquattro.view;
 import forzaquattro.controller.Controller;
 
 /**
- * Implementations of the menus of the game.
- *
+ * Implementations of the Menu Manager.
+ * This class has the reference of all the menus except for 
+ * the stats menu that is created every time new to prevent bugs.
  */
 public final class MenuManagerImpl implements MenuManager {
 
@@ -38,7 +39,6 @@ public final class MenuManagerImpl implements MenuManager {
 
     @Override
     public void showStats() {
-//            System.out.println(this.controller.getStatsManager().getStats());
             new StatsMenu(this.controller).show();
     }
 }

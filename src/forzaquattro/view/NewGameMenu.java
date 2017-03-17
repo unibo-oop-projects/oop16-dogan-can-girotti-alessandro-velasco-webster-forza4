@@ -35,7 +35,6 @@ public class NewGameMenu implements Menu {
     private Optional<JFrame> newGameFrame;
     private JPanel difficultPanel;
     private Controller controller;
-
     private GameVariant selectedGameVariant;
     private GameType selectedGameType;
     private Controller.Difficult selectedDifficult;

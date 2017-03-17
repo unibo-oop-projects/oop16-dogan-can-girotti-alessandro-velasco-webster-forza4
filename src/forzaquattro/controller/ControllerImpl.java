@@ -35,6 +35,9 @@ import forzaquattro.view.View;
 public final class ControllerImpl implements Controller {
 
     private static final ControllerImpl SINGLETON = new ControllerImpl();
+    private static final int EASY_INT = 3;
+    private static final int MEDIUM_INT = 4;
+    private static final int HARD_INT = 6;
     private final Map<Difficult, Integer> difficultMap;
     private Game model;
     private Collection<View> views;
@@ -56,26 +59,27 @@ public final class ControllerImpl implements Controller {
         this.sm = new StatsManager();
         this.sound = new SoundImpl();
         this.difficultMap = new HashMap<>();
-        this.difficultMap.put(Difficult.EASY, 3);
-        //CHECKSTYLE:OFF: checkstyle:magicnumber
-        this.difficultMap.put(Difficult.MEDIUM, 4);
-        this.difficultMap.put(Difficult.HARD, 6);
-        
+        this.difficultMap.put(Difficult.EASY, EASY_INT);
+        this.difficultMap.put(Difficult.MEDIUM, MEDIUM_INT);
+        this.difficultMap.put(Difficult.HARD, HARD_INT);
     }
-    
+
+    /**
+     * Method to get the unique ControllerImpl instance of the application.
+     * @return the unique instance of the controller
+     */
     public static ControllerImpl getControllerImpl() {
         return SINGLETON;
     }
 
     @Override
     public void setSettings(final GameVariant gv, final GameType gt, final Difficult d) {
-        int size[];
         this.currentDifficult = d;
         this.currentGameType = gt;
         this.currentGameVariant = gv;
 
         this.model = new GameImpl(gt, gv);
-        size = this.model.boardSize();
+        int[] size = this.model.boardSize();
         this.views.forEach(v -> v.drawTable(size[1], size[0], gv.toString()));
 
         if (gt.equals(GameType.PvsC)) {
@@ -153,7 +157,7 @@ public final class ControllerImpl implements Controller {
 
     private void showWinPositions() {
         List<Pair<Integer, Integer>> tmp = new ArrayList<>();
-        for(Move m: this.model.winningPiecesPositions()) {
+        for (Move m: this.model.winningPiecesPositions()) {
             tmp.add(new Pair<>(m.getRowIndex(), m.getColIndex()));
         }
         this.views.forEach(e -> e.showWinningPieces(tmp));
@@ -182,15 +186,13 @@ public final class ControllerImpl implements Controller {
             Move tmp = this.model.getCurrentBoard().getLastMoveByColor(this.currentPlayer);
             int lastCol;
             if (tmp != null) {
-                lastCol = tmp.getColIndex();
+                lastCol = tmp.getColIndex() + 1;
             } else {
-                lastCol = -1;
+                lastCol = 0;
             }
-            System.out.println("Last: " + (lastCol+1));
-            this.views.forEach(e -> e.undoLastMove(m.getRowIndex(), m.getColIndex(), lastCol+1));
+            this.views.forEach(e -> e.undoLastMove(m.getRowIndex(), m.getColIndex(), lastCol));
 
             if (this.currentGameType.equals(GameType.PvsC)) {
-                
                 Move m2 = this.model.getCurrentBoard().getLastMove();
                 if (m2 != null) {
                     this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
@@ -198,12 +200,11 @@ public final class ControllerImpl implements Controller {
                     Move tmp2 = this.model.getCurrentBoard().getLastMoveByColor(this.currentPlayer);
                     int lastCol2;
                     if (tmp2 != null) {
-                        lastCol2 = tmp2.getColIndex();
+                        lastCol2 = tmp2.getColIndex() + 1;
                     } else {
-                        lastCol2 = -1;
+                        lastCol2 = 0;
                     }
-                    System.out.println("Last2: " + (lastCol2+1));
-                    this.views.forEach(e -> e.undoLastMove(m2.getRowIndex(), m2.getColIndex(), lastCol2+1));
+                    this.views.forEach(e -> e.undoLastMove(m2.getRowIndex(), m2.getColIndex(), lastCol2));
                 }
             }
         }
