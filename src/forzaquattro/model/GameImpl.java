@@ -42,7 +42,7 @@ public class GameImpl implements Game {
      * {@inheritDoc}
      */
     public BoardState getCurrentGameState() {
-        BoardState state = board.boardState(0);
+        BoardState state = board.getState(0);
         return state;
     }
 

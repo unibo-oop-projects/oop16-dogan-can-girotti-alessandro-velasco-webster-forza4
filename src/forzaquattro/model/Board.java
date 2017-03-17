@@ -36,7 +36,7 @@ public interface Board extends Cloneable {
      *           <code>DRAW</code> if the current board is full and has no winner or
      *           given the current state, all remaining moves will only lead to draw.
      */
-    BoardState boardState(int checkThis);
+    BoardState getState(int checkThis);
 
     /**
      *

@@ -67,7 +67,7 @@ public class BoardImpl implements Board {
     }
 
     @Override
-    public BoardState boardState(int checkThis) {
+    public BoardState getState(int checkThis) {
         for (int i = 0; i < this.maxRow; i++) {
             for (int j = 0; j < this.maxCol; j++) {
                 if (checkThis == 0 || boardCellValue(i, j) == checkThis) {

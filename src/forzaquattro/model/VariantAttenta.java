@@ -34,7 +34,7 @@ public class VariantAttenta {
             if (move.getColIndex() != column) {
                 try {
                     newmove = board.droppiece(column, nextplayer);
-                    state = board.boardState(movevalue);
+                    state = board.getState(movevalue);
                     board.undoLastMove();
                     if (state != BoardState.STILL_PLAYING && playerState == state) {
                         return newmove;

@@ -50,7 +50,7 @@ public class ComputerPlayer implements Player {
     }
 
     private Boolean finished(final Board node) {
-        if (node.boardState(0) != BoardState.STILL_PLAYING) {
+        if (node.getState(0) != BoardState.STILL_PLAYING) {
             return true;
         }
         return false;
@@ -191,84 +191,57 @@ public class ComputerPlayer implements Player {
     }
 
     private int score(final Board node) {
-        int verticalpoints = 0;
-        int horizontalpoints = 0;
-        int diagonalpoints1 = 0;
-        int diagonalpoints2 = 0;
+        int totalscore = 0;
+        int score;
         int[] boardsize = node.size();
         int maxRow = boardsize[0];
         int maxCol = boardsize[1];
         int mPieces = node.numWinPieces() - 1;
-        // Possible situations
-        //  0  1  2  3  4  5  6
-        // [x][ ][ ][ ][ ][ ][ ] 0
-        // [x][x][ ][ ][ ][ ][ ] 1
-        // [x][x][x][ ][ ][ ][ ] 2
-        // [x][x][x][ ][ ][ ][ ] 3
-        // [ ][x][x][ ][ ][ ][ ] 4
-        // [ ][ ][x][ ][ ][ ][ ] 5
+
+        // vertical check for possible winning combination
         for (int row = 0; row < (maxRow - mPieces); row++) {
             for (int column = 0; column < maxCol; column++) {
-                int score = this.scorePosition(node, row, column, 1, 0);
+                score = this.scorePosition(node, row, column, 1, 0);
                 if (Math.abs(score) == Integer.MAX_VALUE) {
                     return score;
                 }
-                verticalpoints += score;
+                totalscore += score;
             }
         }
 
-        // Possible situations
-        //  0  1  2  3  4  5  6
-        // [x][x][x][x][ ][ ][ ] 0
-        // [ ][x][x][x][x][ ][ ] 1
-        // [ ][ ][x][x][x][x][ ] 2
-        // [ ][ ][ ][x][x][x][x] 3
-        // [ ][ ][ ][ ][ ][ ][ ] 4
-        // [ ][ ][ ][ ][ ][ ][ ] 5
+        // horizontal check for possible winning combination
         for (int row = 0; row < maxRow; row++) {
             for (int column = 0; column < (maxCol - mPieces); column++) {
-                int score = this.scorePosition(node, row, column, 0, 1);
+                score = this.scorePosition(node, row, column, 0, 1);
                 if (Math.abs(score) == Integer.MAX_VALUE) {
                     return score;
                 }
-                horizontalpoints += score;
-            }
-        }
-        //  0  1  2  3  4  5  6
-        // [x][ ][ ][ ][ ][ ][ ] 0
-        // [ ][x][ ][ ][ ][ ][ ] 1
-        // [ ][ ][x][ ][ ][ ][ ] 2
-        // [ ][ ][ ][x][ ][ ][ ] 3
-        // [ ][ ][ ][ ][ ][ ][ ] 4
-        // [ ][ ][ ][ ][ ][ ][ ] 5
-        for (int row = 0; row < (maxRow - mPieces); row++) {
-            for (int column = 0; column < (maxCol - mPieces); column++) {
-                int score = this.scorePosition(node, row, column, 1, 1);
-                if (Math.abs(score) == Integer.MAX_VALUE) {
-                    return score;
-                }
-                diagonalpoints1 += score;
+                totalscore += score;
             }
         }
 
-        // Possible situation
-        //  0  1  2  3  4  5  6
-        // [ ][ ][ ][x][ ][ ][ ] 0
-        // [ ][ ][x][ ][ ][ ][ ] 1
-        // [ ][x][ ][ ][ ][ ][ ] 2
-        // [x][ ][ ][ ][ ][ ][ ] 3
-        // [ ][ ][ ][ ][ ][ ][ ] 4
-        // [ ][ ][ ][ ][ ][ ][ ] 5
-        for (int row = mPieces; row < maxRow; row++) {
-            for (int column = 0; column <= (maxCol - (mPieces + 1)); column++) {
-                int score = this.scorePosition(node, row, column, -1, 1);
+        // forwar diagonal check for possible winning combination
+        for (int row = 0; row < (maxRow - mPieces); row++) {
+            for (int column = 0; column < (maxCol - mPieces); column++) {
+                score = this.scorePosition(node, row, column, 1, 1);
                 if (Math.abs(score) == Integer.MAX_VALUE) {
                     return score;
                 }
-                diagonalpoints2 += score;
+                totalscore += score;
             }
         }
-        return horizontalpoints + verticalpoints + diagonalpoints1 + diagonalpoints2;
+
+        // backward diagonal check for possible winning combination
+        for (int row = mPieces; row < maxRow; row++) {
+            for (int column = 0; column <= (maxCol - (mPieces + 1)); column++) {
+                score = this.scorePosition(node, row, column, -1, 1);
+                if (Math.abs(score) == Integer.MAX_VALUE) {
+                    return score;
+                }
+                totalscore += score;
+            }
+        }
+        return totalscore;
     }
 
 }
