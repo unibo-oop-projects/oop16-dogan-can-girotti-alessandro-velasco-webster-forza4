@@ -44,19 +44,22 @@ public class StatsManager {
             System.out.println("[StatsManager] Stats file created.");
         } catch (InvalidClassException e) {
             System.out.println("[StatsManager] Old stats file found.");
-            this.deleteOldStatsFile();
-            this.localStats = new Stats();
-            this.writeNewStatsFile(this.localStats);
+            this.resetInvalidStats();
         } catch (InvalidObjectException e) {
             System.out.println("[StatsManager] Invalid stats file found.");
-            this.deleteOldStatsFile();
-            this.localStats = new Stats();
-            this.writeNewStatsFile(this.localStats);
+            this.resetInvalidStats();
         } catch (ClassNotFoundException e) {
-            e.printStackTrace();
+            System.out.println("[StatsManager] Invalid stats file found.");
+            this.resetInvalidStats();
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private void resetInvalidStats() {
+        this.deleteOldStatsFile();
+        this.localStats = new Stats();
+        this.writeNewStatsFile(this.localStats);
     }
 
     private void deleteOldStatsFile() {
