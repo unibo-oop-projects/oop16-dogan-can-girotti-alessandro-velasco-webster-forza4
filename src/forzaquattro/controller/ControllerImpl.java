@@ -190,6 +190,7 @@ public final class ControllerImpl implements Controller {
             this.views.forEach(e -> e.undoLastMove(m.getRowIndex(), m.getColIndex(), lastCol+1));
 
             if (this.currentGameType.equals(GameType.PvsC)) {
+                
                 Move m2 = this.model.getCurrentBoard().getLastMove();
                 if (m2 != null) {
                     this.currentPlayer = Utility.getOpponentPiece(this.currentPlayer);
@@ -197,7 +198,7 @@ public final class ControllerImpl implements Controller {
                     Move tmp2 = this.model.getCurrentBoard().getLastMoveByColor(this.currentPlayer);
                     int lastCol2;
                     if (tmp2 != null) {
-                        lastCol2 = tmp.getColIndex();
+                        lastCol2 = tmp2.getColIndex();
                     } else {
                         lastCol2 = -1;
                     }
