@@ -15,12 +15,12 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 import forzaquattro.controller.Controller;
 import forzaquattro.controller.Controller.Difficult;
-import forzaquattro.controller.Stats;
 import forzaquattro.controller.StatsManager;
 import forzaquattro.controller.StatsTableLine;
 import forzaquattro.controller.StatsTableModel;
 import forzaquattro.model.GameType;
 import forzaquattro.model.GameVariant;
+import forzaquattro.model.Stats;
 
 /**
  * 

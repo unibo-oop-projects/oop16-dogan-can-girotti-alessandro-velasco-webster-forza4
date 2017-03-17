@@ -12,6 +12,8 @@ import java.io.InvalidObjectException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
+import forzaquattro.model.Stats;
+
 /**
  * 
  *

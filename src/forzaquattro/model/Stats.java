@@ -1,16 +1,17 @@
-package forzaquattro.controller;
+package forzaquattro.model;
 
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import forzaquattro.controller.Controller;
 import forzaquattro.controller.Controller.Difficult;
-import forzaquattro.model.GameType;
-import forzaquattro.model.GameVariant;
 
 /**
- * 
+ * This Class maintains the game statistics.
+ * It has two Hashmaps, one to maintain Player vs Computer statistics, and one for Player vs Player.
  *
  */
 public class Stats implements Serializable {
