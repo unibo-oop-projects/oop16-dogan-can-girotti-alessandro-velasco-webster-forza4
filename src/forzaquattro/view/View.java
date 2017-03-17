@@ -22,7 +22,7 @@ public interface View {
     void drawTable(int col, int row, String name);
 
     /**
-     * Method called when player moves.
+     * Method called by the controller when a player moves a pawn.
      * @param row
      *          the row of the current move
      * @param col
@@ -70,7 +70,7 @@ public interface View {
     void showWinningPieces(List<Pair<Integer, Integer>> winningSequence);
 
     /**
-     * 
+     * Method used to remove a pawn from the grid.
      * @param row 
      *              the row
      * @param col
