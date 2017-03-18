@@ -6,7 +6,7 @@ import forzaquattro.view.View;
 import forzaquattro.view.ViewImpl;
 
 /**
- * This Class contains the main method that initializes the application.
+ * This Class contains the main method that initializes the Forza4-5 application.
  *
  */
 public final class Application {

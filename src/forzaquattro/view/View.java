@@ -1,11 +1,10 @@
 package forzaquattro.view;
 
 import java.util.List;
-
 import forzaquattro.utils.Pair;
 
 /**
- * 
+ * This is the interface for the GUI.
  *
  */
 public interface View {

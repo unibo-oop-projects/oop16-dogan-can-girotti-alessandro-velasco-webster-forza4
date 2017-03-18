@@ -15,7 +15,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 import forzaquattro.controller.Controller;
 import forzaquattro.controller.Controller.Difficult;
-import forzaquattro.controller.StatsManager;
+import forzaquattro.controller.StatsManagerImpl;
 import forzaquattro.controller.StatsTableLine;
 import forzaquattro.controller.StatsTableModel;
 import forzaquattro.model.GameType;
@@ -23,7 +23,7 @@ import forzaquattro.model.GameVariant;
 import forzaquattro.model.Stats;
 
 /**
- * 
+ * This class is the implementation of the menu that shows the statistics of the previous played games.
  *
  */
 public class StatsMenu implements Menu {
@@ -34,7 +34,7 @@ public class StatsMenu implements Menu {
 
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
-    private StatsManager sm;
+    private StatsManagerImpl sm;
 
     /**
      * Constructor for the Stats Menu.
@@ -45,7 +45,7 @@ public class StatsMenu implements Menu {
     public StatsMenu(final Controller c) {
         this.sm = c.getStatsManager();
 
-        System.out.println("Creating StatsMenu..."); // log for testing
+        System.out.println("Creating StatsMenu..."); // log
         this.frame = Optional.of(new JFrame("Forza4-5  -  Statistics"));
         this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

@@ -58,7 +58,7 @@ public interface Controller {
      * Manipulates the statistics of the game.
      * @return the class to manipulate stats
      */
-    StatsManager getStatsManager();
+    StatsManagerImpl getStatsManager();
 
     /**
      * Called by the view, requests the cancellation of the last move.

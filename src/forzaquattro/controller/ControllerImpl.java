@@ -27,10 +27,8 @@ import forzaquattro.view.View;
 
 /**
  * Implements the Controller interface.
- * 
  * The Controller of the application takes care of the communication between view and model.
- * 
- *
+ * Uses pattern Singleton.
  */
 public final class ControllerImpl implements Controller {
 
@@ -45,18 +43,19 @@ public final class ControllerImpl implements Controller {
     private Difficult currentDifficult;
     private GameType currentGameType;
     private GameVariant currentGameVariant;
-    private StatsManager sm;
+    private StatsManagerImpl sm;
     private MenuManager mm;
     private final Sound sound;
     private ComputerPlayer computerPlayer;
 
     /**
      * The constructor of the Controller.
+     * Initializes the fields.
      */
     private ControllerImpl() {
         this.views = Collections.synchronizedCollection(new LinkedList<>());
         this.currentPlayer = PieceColor.RED; // Player1 starts the game and is always red
-        this.sm = new StatsManager();
+        this.sm = new StatsManagerImpl();
         this.sound = new SoundImpl();
         this.difficultMap = new HashMap<>();
         this.difficultMap.put(Difficult.EASY, EASY_INT);
@@ -155,26 +154,14 @@ public final class ControllerImpl implements Controller {
         }
     }
 
-    private void showWinPositions() {
-        List<Pair<Integer, Integer>> tmp = new ArrayList<>();
-        for (Move m: this.model.winningPiecesPositions()) {
-            tmp.add(new Pair<>(m.getRowIndex(), m.getColIndex()));
-        }
-        this.views.forEach(e -> e.showWinningPieces(tmp));
-    }
-
     @Override
     public void registerView(final View v) {
        views.add(v);
     }
 
     @Override
-    public StatsManager getStatsManager() {
+    public StatsManagerImpl getStatsManager() {
         return this.sm;
-    }
-
-    private BoardState getMatchResult() {
-        return this.model.getCurrentGameState();
     }
 
     @Override
@@ -208,5 +195,17 @@ public final class ControllerImpl implements Controller {
                 }
             }
         }
+    }
+
+    private BoardState getMatchResult() {
+        return this.model.getCurrentGameState();
+    }
+
+    private void showWinPositions() {
+        List<Pair<Integer, Integer>> tmp = new ArrayList<>();
+        for (Move m: this.model.winningPiecesPositions()) {
+            tmp.add(new Pair<>(m.getRowIndex(), m.getColIndex()));
+        }
+        this.views.forEach(e -> e.showWinningPieces(tmp));
     }
 }
