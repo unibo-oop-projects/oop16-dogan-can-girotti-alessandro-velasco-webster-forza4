@@ -1,4 +1,4 @@
-package forzaquattro.controller;
+package forzaquattro.view;
 
 /**
  * A simple class to manage an entry of the stats table.
@@ -27,19 +27,44 @@ public class StatsTableLine {
         this.draws = draws;
         this.perc = perc;
     }
-    String getDifficult() {
+
+    /**
+     * 
+     * @return the difficult string of this line
+     */
+    public String getDifficult() {
         return this.difficult;
     }
-    int getWons() {
+
+    /**
+     * 
+     * @return the number of won matches in this line
+     */
+    public int getWons() {
         return this.wons; 
     }
-    int getLosts() {
+
+    /**
+     * 
+     * @return the number of lost matches in this line
+     */
+    public int getLosts() {
         return this.losts;
     }
-    int getDraws() {
+
+    /**
+     * 
+     * @return the number of draw matches in this line
+     */
+    public int getDraws() {
         return this.draws;
     }
-    double getPerc() {
+
+    /**
+     * 
+     * @return the percentage of won matches
+     */
+    public double getPerc() {
         return this.perc;
     }
 }

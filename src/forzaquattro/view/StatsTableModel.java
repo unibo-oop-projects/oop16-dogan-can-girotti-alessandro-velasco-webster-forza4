@@ -1,4 +1,4 @@
-package forzaquattro.controller;
+package forzaquattro.view;
 
 import java.util.List;
 
