@@ -5,8 +5,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.net.URL;
@@ -108,11 +106,7 @@ public class ViewImpl implements View {
         yellowMoveDoneField = new JTextField("Il giocatore 2 deve ancora fare la prima mossa.");
         yellowMoveDoneField.setEditable(false);
         undoLastMove = new JButton("Undo the last move");
-        undoLastMove.addActionListener(new ActionListener() {
-            public void actionPerformed(final ActionEvent e) {
-                controller.notifyUndoMove();
-            }
-        });
+        undoLastMove.addActionListener(e -> controller.notifyUndoMove());
         numberOfMovePanel.add(redMoveDoneField);
         numberOfMovePanel.add(yellowMoveDoneField);
         numberOfMovePanel.add(totMoveDoneField);
