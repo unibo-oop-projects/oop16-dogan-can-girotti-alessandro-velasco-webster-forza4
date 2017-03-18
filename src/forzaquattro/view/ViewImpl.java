@@ -22,6 +22,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.WindowConstants;
 import javax.swing.border.LineBorder;
 import forzaquattro.controller.Controller;
 import forzaquattro.model.PieceColor;
@@ -176,22 +177,17 @@ public class ViewImpl implements View {
             this.playerTurnField.setText("La partita è finita in parita'");
             this.whosNextField.setText("");
         }
+        dialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         dialog.pack(); // set the dialog panel to the minimum size
         dialog.setVisible(true);
-        try {
-            int n = ((Integer) option.getValue());
-            if (n == JOptionPane.YES_OPTION) {
-                this.frame.dispose(); // close the frame of the ended game
-                this.getMenu().showNewGameMenu(); // show the newGameMenu
-            } else if (n == JOptionPane.NO_OPTION) {
-                System.out.println("Exit Forza4 application..");
-                System.exit(0); //close the game
-            } 
-        } catch (NullPointerException e) { // if the dialog panel is closed
-            e.getMessage();
-            System.out.println("" + e);
-            matchFinished(isDraw); 
-        }
+        int n = ((Integer) option.getValue());
+        if (n == JOptionPane.YES_OPTION) {
+            this.frame.dispose(); // close the frame of the ended game
+            this.getMenu().showNewGameMenu(); // show the newGameMenu
+        } else if (n == JOptionPane.NO_OPTION) {
+            System.out.println("Exit Forza4 application..");
+            System.exit(0); //close the game
+        } 
     }
 
     private void updateTextField(final int col) {
