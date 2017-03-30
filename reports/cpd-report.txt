@@ -1,0 +1,58 @@
+Found a 11 line (93 tokens) duplication in the following files: 
+Starting at line 20 of /home/danysk/git/oop16-dogan-can-girotti-alessandro-velasco-webster-forza4/src/forzaquattro/test/AIImplementation.java
+Starting at line 42 of /home/danysk/git/oop16-dogan-can-girotti-alessandro-velasco-webster-forza4/src/forzaquattro/test/AIImplementation.java
+
+    public void testwin() {
+        Game game = new GameImpl(GameType.PvsC, GameVariant.Forza4);
+        Player c1 = new ComputerPlayer(PieceColor.YELLOW, 6);
+        Move m = null;
+        try {
+            game.addpiece(0, PieceColor.RED);
+            game.addpiece(3, c1.getPlayerColorPiece());
+            game.addpiece(0, PieceColor.RED);
+            game.addpiece(4, c1.getPlayerColorPiece());
+            game.addpiece(1, PieceColor.RED);
+            game.addpiece(5, c1.getPlayerColorPiece());
+=====================================================================
+Found a 15 line (73 tokens) duplication in the following files: 
+Starting at line 93 of /home/danysk/git/oop16-dogan-can-girotti-alessandro-velasco-webster-forza4/src/forzaquattro/model/ComputerPlayer.java
+Starting at line 130 of /home/danysk/git/oop16-dogan-can-girotti-alessandro-velasco-webster-forza4/src/forzaquattro/model/ComputerPlayer.java
+
+        List<Move> moves = this.board.getPossibleMoves();
+
+        if (depth == this.aiLevel || finished(this.board)) {
+            /* for debug purpose only
+            this.board.drawBoard();
+            System.out.println("this board score: " + score);
+            System.out.println("depth: " + depth);
+            System.out.println("state: " + finished(this.board));
+            */
+            return new int [] {-1, score, depth };
+        }
+
+        for (Move mv : moves) {
+            try {
+                this.board.droppiece(mv.getRowIndex(), mv.getColIndex(), this.piece);
+=====================================================================
+Found a 10 line (55 tokens) duplication in the following files: 
+Starting at line 219 of /home/danysk/git/oop16-dogan-can-girotti-alessandro-velasco-webster-forza4/src/forzaquattro/model/BoardImpl.java
+Starting at line 240 of /home/danysk/git/oop16-dogan-can-girotti-alessandro-velasco-webster-forza4/src/forzaquattro/model/BoardImpl.java
+
+                r++;
+            }
+
+            if (Math.abs(count) == this.winningPoints) {
+                PieceColor p = Utility.convertCountToPlayerPiece(count);
+                state = (p == PieceColor.RED ? BoardState.REDWON : BoardState.YELLOWWON);
+            } else {
+                this.winPos.clear();
+            }
+        }
+=====================================================================
+Found a 3 line (52 tokens) duplication in the following files: 
+Starting at line 37 of /home/danysk/git/oop16-dogan-can-girotti-alessandro-velasco-webster-forza4/src/forzaquattro/view/StartMenu.java
+Starting at line 47 of /home/danysk/git/oop16-dogan-can-girotti-alessandro-velasco-webster-forza4/src/forzaquattro/view/StatsMenu.java
+
+        this.frame = Optional.of(new JFrame("Forza4-5"));
+        this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
+        this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

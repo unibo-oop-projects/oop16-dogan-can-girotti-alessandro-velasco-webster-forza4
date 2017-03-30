@@ -1,0 +1,323 @@
+src/forzaquattro/Application.java:25:	Local variable 'c' could be declared final
+src/forzaquattro/Application.java:26:	Local variable 'v' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:41:	Private field 'views' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/controller/ControllerImpl.java:46:	Private field 'sm' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/controller/ControllerImpl.java:47:	Perhaps 'mm' could be replaced by a local variable.
+src/forzaquattro/controller/ControllerImpl.java:81:	Local variable 'size' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:96:	Local variable 'v' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:108:	Local variable 'newMove' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:109:	Local variable 'newRow' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:110:	Local variable 'newCol' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:116:	Local variable 'b' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:142:	Local variable 't' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:169:	Local variable 'm' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:173:	Local variable 'tmp' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:183:	Local variable 'm2' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:187:	Local variable 'tmp2' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:205:	Local variable 'tmp' could be declared final
+src/forzaquattro/controller/ControllerImpl.java:206:	Local variable 'm' could be declared final
+src/forzaquattro/controller/SoundImpl.java:28:	Local variable 'audioNames' could be declared final
+src/forzaquattro/controller/SoundImpl.java:33:	Local variable 's' could be declared final
+src/forzaquattro/controller/SoundImpl.java:34:	Local variable 'u' could be declared final
+src/forzaquattro/controller/StatsManagerImpl.java:36:	Local variable 's' could be declared final
+src/forzaquattro/controller/StatsManagerImpl.java:55:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/controller/StatsManagerImpl.java:77:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/controller/StatsManagerImpl.java:79:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/controller/StatsManagerImpl.java:85:	Local variable 'f' could be declared final
+src/forzaquattro/controller/StatsManagerImpl.java:89:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/controller/StatsManagerImpl.java:102:	Local variable 'f' could be declared final
+src/forzaquattro/model/BoardImpl.java:20:	Private field 'variant' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/BoardImpl.java:58:	Local variable 'subList' could be declared final
+src/forzaquattro/model/BoardImpl.java:69:	Parameter 'checkThis' is not assigned and could be declared final
+src/forzaquattro/model/BoardImpl.java:100:	Parameter 'color' is not assigned and could be declared final
+src/forzaquattro/model/BoardImpl.java:102:	Local variable 'colorInNum' could be declared final
+src/forzaquattro/model/BoardImpl.java:103:	Local variable 'moveCount' could be declared final
+src/forzaquattro/model/BoardImpl.java:104:	Local variable 'state' could be declared final
+src/forzaquattro/model/BoardImpl.java:118:	Local variable 'state' could be declared final
+src/forzaquattro/model/BoardImpl.java:132:	Local variable 'i' could be declared final
+src/forzaquattro/model/BoardImpl.java:133:	Local variable 'count' could be declared final
+src/forzaquattro/model/BoardImpl.java:134:	Local variable 'moves' could be declared final
+src/forzaquattro/model/BoardImpl.java:151:	Local variable 'j' could be declared final
+src/forzaquattro/model/BoardImpl.java:153:	Local variable 'v' could be declared final
+src/forzaquattro/model/BoardImpl.java:166:	Local variable 'p' could be declared final
+src/forzaquattro/model/BoardImpl.java:178:	Local variable 'j' could be declared final
+src/forzaquattro/model/BoardImpl.java:181:	Local variable 'v' could be declared final
+src/forzaquattro/model/BoardImpl.java:192:	Local variable 'p' could be declared final
+src/forzaquattro/model/BoardImpl.java:209:	Local variable 'v' could be declared final
+src/forzaquattro/model/BoardImpl.java:222:	Local variable 'p' could be declared final
+src/forzaquattro/model/BoardImpl.java:242:	Local variable 'p' could be declared final
+src/forzaquattro/model/BoardImpl.java:254:	Local variable 'i' could be declared final
+src/forzaquattro/model/BoardImpl.java:255:	Local variable 'item' could be declared final
+src/forzaquattro/model/BoardImpl.java:276:	Local variable 'l' could be declared final
+src/forzaquattro/model/BoardImpl.java:277:	Local variable 'pos' could be declared final
+src/forzaquattro/model/BoardImpl.java:299:	Parameter 'col' is not assigned and could be declared final
+src/forzaquattro/model/BoardImpl.java:299:	Parameter 'piece' is not assigned and could be declared final
+src/forzaquattro/model/BoardImpl.java:300:	Local variable 'validate' could be declared final
+src/forzaquattro/model/BoardImpl.java:306:	Local variable 'subList' could be declared final
+src/forzaquattro/model/BoardImpl.java:308:	Local variable 'p' could be declared final
+src/forzaquattro/model/BoardImpl.java:309:	Local variable 'm' could be declared final
+src/forzaquattro/model/BoardImpl.java:319:	Parameter 'col' is not assigned and could be declared final
+src/forzaquattro/model/BoardImpl.java:319:	Parameter 'piece' is not assigned and could be declared final
+src/forzaquattro/model/BoardImpl.java:319:	Parameter 'row' is not assigned and could be declared final
+src/forzaquattro/model/BoardImpl.java:320:	Local variable 'validate' could be declared final
+src/forzaquattro/model/BoardImpl.java:328:	Local variable 'subList' could be declared final
+src/forzaquattro/model/BoardImpl.java:330:	Local variable 'p' could be declared final
+src/forzaquattro/model/BoardImpl.java:331:	Local variable 'm' could be declared final
+src/forzaquattro/model/BoardImpl.java:351:	Local variable 'clone' could be declared final
+src/forzaquattro/model/BoardImpl.java:359:	Local variable 'l' could be declared final
+src/forzaquattro/model/BoardImpl.java:380:	Local variable 'm' could be declared final
+src/forzaquattro/model/BoardImpl.java:382:	Local variable 'move' could be declared final
+src/forzaquattro/model/BoardImpl.java:389:	Local variable 'move' could be declared final
+src/forzaquattro/model/BoardImpl.java:417:	Local variable 'moves' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:13:	Private field 'piece' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/ComputerPlayer.java:14:	Private field 'opPiece' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/ComputerPlayer.java:15:	Private field 'aiLevel' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/ComputerPlayer.java:68:	Local variable 'mv' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:71:	Local variable 'moveval' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:82:	Avoid empty catch blocks
+src/forzaquattro/model/ComputerPlayer.java:90:	Local variable 'score' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:91:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/forzaquattro/model/ComputerPlayer.java:92:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/forzaquattro/model/ComputerPlayer.java:93:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/forzaquattro/model/ComputerPlayer.java:93:	Local variable 'moves' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:105:	Local variable 'mv' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:108:	Local variable 'next' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:119:	Avoid empty catch blocks
+src/forzaquattro/model/ComputerPlayer.java:127:	Local variable 'score' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:128:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/forzaquattro/model/ComputerPlayer.java:129:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/forzaquattro/model/ComputerPlayer.java:130:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/forzaquattro/model/ComputerPlayer.java:130:	Local variable 'moves' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:142:	Local variable 'mv' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:145:	Local variable 'next' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:155:	Avoid empty catch blocks
+src/forzaquattro/model/ComputerPlayer.java:167:	Local variable 'p' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:168:	Local variable 'o' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:169:	Local variable 'playerWinningPieces' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:170:	Local variable 'opponentWinningPieces' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:171:	Local variable 'maxPoints' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:174:	Local variable 'v' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:196:	Local variable 'boardsize' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:197:	Local variable 'maxRow' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:198:	Local variable 'maxCol' could be declared final
+src/forzaquattro/model/ComputerPlayer.java:199:	Local variable 'mPieces' could be declared final
+src/forzaquattro/model/GameImpl.java:11:	Private field 'board' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/GameImpl.java:12:	Private field 'type' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/GameImpl.java:13:	Private field 'variant' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/GameImpl.java:45:	Local variable 'state' could be declared final
+src/forzaquattro/model/GameImpl.java:46:	Consider simply returning the value vs storing it in local variable 'state'
+src/forzaquattro/model/GameImpl.java:53:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/forzaquattro/model/GameImpl.java:53:	Local variable 'move' could be declared final
+src/forzaquattro/model/GameImpl.java:55:	Local variable 'newmove' could be declared final
+src/forzaquattro/model/GameImpl.java:79:	Local variable 'attenta' could be declared final
+src/forzaquattro/model/Move.java:10:	Private field 'row' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/Move.java:14:	Private field 'col' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/Move.java:18:	Private field 'val' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/MoveCareTaker.java:10:	Private field 'mementoList' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/MoveCareTaker.java:35:	Local variable 'size' could be declared final
+src/forzaquattro/model/MoveCareTaker.java:48:	Local variable 'size' could be declared final
+src/forzaquattro/model/Stats.java:22:	Private field 'mapPvsC' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/Stats.java:23:	Private field 'mapPvsP' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/Stats.java:30:	Local variable 'g' could be declared final
+src/forzaquattro/model/VariantAttenta.java:11:	Private field 'board' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/model/VariantAttenta.java:26:	Local variable 'move' could be declared final
+src/forzaquattro/model/VariantAttenta.java:27:	Local variable 'movevalue' could be declared final
+src/forzaquattro/model/VariantAttenta.java:28:	Local variable 'nextplayer' could be declared final
+src/forzaquattro/model/VariantAttenta.java:29:	Local variable 'playerState' could be declared final
+src/forzaquattro/model/VariantAttenta.java:33:	Local variable 'colSize' could be declared final
+src/forzaquattro/model/VariantAttenta.java:39:	Use equals() to compare object references.
+src/forzaquattro/model/VariantAttenta.java:42:	Avoid empty catch blocks
+src/forzaquattro/test/AIImplementation.java:18:	JUnit 4 tests that execute tests should use the @Test annotation
+src/forzaquattro/test/AIImplementation.java:20:	Local variable 'game' could be declared final
+src/forzaquattro/test/AIImplementation.java:21:	Local variable 'c1' could be declared final
+src/forzaquattro/test/AIImplementation.java:36:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/test/AIImplementation.java:40:	JUnit 4 tests that execute tests should use the @Test annotation
+src/forzaquattro/test/AIImplementation.java:42:	Local variable 'game' could be declared final
+src/forzaquattro/test/AIImplementation.java:43:	Local variable 'c1' could be declared final
+src/forzaquattro/test/AIImplementation.java:58:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/test/BoardObject.java:24:	Local variable 'b' could be declared final
+src/forzaquattro/test/BoardObject.java:51:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/test/BoardObject.java:64:	Local variable 'b' could be declared final
+src/forzaquattro/test/BoardObject.java:65:	Use assertTrue(x)/assertFalse(x) instead of assertEquals(true, x)/assertEquals(false, x)   or assertEquals(Boolean.TRUE, x)/assertEquals(Boolean.FALSE, x).
+src/forzaquattro/test/BoardObject.java:89:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/test/BoardObject.java:100:	Local variable 'b' could be declared final
+src/forzaquattro/test/BoardObject.java:122:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/test/BoardObject.java:131:	Local variable 'b' could be declared final
+src/forzaquattro/test/BoardObject.java:155:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/test/BoardObject.java:163:	Local variable 'b' could be declared final
+src/forzaquattro/test/BoardObject.java:205:	Local variable 'b' could be declared final
+src/forzaquattro/test/BoardObject.java:240:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/test/BoardObject.java:249:	Local variable 'b' could be declared final
+src/forzaquattro/test/BoardObject.java:274:	Use assertTrue(x)/assertFalse(x) instead of assertEquals(true, x)/assertEquals(false, x)   or assertEquals(Boolean.TRUE, x)/assertEquals(Boolean.FALSE, x).
+src/forzaquattro/test/BoardObject.java:283:	Use assertTrue(x)/assertFalse(x) instead of assertEquals(true, x)/assertEquals(false, x)   or assertEquals(Boolean.TRUE, x)/assertEquals(Boolean.FALSE, x).
+src/forzaquattro/test/BoardObject.java:297:	Local variable 'b' could be declared final
+src/forzaquattro/test/BoardObject.java:298:	Local variable 'bcopy' could be declared final
+src/forzaquattro/test/BoardObject.java:300:	Local variable 'm' could be declared final
+src/forzaquattro/test/BoardObject.java:305:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/test/BoardObject.java:321:	Local variable 'b' could be declared final
+src/forzaquattro/test/BoardObject.java:352:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/test/GameObject.java:17:	Local variable 'game' could be declared final
+src/forzaquattro/test/GameObject.java:66:	Avoid printStackTrace(); use a logger call instead.
+src/forzaquattro/utils/Pair.java:61:	Local variable 'other' could be declared final
+src/forzaquattro/view/MenuManagerImpl.java:14:	Private field 'startMenu' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/MenuManagerImpl.java:15:	Private field 'newGameMenu' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/NewGameMenu.java:35:	Private field 'newGameFrame' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/NewGameMenu.java:36:	Private field 'difficultPanel' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/NewGameMenu.java:37:	Private field 'controller' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/NewGameMenu.java:38:	Private field 'selectedGameVariant' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/NewGameMenu.java:39:	Private field 'selectedGameType' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/NewGameMenu.java:40:	Private field 'selectedDifficult' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/NewGameMenu.java:139:	Local variable 'southPanel' could be declared final
+src/forzaquattro/view/NewGameMenu.java:207:	Local variable 'c' could be declared final
+src/forzaquattro/view/StartMenu.java:26:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/StatsMenu.java:34:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/StatsMenu.java:35:	Perhaps 'sm' could be replaced by a local variable.
+src/forzaquattro/view/StatsMenu.java:35:	Private field 'sm' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/StatsMenu.java:51:	Local variable 's' could be declared final
+src/forzaquattro/view/StatsMenu.java:52:	Local variable 'mainPanel' could be declared final
+src/forzaquattro/view/StatsMenu.java:53:	Local variable 'panelPvsC' could be declared final
+src/forzaquattro/view/StatsMenu.java:57:	Local variable 'v' could be declared final
+src/forzaquattro/view/StatsMenu.java:59:	Local variable 'lines' could be declared final
+src/forzaquattro/view/StatsMenu.java:60:	Local variable 'd' could be declared final
+src/forzaquattro/view/StatsMenu.java:65:	Local variable 'tableModel' could be declared final
+src/forzaquattro/view/StatsMenu.java:66:	Local variable 'tablePvsC1' could be declared final
+src/forzaquattro/view/StatsMenu.java:67:	Local variable 'scrc1' could be declared final
+src/forzaquattro/view/StatsMenu.java:74:	Local variable 'lines' could be declared final
+src/forzaquattro/view/StatsMenu.java:75:	Local variable 'v' could be declared final
+src/forzaquattro/view/StatsMenu.java:76:	Local variable 'd' could be declared final
+src/forzaquattro/view/StatsMenu.java:80:	Local variable 'tableModel' could be declared final
+src/forzaquattro/view/StatsMenu.java:81:	Local variable 'tablePvsC1' could be declared final
+src/forzaquattro/view/StatsMenu.java:82:	Local variable 'scrc1' could be declared final
+src/forzaquattro/view/StatsTableLine.java:9:	Private field 'difficult' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/StatsTableLine.java:10:	Private field 'wons' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/StatsTableLine.java:11:	Private field 'losts' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/StatsTableLine.java:12:	Private field 'draws' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/StatsTableLine.java:13:	Private field 'perc' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/StatsTableModel.java:20:	Private field 'values' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/StatsTableModel.java:21:	Private field 'gt' could be made final; it is only initialized in the declaration or constructor.
+src/forzaquattro/view/StatsTableModel.java:46:	Local variable 's' could be declared final
+src/forzaquattro/view/ViewImpl.java:44:	Avoid using redundant field initializer for 'lastRedMove'
+src/forzaquattro/view/ViewImpl.java:45:	Avoid using redundant field initializer for 'lastYellowMove'
+src/forzaquattro/view/ViewImpl.java:56:	Field undoLastMove has the same name as a method
+src/forzaquattro/view/ViewImpl.java:56:	Perhaps 'undoLastMove' could be replaced by a local variable.
+src/forzaquattro/view/ViewImpl.java:81:	Local variable 'grid' could be declared final
+src/forzaquattro/view/ViewImpl.java:90:	Do not add empty strings
+src/forzaquattro/view/ViewImpl.java:94:	Do not add empty strings
+src/forzaquattro/view/ViewImpl.java:151:	Do not add empty strings
+src/forzaquattro/view/ViewImpl.java:158:	Do not add empty strings
+src/forzaquattro/view/ViewImpl.java:177:	Local variable 'n' could be declared final
+src/forzaquattro/view/ViewImpl.java:218:	Do not add empty strings
+src/forzaquattro/view/ViewImpl.java:223:	Do not add empty strings
+src/forzaquattro/view/ViewImpl.java:235:	Local variable 'p' could be declared final
+src/forzaquattro/view/ViewImpl.java:236:	Local variable 'row' could be declared final
+src/forzaquattro/view/ViewImpl.java:237:	Local variable 'col' could be declared final
+src/forzaquattro/view/ViewImpl.java:246:	Do not add empty strings
+src/forzaquattro/view/ViewImpl.java:254:	Do not add empty strings
+test/BoardObject.java:3: Using the '.*' form of import should be avoided - org.junit.Assert.*. [AvoidStarImport]
+test/BoardObject.java:48:31: '5' is a magic number. [MagicNumber]
+test/BoardObject.java:98:5: Missing a Javadoc comment. [JavadocMethod]
+test/BoardObject.java:99:39: '(' is preceded with whitespace. [MethodParamPad]
+test/BoardObject.java:126: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:128: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:129:5: Missing a Javadoc comment. [JavadocMethod]
+test/BoardObject.java:130:38: '(' is preceded with whitespace. [MethodParamPad]
+test/BoardObject.java:160: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:161:5: Missing a Javadoc comment. [JavadocMethod]
+test/BoardObject.java:162:39: '(' is preceded with whitespace. [MethodParamPad]
+test/BoardObject.java:176:25: '5' is a magic number. [MagicNumber]
+test/BoardObject.java:180:25: '5' is a magic number. [MagicNumber]
+test/BoardObject.java:184:25: '5' is a magic number. [MagicNumber]
+test/BoardObject.java:185:25: '5' is a magic number. [MagicNumber]
+test/BoardObject.java:190:25: '6' is a magic number. [MagicNumber]
+test/BoardObject.java:192:25: '6' is a magic number. [MagicNumber]
+test/BoardObject.java:193:25: '5' is a magic number. [MagicNumber]
+test/BoardObject.java:194: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:200: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:202: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:203:5: Missing a Javadoc comment. [JavadocMethod]
+test/BoardObject.java:204:39: '(' is preceded with whitespace. [MethodParamPad]
+test/BoardObject.java:219:25: '5' is a magic number. [MagicNumber]
+test/BoardObject.java:220:25: '5' is a magic number. [MagicNumber]
+test/BoardObject.java:221:25: '6' is a magic number. [MagicNumber]
+test/BoardObject.java:222:25: '6' is a magic number. [MagicNumber]
+test/BoardObject.java:223:25: '7' is a magic number. [MagicNumber]
+test/BoardObject.java:224:25: '7' is a magic number. [MagicNumber]
+test/BoardObject.java:228: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:229:25: '7' is a magic number. [MagicNumber]
+test/BoardObject.java:231:25: '7' is a magic number. [MagicNumber]
+test/BoardObject.java:233: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:235:25: '5' is a magic number. [MagicNumber]
+test/BoardObject.java:238:25: '6' is a magic number. [MagicNumber]
+test/BoardObject.java:245: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:246: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:247:5: Missing a Javadoc comment. [JavadocMethod]
+test/BoardObject.java:255:88: '6' is a magic number. [MagicNumber]
+test/BoardObject.java:260:88: '6' is a magic number. [MagicNumber]
+test/BoardObject.java:275: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:290: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:292: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:293: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:294: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:295:5: Missing a Javadoc comment. [JavadocMethod]
+test/BoardObject.java:312: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:318: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:319:5: Missing a Javadoc comment. [JavadocMethod]
+test/BoardObject.java:320:24: '(' is preceded with whitespace. [MethodParamPad]
+test/BoardObject.java:348:25: '5' is a magic number. [MagicNumber]
+test/BoardObject.java:357: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:358:5: Missing a Javadoc comment. [JavadocMethod]
+test/BoardObject.java:361:22: '7' is a magic number. [MagicNumber]
+test/BoardObject.java:362:22: '9' is a magic number. [MagicNumber]
+test/BoardObject.java:363: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:365:22: '6' is a magic number. [MagicNumber]
+test/BoardObject.java:366:22: '7' is a magic number. [MagicNumber]
+test/BoardObject.java:367: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:371: Line has trailing spaces. [RegexpSingleline]
+test/BoardObject.java:373:22: '6' is a magic number. [MagicNumber]
+test/BoardObject.java:374:22: '7' is a magic number. [MagicNumber]
+test/GameObject.java:3: Using the '.*' form of import should be avoided - org.junit.Assert.*. [AvoidStarImport]
+test/GameObject.java:13: Missing a Javadoc comment. [JavadocType]
+test/GameObject.java:14: Line has trailing spaces. [RegexpSingleline]
+test/GameObject.java:15:5: Missing a Javadoc comment. [JavadocMethod]
+test/GameObject.java:62:26: '5' is a magic number. [MagicNumber]
+test/AIImplementation.java:3: Using the '.*' form of import should be avoided - org.junit.Assert.*. [AvoidStarImport]
+test/AIImplementation.java:16: Missing a Javadoc comment. [JavadocType]
+test/AIImplementation.java:17: Line has trailing spaces. [RegexpSingleline]
+test/AIImplementation.java:18:5: Missing a Javadoc comment. [JavadocMethod]
+test/AIImplementation.java:21:59: '6' is a magic number. [MagicNumber]
+test/AIImplementation.java:29:27: '5' is a magic number. [MagicNumber]
+test/AIImplementation.java:40:5: Missing a Javadoc comment. [JavadocMethod]
+test/AIImplementation.java:43:59: '6' is a magic number. [MagicNumber]
+model/BoardImpl.java:42:27: '7' is a magic number. [MagicNumber]
+model/BoardImpl.java:43:27: '9' is a magic number. [MagicNumber]
+model/BoardImpl.java:44:34: '5' is a magic number. [MagicNumber]
+model/BoardImpl.java:46:27: '7' is a magic number. [MagicNumber]
+model/BoardImpl.java:47:27: '6' is a magic number. [MagicNumber]
+model/BoardImpl.java:69:32: Parameter checkThis should be final. [FinalParameters]
+model/BoardImpl.java:98: Line has trailing spaces. [RegexpSingleline]
+model/BoardImpl.java:100:36: Parameter color should be final. [FinalParameters]
+model/BoardImpl.java:121: Line has trailing spaces. [RegexpSingleline]
+model/BoardImpl.java:207:50: ')' is preceded with whitespace. [ParenPad]
+model/BoardImpl.java:208:50: ')' is preceded with whitespace. [ParenPad]
+model/BoardImpl.java:229:41: '-' is not followed by whitespace. [WhitespaceAround]
+model/BoardImpl.java:229:74: '-' is not followed by whitespace. [WhitespaceAround]
+model/BoardImpl.java:250: Line has trailing spaces. [RegexpSingleline]
+model/BoardImpl.java:299:27: Parameter col should be final. [FinalParameters]
+model/BoardImpl.java:299:36: Parameter piece should be final. [FinalParameters]
+model/BoardImpl.java:311: Line has trailing spaces. [RegexpSingleline]
+model/BoardImpl.java:317: Line has trailing spaces. [RegexpSingleline]
+model/BoardImpl.java:319:27: Parameter row should be final. [FinalParameters]
+model/BoardImpl.java:319:36: Parameter col should be final. [FinalParameters]
+model/BoardImpl.java:319:45: Parameter piece should be final. [FinalParameters]
+model/BoardImpl.java:333: Line has trailing spaces. [RegexpSingleline]
+model/BoardImpl.java:348: Line has trailing spaces. [RegexpSingleline]
+model/BoardImpl.java:364: Line has trailing spaces. [RegexpSingleline]
+model/BoardImpl.java:367: Line has trailing spaces. [RegexpSingleline]
+model/BoardImpl.java:372: Line has trailing spaces. [RegexpSingleline]
+model/BoardImpl.java:387: Line has trailing spaces. [RegexpSingleline]
+model/BoardImpl.java:415: Line has trailing spaces. [RegexpSingleline]
+model/BoardImpl.java:420:51: '{' is not preceded with whitespace. [WhitespaceAround]
+model/BoardImpl.java:428: Line has trailing spaces. [RegexpSingleline]
+model/Game.java:35:19: Redundant 'final' modifier. [RedundantModifier]
+model/Game.java:35:34: Redundant 'final' modifier. [RedundantModifier]
+controller/StatsManager.java:22:21: Redundant 'final' modifier. [RedundantModifier]
