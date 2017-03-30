@@ -1,6 +1,5 @@
 package forzaquattro.test;
 
-//CHECKSTYLE:OFF
 import static org.junit.Assert.*;
 
 import forzaquattro.model.BoardState;

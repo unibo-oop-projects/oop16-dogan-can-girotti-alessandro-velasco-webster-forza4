@@ -6,10 +6,6 @@
     <includePatterns/>
     <rules>
         <rule>
-            <name>CallSuperFirst</name>
-            <ruleset>Android</ruleset>
-        </rule>
-        <rule>
             <name>CallSuperLast</name>
             <ruleset>Android</ruleset>
         </rule>
@@ -66,10 +62,6 @@
             <ruleset>Basic</ruleset>
         </rule>
         <rule>
-            <name>CollapsibleIfStatements</name>
-            <ruleset>Basic</ruleset>
-        </rule>
-        <rule>
             <name>DontCallThreadRun</name>
             <ruleset>Basic</ruleset>
         </rule>
@@ -106,48 +98,8 @@
             <ruleset>Basic</ruleset>
         </rule>
         <rule>
-            <name>SimplifiedTernary</name>
-            <ruleset>Basic</ruleset>
-        </rule>
-        <rule>
             <name>UnconditionalIfStatement</name>
             <ruleset>Basic</ruleset>
-        </rule>
-        <rule>
-            <name>AssignmentInOperand</name>
-            <ruleset>Basic Ecmascript</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidTrailingComma</name>
-            <ruleset>Basic Ecmascript</ruleset>
-        </rule>
-        <rule>
-            <name>ConsistentReturn</name>
-            <ruleset>Basic Ecmascript</ruleset>
-        </rule>
-        <rule>
-            <name>EqualComparison</name>
-            <ruleset>Basic Ecmascript</ruleset>
-        </rule>
-        <rule>
-            <name>GlobalVariable</name>
-            <ruleset>Basic Ecmascript</ruleset>
-        </rule>
-        <rule>
-            <name>InnaccurateNumericLiteral</name>
-            <ruleset>Basic Ecmascript</ruleset>
-        </rule>
-        <rule>
-            <name>ScopeForInVariable</name>
-            <ruleset>Basic Ecmascript</ruleset>
-        </rule>
-        <rule>
-            <name>UnreachableCode</name>
-            <ruleset>Basic Ecmascript</ruleset>
-        </rule>
-        <rule>
-            <name>UseBaseWithParseInt</name>
-            <ruleset>Basic Ecmascript</ruleset>
         </rule>
         <rule>
             <name>DontNestJsfInJstlIteration</name>
@@ -194,23 +146,15 @@
             <ruleset>Basic JSP</ruleset>
         </rule>
         <rule>
-            <name>NoUnsanitizedJSPExpression</name>
-            <ruleset>Basic JSP</ruleset>
-        </rule>
-        <rule>
-            <name>InvalidDependencyTypes</name>
-            <ruleset>Basic POM</ruleset>
-        </rule>
-        <rule>
-            <name>ProjectVersionAsDependencyVersion</name>
-            <ruleset>Basic POM</ruleset>
-        </rule>
-        <rule>
-            <name>EmptyForeachStmt</name>
+            <name>AvoidReassigningParameters</name>
             <ruleset>Basic Velocity</ruleset>
         </rule>
         <rule>
-            <name>EmptyIfStmt</name>
+            <name>CollapsibleIfStatements</name>
+            <ruleset>Basic Velocity</ruleset>
+        </rule>
+        <rule>
+            <name>EmptyForeachStmt</name>
             <ruleset>Basic Velocity</ruleset>
         </rule>
         <rule>
@@ -250,43 +194,7 @@
             <ruleset>Braces</ruleset>
         </rule>
         <rule>
-            <name>CloneMethodMustBePublic</name>
-            <ruleset>Clone Implementation</ruleset>
-        </rule>
-        <rule>
-            <name>CloneMethodMustImplementCloneable</name>
-            <ruleset>Clone Implementation</ruleset>
-        </rule>
-        <rule>
-            <name>CloneMethodReturnTypeMustMatchClassName</name>
-            <ruleset>Clone Implementation</ruleset>
-        </rule>
-        <rule>
-            <name>CloneThrowsCloneNotSupportedException</name>
-            <ruleset>Clone Implementation</ruleset>
-        </rule>
-        <rule>
-            <name>ProperCloneImplementation</name>
-            <ruleset>Clone Implementation</ruleset>
-        </rule>
-        <rule>
-            <name>CyclomaticComplexity</name>
-            <ruleset>Code Size</ruleset>
-        </rule>
-        <rule>
-            <name>ExcessiveMethodLength</name>
-            <ruleset>Code Size</ruleset>
-        </rule>
-        <rule>
-            <name>ExcessiveObjectLength</name>
-            <ruleset>Code Size</ruleset>
-        </rule>
-        <rule>
-            <name>ExcessivePackageBodyLength</name>
-            <ruleset>Code Size</ruleset>
-        </rule>
-        <rule>
-            <name>ExcessivePackageSpecificationLength</name>
+            <name>ExcessivePublicCount</name>
             <ruleset>Code Size</ruleset>
         </rule>
         <rule>
@@ -294,7 +202,11 @@
             <ruleset>Code Size</ruleset>
         </rule>
         <rule>
-            <name>ModifiedCyclomaticComplexity</name>
+            <name>NcssConstructorCount</name>
+            <ruleset>Code Size</ruleset>
+        </rule>
+        <rule>
+            <name>NcssMethodCount</name>
             <ruleset>Code Size</ruleset>
         </rule>
         <rule>
@@ -302,11 +214,7 @@
             <ruleset>Code Size</ruleset>
         </rule>
         <rule>
-            <name>NPathComplexity</name>
-            <ruleset>Code Size</ruleset>
-        </rule>
-        <rule>
-            <name>TooManyMethods</name>
+            <name>NcssTypeCount</name>
             <ruleset>Code Size</ruleset>
         </rule>
         <rule>
@@ -314,71 +222,11 @@
             <ruleset>Comments</ruleset>
         </rule>
         <rule>
-            <name>CommentDefaultAccessModifier</name>
-            <ruleset>Comments</ruleset>
-        </rule>
-        <rule>
-            <name>CommentRequired</name>
-            <ruleset>Comments</ruleset>
-        </rule>
-        <rule>
-            <name>CommentSize</name>
-            <ruleset>Comments</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidDeeplyNestedIfStmts</name>
-            <ruleset>Complexity</ruleset>
-        </rule>
-        <rule>
-            <name>ExcessiveClassLength</name>
-            <ruleset>Complexity</ruleset>
-        </rule>
-        <rule>
-            <name>ExcessiveParameterList</name>
-            <ruleset>Complexity</ruleset>
-        </rule>
-        <rule>
-            <name>ExcessivePublicCount</name>
-            <ruleset>Complexity</ruleset>
-        </rule>
-        <rule>
-            <name>NcssConstructorCount</name>
-            <ruleset>Complexity</ruleset>
-        </rule>
-        <rule>
-            <name>NcssMethodCount</name>
-            <ruleset>Complexity</ruleset>
-        </rule>
-        <rule>
-            <name>NcssTypeCount</name>
-            <ruleset>Complexity</ruleset>
-        </rule>
-        <rule>
-            <name>StdCyclomaticComplexity</name>
-            <ruleset>Complexity</ruleset>
-        </rule>
-        <rule>
-            <name>TooManyFields</name>
-            <ruleset>Complexity</ruleset>
-        </rule>
-        <rule>
-            <name>AtLeastOneConstructor</name>
+            <name>AssignmentInOperand</name>
             <ruleset>Controversial</ruleset>
         </rule>
         <rule>
             <name>AvoidAccessibilityAlteration</name>
-            <ruleset>Controversial</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidFinalLocalVariable</name>
-            <ruleset>Controversial</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidLiteralsInIfCondition</name>
-            <ruleset>Controversial</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidPrefixingMethodParameters</name>
             <ruleset>Controversial</ruleset>
         </rule>
         <rule>
@@ -387,18 +235,6 @@
         </rule>
         <rule>
             <name>AvoidUsingShortType</name>
-            <ruleset>Controversial</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidUsingVolatile</name>
-            <ruleset>Controversial</ruleset>
-        </rule>
-        <rule>
-            <name>CallSuperInConstructor</name>
-            <ruleset>Controversial</ruleset>
-        </rule>
-        <rule>
-            <name>DataflowAnomalyAnalysis</name>
             <ruleset>Controversial</ruleset>
         </rule>
         <rule>
@@ -414,27 +250,11 @@
             <ruleset>Controversial</ruleset>
         </rule>
         <rule>
-            <name>NullAssignment</name>
-            <ruleset>Controversial</ruleset>
-        </rule>
-        <rule>
-            <name>OneDeclarationPerLine</name>
-            <ruleset>Controversial</ruleset>
-        </rule>
-        <rule>
-            <name>OnlyOneReturn</name>
-            <ruleset>Controversial</ruleset>
-        </rule>
-        <rule>
             <name>SuspiciousOctalEscape</name>
             <ruleset>Controversial</ruleset>
         </rule>
         <rule>
             <name>UnnecessaryConstructor</name>
-            <ruleset>Controversial</ruleset>
-        </rule>
-        <rule>
-            <name>UseConcurrentHashMap</name>
             <ruleset>Controversial</ruleset>
         </rule>
         <rule>
@@ -446,19 +266,7 @@
             <ruleset>Coupling</ruleset>
         </rule>
         <rule>
-            <name>ExcessiveImports</name>
-            <ruleset>Coupling</ruleset>
-        </rule>
-        <rule>
-            <name>LawOfDemeter</name>
-            <ruleset>Coupling</ruleset>
-        </rule>
-        <rule>
             <name>LooseCoupling</name>
-            <ruleset>Coupling</ruleset>
-        </rule>
-        <rule>
-            <name>LoosePackageCoupling</name>
             <ruleset>Coupling</ruleset>
         </rule>
         <rule>
@@ -494,14 +302,6 @@
             <ruleset>Design</ruleset>
         </rule>
         <rule>
-            <name>AvoidReassigningParameters</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidSynchronizedAtMethodLevel</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
             <name>BadComparison</name>
             <ruleset>Design</ruleset>
         </rule>
@@ -518,23 +318,11 @@
             <ruleset>Design</ruleset>
         </rule>
         <rule>
-            <name>ConfusingTernary</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
-            <name>ConstantsInInterface</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
             <name>ConstructorCallsOverridableMethod</name>
             <ruleset>Design</ruleset>
         </rule>
         <rule>
             <name>DefaultLabelNotLastInSwitchStmt</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
-            <name>EmptyMethodInAbstractClassShouldBeAbstract</name>
             <ruleset>Design</ruleset>
         </rule>
         <rule>
@@ -547,10 +335,6 @@
         </rule>
         <rule>
             <name>FinalFieldCouldBeStatic</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
-            <name>GodClass</name>
             <ruleset>Design</ruleset>
         </rule>
         <rule>
@@ -567,10 +351,6 @@
         </rule>
         <rule>
             <name>LogicInversion</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
-            <name>MissingBreakInSwitch</name>
             <ruleset>Design</ruleset>
         </rule>
         <rule>
@@ -594,22 +374,6 @@
             <ruleset>Design</ruleset>
         </rule>
         <rule>
-            <name>PositionLiteralsFirstInCaseInsensitiveComparisons</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
-            <name>PositionLiteralsFirstInComparisons</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
-            <name>PreserveStackTrace</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
-            <name>ReturnEmptyArrayRatherThanNull</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
             <name>SimpleDateFormatNeedsLocale</name>
             <ruleset>Design</ruleset>
         </rule>
@@ -623,14 +387,6 @@
         </rule>
         <rule>
             <name>SimplifyConditional</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
-            <name>SingleMethodSingleton</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
-            <name>SingletonClassReturningNewInstance</name>
             <ruleset>Design</ruleset>
         </rule>
         <rule>
@@ -651,10 +407,6 @@
         </rule>
         <rule>
             <name>UncommentedEmptyConstructor</name>
-            <ruleset>Design</ruleset>
-        </rule>
-        <rule>
-            <name>UncommentedEmptyMethodBody</name>
             <ruleset>Design</ruleset>
         </rule>
         <rule>
@@ -691,6 +443,10 @@
         </rule>
         <rule>
             <name>EmptyFinallyBlock</name>
+            <ruleset>Empty Code</ruleset>
+        </rule>
+        <rule>
+            <name>EmptyIfStmt</name>
             <ruleset>Empty Code</ruleset>
         </rule>
         <rule>
@@ -762,10 +518,6 @@
             <ruleset>Import Statements</ruleset>
         </rule>
         <rule>
-            <name>TooManyStaticImports</name>
-            <ruleset>Import Statements</ruleset>
-        </rule>
-        <rule>
             <name>UnnecessaryFullyQualifiedName</name>
             <ruleset>Import Statements</ruleset>
         </rule>
@@ -774,23 +526,11 @@
             <ruleset>Import Statements</ruleset>
         </rule>
         <rule>
-            <name>DoNotCallSystemExit</name>
-            <ruleset>J2EE</ruleset>
-        </rule>
-        <rule>
-            <name>DoNotUseThreads</name>
-            <ruleset>J2EE</ruleset>
-        </rule>
-        <rule>
             <name>LocalHomeNamingConvention</name>
             <ruleset>J2EE</ruleset>
         </rule>
         <rule>
             <name>LocalInterfaceSessionNamingConvention</name>
-            <ruleset>J2EE</ruleset>
-        </rule>
-        <rule>
-            <name>MDBAndSessionBeanNamingConvention</name>
             <ruleset>J2EE</ruleset>
         </rule>
         <rule>
@@ -806,18 +546,6 @@
             <ruleset>J2EE</ruleset>
         </rule>
         <rule>
-            <name>UseProperClassLoader</name>
-            <ruleset>J2EE</ruleset>
-        </rule>
-        <rule>
-            <name>GuardDebugLogging</name>
-            <ruleset>Jakarta Commons Logging</ruleset>
-        </rule>
-        <rule>
-            <name>GuardLogStatement</name>
-            <ruleset>Jakarta Commons Logging</ruleset>
-        </rule>
-        <rule>
             <name>ProperLogger</name>
             <ruleset>Jakarta Commons Logging</ruleset>
         </rule>
@@ -830,28 +558,12 @@
             <ruleset>Java Logging</ruleset>
         </rule>
         <rule>
-            <name>GuardLogStatementJavaUtil</name>
-            <ruleset>Java Logging</ruleset>
-        </rule>
-        <rule>
-            <name>InvalidSlf4jMessageFormat</name>
-            <ruleset>Java Logging</ruleset>
-        </rule>
-        <rule>
             <name>LoggerIsNotStaticFinal</name>
             <ruleset>Java Logging</ruleset>
         </rule>
         <rule>
             <name>MoreThanOneLogger</name>
             <ruleset>Java Logging</ruleset>
-        </rule>
-        <rule>
-            <name>SystemPrintln</name>
-            <ruleset>Java Logging</ruleset>
-        </rule>
-        <rule>
-            <name>BeanMembersShouldSerialize</name>
-            <ruleset>JavaBeans</ruleset>
         </rule>
         <rule>
             <name>MissingSerialVersionUID</name>
@@ -867,10 +579,6 @@
         </rule>
         <rule>
             <name>JUnitStaticSuite</name>
-            <ruleset>JUnit</ruleset>
-        </rule>
-        <rule>
-            <name>JUnitTestContainsTooManyAsserts</name>
             <ruleset>JUnit</ruleset>
         </rule>
         <rule>
@@ -962,10 +670,6 @@
             <ruleset>Migration</ruleset>
         </rule>
         <rule>
-            <name>AbstractNaming</name>
-            <ruleset>Naming</ruleset>
-        </rule>
-        <rule>
             <name>AvoidDollarSigns</name>
             <ruleset>Naming</ruleset>
         </rule>
@@ -982,11 +686,19 @@
             <ruleset>Naming</ruleset>
         </rule>
         <rule>
+            <name>ClassNamingConventions</name>
+            <ruleset>Naming</ruleset>
+        </rule>
+        <rule>
             <name>GenericsNaming</name>
             <ruleset>Naming</ruleset>
         </rule>
         <rule>
-            <name>LongVariable</name>
+            <name>MethodNamingConventions</name>
+            <ruleset>Naming</ruleset>
+        </rule>
+        <rule>
+            <name>MethodWithSameNameAsEnclosingClass</name>
             <ruleset>Naming</ruleset>
         </rule>
         <rule>
@@ -1002,27 +714,15 @@
             <ruleset>Naming</ruleset>
         </rule>
         <rule>
-            <name>ShortClassName</name>
-            <ruleset>Naming</ruleset>
-        </rule>
-        <rule>
-            <name>ShortMethodName</name>
-            <ruleset>Naming</ruleset>
-        </rule>
-        <rule>
-            <name>ShortVariable</name>
-            <ruleset>Naming</ruleset>
-        </rule>
-        <rule>
             <name>SuspiciousConstantFieldName</name>
             <ruleset>Naming</ruleset>
         </rule>
         <rule>
-            <name>SuspiciousEqualsMethodName</name>
+            <name>SuspiciousHashcodeMethodName</name>
             <ruleset>Naming</ruleset>
         </rule>
         <rule>
-            <name>SuspiciousHashcodeMethodName</name>
+            <name>VariableNamingConventions</name>
             <ruleset>Naming</ruleset>
         </rule>
         <rule>
@@ -1031,10 +731,6 @@
         </rule>
         <rule>
             <name>AvoidArrayLoops</name>
-            <ruleset>Optimization</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidInstantiatingObjectsInLoops</name>
             <ruleset>Optimization</ruleset>
         </rule>
         <rule>
@@ -1054,10 +750,6 @@
             <ruleset>Optimization</ruleset>
         </rule>
         <rule>
-            <name>SimplifyStartsWith</name>
-            <ruleset>Optimization</ruleset>
-        </rule>
-        <rule>
             <name>UnnecessaryWrapperObjectCreation</name>
             <ruleset>Optimization</ruleset>
         </rule>
@@ -1068,18 +760,6 @@
         <rule>
             <name>UseArraysAsList</name>
             <ruleset>Optimization</ruleset>
-        </rule>
-        <rule>
-            <name>UseStringBufferForStringAppends</name>
-            <ruleset>Optimization</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidDmlStatementsInLoops</name>
-            <ruleset>Performance</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidSoqlInLoops</name>
-            <ruleset>Performance</ruleset>
         </rule>
         <rule>
             <name>TO_DATEWithoutDateFormat</name>
@@ -1100,10 +780,6 @@
         <rule>
             <name>MethodReturnsInternalArray</name>
             <ruleset>Security Code Guidelines</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidCatchingGenericException</name>
-            <ruleset>Strict Exceptions</ruleset>
         </rule>
         <rule>
             <name>AvoidCatchingNPE</name>
@@ -1127,10 +803,6 @@
         </rule>
         <rule>
             <name>AvoidThrowingNullPointerException</name>
-            <ruleset>Strict Exceptions</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidThrowingRawExceptionTypes</name>
             <ruleset>Strict Exceptions</ruleset>
         </rule>
         <rule>
@@ -1159,10 +831,6 @@
         </rule>
         <rule>
             <name>AvoidStringBufferField</name>
-            <ruleset>String and StringBuffer</ruleset>
-        </rule>
-        <rule>
-            <name>ConsecutiveAppendsShouldReuse</name>
             <ruleset>String and StringBuffer</ruleset>
         </rule>
         <rule>
@@ -1214,40 +882,8 @@
             <ruleset>String and StringBuffer</ruleset>
         </rule>
         <rule>
-            <name>AvoidGlobalModifier</name>
-            <ruleset>Style</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidLogicInTrigger</name>
-            <ruleset>Style</ruleset>
-        </rule>
-        <rule>
-            <name>ClassNamingConventions</name>
-            <ruleset>Style</ruleset>
-        </rule>
-        <rule>
-            <name>MethodNamingConventions</name>
-            <ruleset>Style</ruleset>
-        </rule>
-        <rule>
-            <name>MethodWithSameNameAsEnclosingClass</name>
-            <ruleset>Style</ruleset>
-        </rule>
-        <rule>
-            <name>VariableNamingConventions</name>
-            <ruleset>Style</ruleset>
-        </rule>
-        <rule>
             <name>TomKytesDespair</name>
             <ruleset>Tom Kyte's Despair</ruleset>
-        </rule>
-        <rule>
-            <name>NoElseReturn</name>
-            <ruleset>Unnecessary</ruleset>
-        </rule>
-        <rule>
-            <name>UnnecessaryBlock</name>
-            <ruleset>Unnecessary</ruleset>
         </rule>
         <rule>
             <name>UnnecessaryConversionTemporary</name>
@@ -1255,10 +891,6 @@
         </rule>
         <rule>
             <name>UnnecessaryFinalModifier</name>
-            <ruleset>Unnecessary</ruleset>
-        </rule>
-        <rule>
-            <name>UnnecessaryParentheses</name>
             <ruleset>Unnecessary</ruleset>
         </rule>
         <rule>
@@ -1275,14 +907,6 @@
         </rule>
         <rule>
             <name>UselessOverridingMethod</name>
-            <ruleset>Unnecessary</ruleset>
-        </rule>
-        <rule>
-            <name>UselessParentheses</name>
-            <ruleset>Unnecessary</ruleset>
-        </rule>
-        <rule>
-            <name>UselessQualifiedThis</name>
             <ruleset>Unnecessary</ruleset>
         </rule>
         <rule>
@@ -1304,10 +928,6 @@
         <rule>
             <name>UnusedPrivateMethod</name>
             <ruleset>Unused Code</ruleset>
-        </rule>
-        <rule>
-            <name>AvoidAxisNavigation</name>
-            <ruleset>XPath in XSL</ruleset>
         </rule>
         <rule>
             <name>UseConcatOnce</name>

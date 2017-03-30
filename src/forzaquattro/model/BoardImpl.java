@@ -33,7 +33,6 @@ public class BoardImpl implements Board {
     /**
      * set board size base on game variant.
      */
-    //CHECKSTYLE:OFF: checkstyle:magicnumber
     private void setBoardSize() {
         this.winningPoints = 4;
         if (this.variant == GameVariant.Viviani) {

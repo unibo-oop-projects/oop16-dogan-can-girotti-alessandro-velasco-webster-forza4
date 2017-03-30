@@ -1,6 +1,5 @@
 package forzaquattro.test;
 
-//CHECKSTYLE:OFF
 import static org.junit.Assert.*;
 
 import forzaquattro.model.Board;
@@ -20,7 +19,6 @@ public class BoardObject {
     /**
      * test for horizontal piece winning positions.
      */
-    //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void horizontalcheck() {
         Board b = new BoardImpl(GameVariant.Forza4);
@@ -61,7 +59,6 @@ public class BoardObject {
     /**
      * use for testing vertical winning pieces.
      */
-    //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void verticalcheck() {
         Board b = new BoardImpl(GameVariant.Forza4);
@@ -98,7 +95,6 @@ public class BoardObject {
         b.reset();
     }
 
-    //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void diagonalcheckBackward () {
         Board b = new BoardImpl(GameVariant.Forza4);
@@ -130,7 +126,6 @@ public class BoardObject {
         
     }
     
-    //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void diagonalcheckForward () {
         Board b = new BoardImpl(GameVariant.Forza4);
@@ -163,7 +158,6 @@ public class BoardObject {
         b.drawBoard();
     }
     
-    //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void diagonalcheck2Forward () {
         Board b = new BoardImpl(GameVariant.Forza4);
@@ -250,7 +244,6 @@ public class BoardObject {
     }
     
     
-    //CHECKSTYLE:OFF: checkstyle:magicnumber
     @org.junit.Test
     public void exceptionTests() {
         Board b = new BoardImpl(GameVariant.Forza4);
